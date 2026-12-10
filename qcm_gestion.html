@@ -12,6 +12,22 @@ window.MathJax = {
     displayMath: [['$$', '$$'], ['\\[', '\\]']]
   }
 };
+(function() {
+  var s = document.createElement('script');
+  s.src = 'https://jsdelivr.net' + '/npm/mathjax@3/es5/tex-mml-chtml.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
 <script id="MathJax-script" async src="https://jsdelivr.net"></script>
 
 <style>
