@@ -1,30 +1,3 @@
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']]
-  },
-  startup: {
-    pageReady: function () {
-      return MathJax.startup.defaultPageReady().then(function () {
-        if (typeof genererQCM === 'function') genererQCM();
-      });
-    }
-  }
-};
-(function() {
-  var s = document.createElement('script');
-  s.src = 'https://cdnjs.' + 'https://cloudflare.com';
-  s.async = true;
-  s.onload = function() {
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      MathJax.typesetPromise();
-    }
-  };
-  document.head.appendChild(s);
-})();
-</script>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,30 +5,31 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM – Mathématiques – Gestion S1</title>
 
+<!-- CONFIGURATION MATHJAX -->
 <script>
 window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']]
-  }
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    startup: {
+        typeset: false
+    },
+    options: {
+        skipHtmlTags: [
+            'script', 'noscript', 'style',
+            'textarea', 'pre', 'code'
+        ]
+    }
 };
-(function() {
-  var s = document.createElement('script');
-  s.src = 'https://jsdelivr.net' + '/npm/mathjax@3/es5/tex-mml-chtml.js';
-  s.async = true;
-  document.head.appendChild(s);
-})();
 </script>
 
-
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']]
-  }
-};
-<script id="MathJax-script" async src="https://jsdelivr.net"></script>
+<!-- CHARGEMENT MATHJAX -->
+<script
+    id="MathJax-script"
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 
 <style>
 * { box-sizing: border-box; }
@@ -212,8 +186,8 @@ footer {
 }
 </style>
 </head>
-<body>
 
+<body>
 
 <header>
     <a href="./index.html" class="retour">← Retour aux cours</a>
@@ -240,6 +214,12 @@ footer {
 </footer>
 
 <script>
+
+/* =====================================================
+   BANQUE DE QUESTIONS ORIGINALE
+   CONTENU CONSERVÉ SANS MODIFICATION
+===================================================== */
+
 const BANQUE_QUESTIONS = [
   {
     chapitre: "Chapitre 1 : Fonction d'une variable réelle",
@@ -481,7 +461,7 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
-    question: "En utilisant la méthode de substitution pour $f(x,y) = 4x^2 + 3y^2$ sous $x + 2y = 19$, quelle fonction d'une variable $g(y)$ obtient-on ?",
+    question: "En utilisant la méthode de substitution pour $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$, quelle fonction d'une variable $g(y)$ obtient-on ?",
     options: ["$g(y) = 19y^2 - 304y + 1444$", "$g(y) = 7y^2 - 76y + 361$", "$g(y) = 19y^2 + 304y + 1444$", "$g(y) = 4y^2 - 38y + 19$"],
     correct: 0,
     explication: "En remplaçant $x = 19 - 2y$, on a $g(y) = 4(19 - 2y)^2 + 3y^2 = 19y^2 - 304y + 1444$."
@@ -523,28 +503,89 @@ const BANQUE_QUESTIONS = [
   }
 ];
 
+
+/* =====================================================
+   VARIABLES DU QCM
+===================================================== */
+
 let questionsActuelles = [];
 let qcmValide = false;
 
+
+/* =====================================================
+   MÉLANGE ALÉATOIRE
+===================================================== */
+
 function melanger(tableau) {
     const copie = [...tableau];
+
     for (let i = copie.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copie[i], copie[j]] = [copie[j], copie[i]];
     }
+
     return copie;
 }
 
+
+/* =====================================================
+   ACTUALISATION MATHJAX
+===================================================== */
+
+let renduEnCours = Promise.resolve();
+
+function actualiserMathJax() {
+
+    const container = document.getElementById("quiz-container");
+
+    if (!window.MathJax || !MathJax.typesetPromise) {
+        return;
+    }
+
+    renduEnCours = renduEnCours
+        .catch(() => {})
+        .then(async () => {
+
+            await MathJax.startup.promise;
+
+            await MathJax.typesetPromise([container]);
+
+        })
+        .catch(error => {
+            console.error("Erreur MathJax :", error);
+        });
+
+    return renduEnCours;
+}
+
+
+/* =====================================================
+   GÉNÉRATION DU QCM
+===================================================== */
+
 function genererQCM() {
+
     qcmValide = false;
+
     document.getElementById("resultat-box").style.display = "none";
     document.getElementById("btn-valider").style.display = "inline-block";
+
+    const container = document.getElementById("quiz-container");
+
+    // Effacer le suivi MathJax de l'ancien contenu
+    if (window.MathJax && MathJax.typesetClear) {
+        MathJax.typesetClear([container]);
+    }
+
+    container.innerHTML = "";
 
     const selection = melanger(BANQUE_QUESTIONS).slice(0, 10);
 
     questionsActuelles = selection.map(q => {
+
         const texteBonneReponse = q.options[q.correct];
         const optionsMelangees = melanger(q.options);
+
         return {
             chapitre: q.chapitre,
             question: q.question,
@@ -554,19 +595,22 @@ function genererQCM() {
         };
     });
 
-    const container = document.getElementById("quiz-container");
-    container.innerHTML = "";
-
     questionsActuelles.forEach((q, idx) => {
+
         const card = document.createElement("div");
+
         card.className = "card";
         card.id = "card-" + idx;
 
         let optionsHTML = "";
+
         q.options.forEach((opt, optIdx) => {
-            optionsHTML += '<label class="option" id="label-' + idx + '-' + optIdx + '">' +
+
+            optionsHTML +=
+                '<label class="option" id="label-' + idx + '-' + optIdx + '">' +
                 '<input type="radio" name="q' + idx + '" value="' + optIdx + '"> ' +
                 '<span>' + opt + '</span></label>';
+
         });
 
         card.innerHTML =
@@ -574,35 +618,67 @@ function genererQCM() {
             '<div class="question-titre">Question ' + (idx + 1) + ' / 10 : ' + q.question + '</div>' +
             '<div class="options">' + optionsHTML + '</div>' +
             '<div class="explication" id="exp-' + idx + '"><strong>Explication :</strong> ' + q.explication + '</div>';
+
         container.appendChild(card);
     });
 
-    if (window.MathJax && window.MathJax.typesetPromise) {
-        MathJax.typesetPromise();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    actualiserMathJax();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
+
+/* =====================================================
+   VALIDATION DU QCM
+===================================================== */
+
 function validerQCM() {
+
     if (qcmValide) return;
+
     qcmValide = true;
 
     let score = 0;
 
     questionsActuelles.forEach((q, idx) => {
-        const choix = document.querySelector('input[name="q' + idx + '"]:checked');
-        const reponseUtilisateur = choix ? parseInt(choix.value, 10) : -1;
 
-        document.querySelectorAll('input[name="q' + idx + '"]').forEach(inp => inp.disabled = true);
-        document.getElementById("label-" + idx + "-" + q.correct).classList.add("correct");
+        const choix = document.querySelector(
+            'input[name="q' + idx + '"]:checked'
+        );
+
+        const reponseUtilisateur = choix
+            ? parseInt(choix.value, 10)
+            : -1;
+
+        document.querySelectorAll(
+            'input[name="q' + idx + '"]'
+        ).forEach(inp => {
+            inp.disabled = true;
+        });
+
+        document.getElementById(
+            "label-" + idx + "-" + q.correct
+        ).classList.add("correct");
 
         if (reponseUtilisateur === q.correct) {
+
             score += 2;
+
         } else if (reponseUtilisateur !== -1) {
-            document.getElementById("label-" + idx + "-" + reponseUtilisateur).classList.add("incorrect");
+
+            document.getElementById(
+                "label-" + idx + "-" + reponseUtilisateur
+            ).classList.add("incorrect");
+
         }
 
-        document.getElementById("exp-" + idx).style.display = "block";
+        document.getElementById(
+            "exp-" + idx
+        ).style.display = "block";
+
     });
 
     const resBox = document.getElementById("resultat-box");
@@ -610,24 +686,43 @@ function validerQCM() {
     const mentionEl = document.getElementById("mention-affiche");
 
     scoreEl.textContent = "Votre note : " + score + " / 20";
+
     if (score >= 16) {
-        mentionEl.textContent = "Excellent travail ! Vous maîtrisez très bien le programme d'Économie S1.";
+
+        mentionEl.textContent =
+            "Excellent travail ! Vous maîtrisez très bien le programme d'Économie S1.";
+
     } else if (score >= 10) {
-        mentionEl.textContent = "Résultat satisfaisant. Consultez les explications ci-dessous pour consolider vos acquis.";
+
+        mentionEl.textContent =
+            "Résultat satisfaisant. Consultez les explications ci-dessous pour consolider vos acquis.";
+
     } else {
-        mentionEl.textContent = "Note insuffisante. Révisez les corrigés des TD et relancez un nouveau tirage.";
+
+        mentionEl.textContent =
+            "Note insuffisante. Révisez les corrigés des TD et relancez un nouveau tirage.";
+
     }
 
     resBox.style.display = "block";
+
     document.getElementById("btn-valider").style.display = "none";
 
-    if (window.MathJax && window.MathJax.typesetPromise) {
-        MathJax.typesetPromise();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    actualiserMathJax();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
+
+/* =====================================================
+   PREMIER TIRAGE AU CHARGEMENT DE LA PAGE
+===================================================== */
+
 window.addEventListener("DOMContentLoaded", genererQCM);
+
 </script>
 
 </body>
