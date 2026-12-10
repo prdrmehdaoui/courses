@@ -1,79 +1,316 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Pr. Mohamed MEHDAOUI – Cours et travaux dirigés</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;line-height:1.6;color:#17243a;background:#eef2f6}
-header{background:#153a5b;color:#fff;padding:2.5rem 1.2rem;border-bottom:6px solid #d4a23a;text-align:center}
-header h1{margin:0;font-size:2.2rem}
-header p{margin:.4rem 0 0}
-nav{margin-top:1.2rem}
-nav a{display:inline-block;margin:.3rem;padding:.4rem 1.2rem;border:1px solid #d4a23a;border-radius:2rem;color:#fff;text-decoration:none}
-main{max-width:52rem;margin:auto;padding:1rem}
-section{background:#fff;margin:1.5rem 0;padding:1.5rem;border-radius:.6rem;border-top:4px solid #1f5f8b}
-h2{margin:0;color:#153a5b}
-h3{margin:1.4rem 0 .6rem;font-size:1.05rem}
-ul{list-style:none;margin:0;padding:0}
-li a{display:block;padding:.7rem 1rem;border:1px solid #cdd8e3;border-radius:.4rem;color:#1f5f8b;text-decoration:none}
-li a:hover,li a:focus{background:#1f5f8b;color:#fff}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}
-footer{text-align:center;padding:1.5rem;font-size:.9rem}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    color: #17243a;
+    background: #eef2f6;
+}
+
+header {
+    background: #153a5b;
+    color: #fff;
+    padding: 2.5rem 1.2rem;
+    border-bottom: 6px solid #d4a23a;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+header p {
+    margin: .4rem 0 0;
+}
+
+nav {
+    margin-top: 1.2rem;
+}
+
+nav a {
+    display: inline-block;
+    margin: .3rem;
+    padding: .4rem 1.2rem;
+    border: 1px solid #d4a23a;
+    border-radius: 2rem;
+    color: #fff;
+    text-decoration: none;
+    transition: .2s;
+}
+
+nav a:hover {
+    background: #d4a23a;
+    color: #153a5b;
+}
+
+main {
+    max-width: 52rem;
+    margin: auto;
+    padding: 1rem;
+}
+
+section {
+    background: #fff;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border-radius: .6rem;
+    border-top: 4px solid #1f5f8b;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+h2 {
+    margin: 0;
+    color: #153a5b;
+}
+
+h3 {
+    margin: 1.4rem 0 .6rem;
+    font-size: 1.05rem;
+    color: #344b63;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li a {
+    display: block;
+    padding: .7rem 1rem;
+    border: 1px solid #cdd8e3;
+    border-radius: .4rem;
+    color: #1f5f8b;
+    text-decoration: none;
+    transition: .2s;
+}
+
+li a:hover,
+li a:focus {
+    background: #1f5f8b;
+    color: #fff;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: .6rem;
+}
+
+/* Zone QCM */
+
+.qcm-box {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    background: #f0f6fb;
+    border: 1px solid #c5d9e9;
+    border-left: 4px solid #d4a23a;
+    border-radius: .5rem;
+}
+
+.qcm-box a {
+    font-weight: bold;
+    background: #153a5b;
+    color: #fff;
+    border: none;
+}
+
+.qcm-box a:hover {
+    background: #d4a23a;
+    color: #153a5b;
+}
+
+.qcm-info {
+    font-size: .9rem;
+    color: #52657a;
+    margin-top: .5rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .9rem;
+    color: #52657a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>Pr. Mohamed MEHDAOUI</h1>
-  <p>Maître de Conférences à la Faculté d’Économie et de Gestion d’Errachidia</p>
-  <p>Membre de l’équipe de recherche : Modélisation, Analyse et Contrôle des Systèmes (MAMCS), FST Errachidia</p>
-  <nav><a href="#economie">Économie S1</a><a href="#gestion">Gestion S1</a><a href="qcm.html">S’entraîner avec le QCM</a></nav>
+
+    <h1>Pr. Mohamed MEHDAOUI</h1>
+
+    <p>
+        Maître de Conférences à la Faculté d’Économie et de Gestion d’Errachidia
+    </p>
+
+    <p>
+        Membre de l’équipe de recherche :
+        Modélisation, Analyse et Contrôle des Systèmes (MAMCS),
+        FST Errachidia
+    </p>
+
+    <nav>
+        <a href="#economie">Économie S1</a>
+        <a href="#gestion">Gestion S1</a>
+    </nav>
+
 </header>
+
 <main>
-  <section id="economie">
-    <h2>Mathématiques 1 (Économie S1)</h2>
-    <h3>Cours magistral</h3>
-    <ul>
-      <li><a href="COURS_FINAL_Mathematiques1_Economie.pdf">Cours Mathématiques 1 (PDF)</a></li>
-    </ul>
-    <h3>Travaux dirigés</h3>
-    <ul class="grille">
-      <li><a href="TD1_Mathématiques1_Economie.pdf">TD 1</a></li>
-      <li><a href="TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
-      <li><a href="TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
-      <li><a href="TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
-    </ul>
-    <h3>Solutions détaillées</h3>
-    <ul class="grille">
-      <li><a href="Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
-      <li><a href="Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
-      <li><a href="Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
-      <li><a href="Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
-    </ul>
-  </section>
-  <section id="gestion">
-    <h2>Mathématiques (Gestion S1)</h2>
-    <h3>Cours magistral</h3>
-    <ul>
-      <li><a href="COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">Cours Mathématiques (PDF)</a></li>
-    </ul>
-    <h3>Travaux dirigés</h3>
-    <ul class="grille">
-      <li><a href="TD1_Mathématiques.pdf">TD 1</a></li>
-      <li><a href="TD2_Mathematiques.pdf">TD 2</a></li>
-      <li><a href="TD3_Mathematiques.pdf">TD 3</a></li>
-      <li><a href="TD4_Mathematiques.pdf">TD 4</a></li>
-    </ul>
-    <h3>Solutions détaillées</h3>
-    <ul class="grille">
-      <li><a href="Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
-      <li><a href="Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
-      <li><a href="Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
-      <li><a href="Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
-    </ul>
-  </section>
+
+    <!-- ================================= -->
+    <!-- ECONOMIE S1                       -->
+    <!-- ================================= -->
+
+    <section id="economie">
+
+        <h2>Mathématiques 1 (Économie S1)</h2>
+
+        <h3>Cours magistral</h3>
+
+        <ul>
+            <li>
+                <a href="COURS_FINAL_Mathematiques1_Economie.pdf">
+                    Cours Mathématiques 1 (PDF)
+                </a>
+            </li>
+        </ul>
+
+        <h3>Travaux dirigés</h3>
+
+        <ul class="grille">
+            <li><a href="TD1_Mathématiques1_Economie.pdf">TD 1</a></li>
+            <li><a href="TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
+            <li><a href="TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
+            <li><a href="TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
+        </ul>
+
+        <h3>Solutions détaillées</h3>
+
+        <ul class="grille">
+            <li><a href="Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
+            <li><a href="Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
+            <li><a href="Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
+            <li><a href="Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
+        </ul>
+
+        <h3>Entraînement et autoévaluation</h3>
+
+        <div class="qcm-box">
+
+            <ul>
+                <li>
+                    <a href="qcm_economie.html">
+                        QCM – Mathématiques 1 (Économie S1)
+                    </a>
+                </li>
+            </ul>
+
+            <p class="qcm-info">
+                10 questions à choix multiples ·
+                2 points par question ·
+                Note finale sur 20.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- GESTION S1                        -->
+    <!-- ================================= -->
+
+    <section id="gestion">
+
+        <h2>Mathématiques (Gestion S1)</h2>
+
+        <h3>Cours magistral</h3>
+
+        <ul>
+            <li>
+                <a href="COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
+                    Cours Mathématiques (PDF)
+                </a>
+            </li>
+        </ul>
+
+        <h3>Travaux dirigés</h3>
+
+        <ul class="grille">
+            <li><a href="TD1_Mathématiques.pdf">TD 1</a></li>
+            <li><a href="TD2_Mathematiques.pdf">TD 2</a></li>
+            <li><a href="TD3_Mathematiques.pdf">TD 3</a></li>
+            <li><a href="TD4_Mathematiques.pdf">TD 4</a></li>
+        </ul>
+
+        <h3>Solutions détaillées</h3>
+
+        <ul class="grille">
+            <li><a href="Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
+            <li><a href="Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
+            <li><a href="Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
+            <li><a href="Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
+        </ul>
+
+        <h3>Entraînement et autoévaluation</h3>
+
+        <div class="qcm-box">
+
+            <ul>
+                <li>
+                    <a href="qcm_gestion.html">
+                        QCM – Mathématiques (Gestion S1)
+                    </a>
+                </li>
+            </ul>
+
+            <p class="qcm-info">
+                10 questions à choix multiples ·
+                2 points par question ·
+                Note finale sur 20.
+            </p>
+
+        </div>
+
+    </section>
+
 </main>
-<footer>Cours magistraux et travaux dirigés, Faculté d’économie et de gestion d’Errachidia</footer>
+
+<footer>
+
+    Cours magistraux et travaux dirigés
+    <br>
+    Faculté d’Économie et de Gestion d’Errachidia
+
+</footer>
+
 </body>
 </html>
+
