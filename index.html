@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -25,9 +26,7 @@
 
 * { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -71,9 +70,7 @@ header h1 {
     font-size: 2.5rem;
 }
 
-header h1 span {
-    color: #e6c477;
-}
+header h1 span { color: #e6c477; }
 
 .platform-title {
     display: inline-block;
@@ -94,9 +91,7 @@ header p {
     font-size: .94rem;
 }
 
-nav {
-    margin-top: 1.4rem;
-}
+nav { margin-top: 1.4rem; }
 
 nav a {
     display: inline-block;
@@ -190,6 +185,51 @@ main {
     font-weight: 700;
 }
 
+/* MESSAGE SUR LA VOCATION DE LA PLATEFORME */
+
+.pedagogie-note {
+    position: relative;
+    margin: 1.7rem 0;
+    padding: 1.5rem 1.6rem 1.5rem 1.8rem;
+    background: linear-gradient(115deg, #edf4fa, #f8fbfd);
+    border: 1px solid #d8e5ef;
+    border-left: 5px solid var(--gold);
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(23,54,83,.045);
+}
+
+.pedagogie-note h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 .8rem;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.22rem;
+}
+
+.pedagogie-note h2 span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.35rem;
+}
+
+.pedagogie-note p {
+    margin: .65rem 0;
+    color: #506478;
+    font-size: .9rem;
+    text-align: justify;
+}
+
+.pedagogie-note .message-final {
+    margin-top: 1rem;
+    padding: .8rem 1rem;
+    background: rgba(255,255,255,.75);
+    border-radius: 7px;
+    color: var(--navy);
+    font-weight: 700;
+    border-left: 3px solid var(--gold);
+}
+
 /* CONSEILS */
 
 .conseils {
@@ -208,9 +248,7 @@ main {
     font-size: 1.2rem;
 }
 
-.conseils p {
-    margin: 0 0 .8rem;
-}
+.conseils p { margin: 0 0 .8rem; }
 
 .conseils ol {
     margin: 0;
@@ -233,9 +271,7 @@ section.cours {
     box-shadow: 0 4px 18px rgba(23,54,83,.055);
 }
 
-section.gestion {
-    border-top-color: var(--green);
-}
+section.gestion { border-top-color: var(--green); }
 
 .section-title {
     display: flex;
@@ -342,9 +378,7 @@ li a:hover {
     transition: .25s;
 }
 
-.gestion .qcm a {
-    background: var(--green);
-}
+.gestion .qcm a { background: var(--green); }
 
 .qcm a:hover {
     opacity: .9;
@@ -360,13 +394,9 @@ li a:hover {
 
 /* ESPACES EN COURS DE REALISATION */
 
-.projets {
-    margin: 2rem 0;
-}
+.projets { margin: 2rem 0; }
 
-.projets-heading {
-    margin-bottom: 1rem;
-}
+.projets-heading { margin-bottom: 1rem; }
 
 .projets-heading h2 {
     color: var(--navy);
@@ -428,10 +458,6 @@ li a:hover {
     font-weight: 700;
 }
 
-.projet-card p span {
-    margin-right: 4px;
-}
-
 /* PIED DE PAGE */
 
 footer {
@@ -445,9 +471,7 @@ footer {
     line-height: 1.8;
 }
 
-footer strong {
-    color: white;
-}
+footer strong { color: white; }
 
 footer .footer-sub {
     color: #b8c8d7;
@@ -475,30 +499,27 @@ footer .top-link:hover {
 /* RESPONSIVE */
 
 @media(max-width:650px) {
-    header h1 {
-        font-size: 2rem;
-    }
+    header h1 { font-size: 2rem; }
 
-    .logo-feg img {
-        height: 56px;
-    }
+    .logo-feg img { height: 56px; }
 
-    .projets-grid {
-        grid-template-columns: 1fr;
-    }
+    .projets-grid { grid-template-columns: 1fr; }
 
-    section.cours, .conseils, .actualites {
+    section.cours,
+    .conseils,
+    .actualites,
+    .pedagogie-note {
         padding: 1.1rem;
     }
 
-    .section-title h2 {
-        font-size: 1.1rem;
-    }
+    .section-title h2 { font-size: 1.1rem; }
 
     nav a {
         padding: .45rem .8rem;
         font-size: .8rem;
     }
+
+    .pedagogie-note p { text-align: left; }
 }
 </style>
 </head>
@@ -572,6 +593,48 @@ footer .top-link:hover {
     </article>
 
 </div>
+
+<!-- MESSAGE IMPORTANT SUR LA VOCATION DE LA PLATEFORME -->
+
+<aside class="pedagogie-note" role="note" aria-label="Rôle de l'espace de ressources pédagogiques">
+
+    <h2>
+        <span>🎓</span>
+        Le rôle de cet espace de ressources pédagogiques
+    </h2>
+
+    <p>
+        Cet espace a pour vocation d'accompagner les étudiants
+        dans leur apprentissage et de faciliter la consolidation
+        de leurs connaissances. Il ne remplace en aucun cas
+        les cours magistraux, ni la présence et la participation
+        active aux séances en présentiel.
+    </p>
+
+    <p>
+        En classe, plusieurs notions sont expliquées et approfondies
+        au-delà de ce qui figure dans les supports écrits.
+        Les cours constituent également un cadre privilégié
+        d'échange, de réflexion, de questions et de clarification
+        des difficultés rencontrées.
+    </p>
+
+    <p>
+        Les ressources disponibles sur cette plateforme interviennent
+        donc en complément du travail réalisé en classe.
+        Elles permettent de revenir sur les notions étudiées,
+        de renforcer les acquis et de consolider progressivement
+        les connaissances et les compétences développées
+        tout au long du semestre.
+    </p>
+
+    <p class="message-final">
+        La plateforme accompagne le cours ; elle ne le remplace pas.
+        La présence, l'écoute, la participation et le travail personnel
+        restent essentiels à votre réussite.
+    </p>
+
+</aside>
 
 <!-- CONSEILS METHODOLOGIQUES -->
 
@@ -729,7 +792,6 @@ footer .top-link:hover {
 
 <section class="projets" id="autres-formations">
 
-    
     <div class="projets-heading">
         <h2>🎓 Autres espaces pédagogiques</h2>
         <p>
@@ -767,26 +829,29 @@ footer .top-link:hover {
         <article class="projet-card">
             <div class="projet-icon">🧮</div>
             <div>
-                <h3>Cycle d'ingénieur IFA</h3>
-                <p>◷ · En cours de réalisation</p>
+                <h3>Analyse numérique matricielle</h3>
+                <p>◷ Cycle d'ingénieur IFA · En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">💻</div>
+            <div>
+                <h3>Informatique Appliquée (S2)</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">💻</div>
+            <div>
+                <h3>Informatique Appliquée (S4)</h3>
+                <p>◷ En cours de réalisation</p>
             </div>
         </article>
 
     </div>
 
-    <div class="projet-card">
-    <div class="projet-icon">💻</div>
-    <h3>Informatique Appliquée (S2)</h3>
-    <span class="statut">◷ En cours de réalisation</span>
-</div>
-
-<div class="projet-card">
-    <div class="projet-icon">💻</div>
-    <h3>Informatique Appliquée (S4)</h3>
-    <span class="statut">◷ En cours de réalisation</span>
-</div>
-
-    
 </section>
 
 </main>
