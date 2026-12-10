@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM — Mathématiques — Gestion S1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#17243a;font-family:Georgia,serif;line-height:1.6}
+header{background:#16816d;color:white;text-align:center;padding:1.8rem 1rem;border-bottom:5px solid #d4a23a}
+main{max-width:850px;margin:2rem auto;padding:0 1rem}.panel{background:white;border-radius:10px;padding:1.4rem;box-shadow:0 3px 14px #14243a12}
+.meta{color:#52657a;font-size:.95rem}.question{padding:1rem 0;border-bottom:1px solid #dce4ec}.question:last-child{border:0}
+.option{display:block;padding:.55rem .7rem;margin:.4rem 0;border:1px solid #d4dee8;border-radius:6px;cursor:pointer}
+.option:hover{background:#f2f6fa}.option input{margin-right:.55rem}
+button{background:#16816d;color:white;border:0;border-radius:6px;padding:.8rem 1.2rem;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.result{margin-top:1.2rem;padding:1rem;background:#eef7f1;border-left:4px solid #26834a;border-radius:6px}
+.explanation{font-size:.94rem;color:#40536a;margin:.5rem 0 0}.hidden{display:none}
+.back{display:inline-block;margin:0 0 1rem;color:white}
+footer{text-align:center;color:#66778a;padding:1.5rem}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="index.html">← Retour aux cours</a>
+<h1>QCM — Mathématiques — Gestion S1</h1>
+<p>10 questions · 2 points par question · Note sur 20</p>
+</header>
+<main>
+<div class="panel">
+<p id="status" class="meta">Chargement de la banque de questions…</p>
+<div id="quiz"></div>
+<div class="actions">
+<button id="submit" disabled>Valider mes réponses</button>
+<button id="restart" class="hidden" type="button">Nouvelle tentative</button>
+</div>
+<div id="result" class="result hidden" aria-live="polite"></div>
+</div>
+</main>
+<footer>Faculté d’Économie et de Gestion d’Errachidia</footer>
+<script>
+"use strict";
+const BANK_URL = "questions/gestion.json";
+const QUESTION_COUNT = 10;
+const POINTS = 2;
+let bank = [];
+let selected = [];
+let submitted = false;
+
+const quizEl = document.getElementById("quiz");
+const statusEl = document.getElementById("status");
+const submitBtn = document.getElementById("submit");
+const restartBtn = document.getElementById("restart");
+const resultEl = document.getElementById("result");
+
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function validQuestion(q) {
+  return q && typeof q.question === "string" &&
+    Array.isArray(q.choices) && q.choices.length === 4 &&
+    Number.isInteger(q.correct_index) && q.correct_index >= 0 &&
+    q.correct_index < 4;
+}
+
+function startAttempt() {
+  submitted = false;
+  selected = [];
+  resultEl.classList.add("hidden");
+  resultEl.innerHTML = "";
+  restartBtn.classList.add("hidden");
+  submitBtn.disabled = false;
+  const chosen = shuffle(bank).slice(0, QUESTION_COUNT);
+  quizEl.innerHTML = "";
+  chosen.forEach((q, i) => {
+    const block = document.createElement("section");
+    block.className = "question";
+    const title = document.createElement("h3");
+    title.textContent = `${i + 1}. ${q.question}`;
+    block.appendChild(title);
+    q.choices.forEach((choice, j) => {
+      const label = document.createElement("label");
+      label.className = "option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q${i}`;
+      input.value = String(j);
+      input.addEventListener("change", () => selected[i] = j);
+      label.append(input, document.createTextNode(choice));
+      block.appendChild(label);
+    });
+    quizEl.appendChild(block);
+  });
+  window.currentQuestions = chosen;
+}
+
+function submitAttempt() {
+  if (submitted) return;
+  const unanswered = window.currentQuestions.filter((q, i) => !Number.isInteger(selected[i])).length;
+  if (unanswered) {
+    if (!confirm(`Il reste ${unanswered} question(s) sans réponse. Souhaites-tu tout de même valider ?`)) return;
+  }
+  submitted = true;
+  let correct = 0;
+  window.currentQuestions.forEach((q, i) => {
+    if (selected[i] === q.correct_index) correct++;
+    const block = quizEl.children[i];
+    const explanation = document.createElement("p");
+    explanation.className = "explanation";
+    explanation.textContent =
+      `Réponse correcte : ${q.choices[q.correct_index]}. ${q.explanation || ""}`;
+    block.appendChild(explanation);
+    block.querySelectorAll("input").forEach(input => input.disabled = true);
+  });
+  const score = correct * POINTS;
+  resultEl.innerHTML = `<strong>Résultat : ${score}/20</strong><br>${correct} bonne(s) réponse(s) sur 10.`;
+  resultEl.classList.remove("hidden");
+  submitBtn.disabled = true;
+  restartBtn.classList.remove("hidden");
+}
+
+submitBtn.addEventListener("click", submitAttempt);
+restartBtn.addEventListener("click", startAttempt);
+
+fetch(BANK_URL, {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error("Impossible de lire la banque de questions."); return r.json(); })
+  .then(data => {
+    bank = Array.isArray(data.questions) ? data.questions.filter(validQuestion) : [];
+    if (bank.length < QUESTION_COUNT) {
+      statusEl.textContent = `La banque contient ${bank.length} question(s) validée(s). Le QCM sera disponible dès qu'elle contiendra au moins 10 questions approuvées par l'enseignant.`;
+      return;
+    }
+    statusEl.textContent = `Banque disponible : ${bank.length} questions. Une sélection aléatoire de 10 questions sera proposée à chaque tentative.`;
+    submitBtn.disabled = false;
+    startAttempt();
+  })
+  .catch(err => {
+    statusEl.textContent = err.message + " Réessaie plus tard.";
+  });
+</script>
+</body>
+</html>
