@@ -1,11 +1,11 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Pr. Mohamed MEHDAOUI – Cours et travaux dirigés</title>
+<title>Pr. Mohamed MEHDAOUI – Enseignement</title>
 
 <style>
 * {
@@ -22,7 +22,7 @@ body {
 
 header {
     background: #153a5b;
-    color: #fff;
+    color: white;
     padding: 2.5rem 1.2rem;
     border-bottom: 6px solid #d4a23a;
     text-align: center;
@@ -44,12 +44,11 @@ nav {
 nav a {
     display: inline-block;
     margin: .3rem;
-    padding: .4rem 1.2rem;
+    padding: .5rem 1.2rem;
     border: 1px solid #d4a23a;
     border-radius: 2rem;
-    color: #fff;
+    color: white;
     text-decoration: none;
-    transition: .2s;
 }
 
 nav a:hover {
@@ -58,18 +57,22 @@ nav a:hover {
 }
 
 main {
-    max-width: 52rem;
+    max-width: 850px;
     margin: auto;
     padding: 1rem;
 }
 
 section {
-    background: #fff;
+    background: white;
     margin: 1.5rem 0;
     padding: 1.5rem;
     border-radius: .6rem;
-    border-top: 4px solid #1f5f8b;
+    border-top: 5px solid #1f5f8b;
     box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+section.gestion {
+    border-top-color: #16816d;
 }
 
 h2 {
@@ -80,7 +83,6 @@ h2 {
 h3 {
     margin: 1.4rem 0 .6rem;
     font-size: 1.05rem;
-    color: #344b63;
 }
 
 ul {
@@ -99,10 +101,9 @@ li a {
     transition: .2s;
 }
 
-li a:hover,
-li a:focus {
+li a:hover {
     background: #1f5f8b;
-    color: #fff;
+    color: white;
 }
 
 .grille {
@@ -111,33 +112,43 @@ li a:focus {
     gap: .6rem;
 }
 
-/* Zone QCM */
-
-.qcm-box {
+.qcm {
     margin-top: 1rem;
-    padding: 1.2rem;
-    background: #f0f6fb;
-    border: 1px solid #c5d9e9;
-    border-left: 4px solid #d4a23a;
-    border-radius: .5rem;
+    padding: 1.4rem;
+    border-radius: .6rem;
+    background: #edf4fa;
+    border-left: 5px solid #d4a23a;
 }
 
-.qcm-box a {
-    font-weight: bold;
+.gestion .qcm {
+    background: #edf8f5;
+    border-left-color: #16816d;
+}
+
+.qcm a {
+    display: block;
+    padding: .9rem;
+    text-align: center;
     background: #153a5b;
-    color: #fff;
-    border: none;
+    color: white;
+    border-radius: .4rem;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-.qcm-box a:hover {
-    background: #d4a23a;
-    color: #153a5b;
+.gestion .qcm a {
+    background: #16816d;
+}
+
+.qcm a:hover {
+    opacity: .85;
 }
 
 .qcm-info {
-    font-size: .9rem;
+    text-align: center;
     color: #52657a;
-    margin-top: .5rem;
+    font-size: .9rem;
+    margin-bottom: 0;
 }
 
 footer {
@@ -147,7 +158,7 @@ footer {
     color: #52657a;
 }
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
     header h1 {
         font-size: 1.7rem;
     }
@@ -166,7 +177,8 @@ footer {
     <h1>Pr. Mohamed MEHDAOUI</h1>
 
     <p>
-        Maître de Conférences à la Faculté d’Économie et de Gestion d’Errachidia
+        Maître de Conférences à la Faculté d’Économie
+        et de Gestion d’Errachidia
     </p>
 
     <p>
@@ -184,122 +196,126 @@ footer {
 
 <main>
 
-    <!-- ================================= -->
-    <!-- ECONOMIE S1                       -->
-    <!-- ================================= -->
+<!-- ====================================== -->
+<!-- PARCOURS ECONOMIE S1                   -->
+<!-- ====================================== -->
 
-    <section id="economie">
+<section id="economie">
 
-        <h2>Mathématiques 1 (Économie S1)</h2>
+    <h2>Mathématiques 1 – Économie S1</h2>
 
-        <h3>Cours magistral</h3>
+    <h3>Cours magistral</h3>
 
-        <ul>
-            <li>
-                <a href="COURS_FINAL_Mathematiques1_Economie.pdf">
-                    Cours Mathématiques 1 (PDF)
-                </a>
-            </li>
-        </ul>
+    <ul>
+        <li>
+            <a href="COURS_FINAL_Mathematiques1_Economie.pdf">
+                Cours Mathématiques 1 (PDF)
+            </a>
+        </li>
+    </ul>
 
-        <h3>Travaux dirigés</h3>
+    <h3>Travaux dirigés</h3>
 
-        <ul class="grille">
-            <li><a href="TD1_Mathématiques1_Economie.pdf">TD 1</a></li>
-            <li><a href="TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
-            <li><a href="TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
-            <li><a href="TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
-        </ul>
+    <ul class="grille">
+        <li><a href="TD1_Mathématiques1_Economie.pdf">TD 1</a></li>
+        <li><a href="TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
+        <li><a href="TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
+        <li><a href="TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
+    </ul>
 
-        <h3>Solutions détaillées</h3>
+    <h3>Solutions détaillées</h3>
 
-        <ul class="grille">
-            <li><a href="Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
-            <li><a href="Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
-            <li><a href="Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
-            <li><a href="Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
-        </ul>
+    <ul class="grille">
+        <li><a href="Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
+        <li><a href="Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
+        <li><a href="Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
+        <li><a href="Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
+    </ul>
 
-        <h3>Entraînement et autoévaluation</h3>
+    <!-- QCM ECONOMIE -->
 
-        <div class="qcm-box">
+    <h3>Autoévaluation – Économie S1</h3>
 
-            <ul>
-                <li>
-                    <a href="qcm_economie.html">
-                        QCM – Mathématiques 1 (Économie S1)
-                    </a>
-                </li>
-            </ul>
+    <div class="qcm">
 
-            <p class="qcm-info">
-                10 questions à choix multiples ·
-                2 points par question ·
-                Note finale sur 20.
-            </p>
+        <a href="qcm_economie.html">
+            Accéder au QCM d'Économie S1
+        </a>
 
-        </div>
+        <p class="qcm-info">
+            10 questions aléatoires – 2 points par question –
+            Note sur 20.
+        </p>
 
-    </section>
+        <p class="qcm-info">
+            Questions élaborées à partir du cours et des TD
+            d'Économie S1.
+        </p>
+
+    </div>
+
+</section>
 
 
-    <!-- ================================= -->
-    <!-- GESTION S1                        -->
-    <!-- ================================= -->
+<!-- ====================================== -->
+<!-- PARCOURS GESTION S1                    -->
+<!-- ====================================== -->
 
-    <section id="gestion">
+<section id="gestion" class="gestion">
 
-        <h2>Mathématiques (Gestion S1)</h2>
+    <h2>Mathématiques – Gestion S1</h2>
 
-        <h3>Cours magistral</h3>
+    <h3>Cours magistral</h3>
 
-        <ul>
-            <li>
-                <a href="COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
-                    Cours Mathématiques (PDF)
-                </a>
-            </li>
-        </ul>
+    <ul>
+        <li>
+            <a href="COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
+                Cours Mathématiques (PDF)
+            </a>
+        </li>
+    </ul>
 
-        <h3>Travaux dirigés</h3>
+    <h3>Travaux dirigés</h3>
 
-        <ul class="grille">
-            <li><a href="TD1_Mathématiques.pdf">TD 1</a></li>
-            <li><a href="TD2_Mathematiques.pdf">TD 2</a></li>
-            <li><a href="TD3_Mathematiques.pdf">TD 3</a></li>
-            <li><a href="TD4_Mathematiques.pdf">TD 4</a></li>
-        </ul>
+    <ul class="grille">
+        <li><a href="TD1_Mathématiques.pdf">TD 1</a></li>
+        <li><a href="TD2_Mathematiques.pdf">TD 2</a></li>
+        <li><a href="TD3_Mathematiques.pdf">TD 3</a></li>
+        <li><a href="TD4_Mathematiques.pdf">TD 4</a></li>
+    </ul>
 
-        <h3>Solutions détaillées</h3>
+    <h3>Solutions détaillées</h3>
 
-        <ul class="grille">
-            <li><a href="Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
-            <li><a href="Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
-            <li><a href="Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
-            <li><a href="Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
-        </ul>
+    <ul class="grille">
+        <li><a href="Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
+        <li><a href="Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
+        <li><a href="Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
+        <li><a href="Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
+    </ul>
 
-        <h3>Entraînement et autoévaluation</h3>
+    <!-- QCM GESTION -->
 
-        <div class="qcm-box">
+    <h3>Autoévaluation – Gestion S1</h3>
 
-            <ul>
-                <li>
-                    <a href="qcm_gestion.html">
-                        QCM – Mathématiques (Gestion S1)
-                    </a>
-                </li>
-            </ul>
+    <div class="qcm">
 
-            <p class="qcm-info">
-                10 questions à choix multiples ·
-                2 points par question ·
-                Note finale sur 20.
-            </p>
+        <a href="qcm_gestion.html">
+            Accéder au QCM de Gestion S1
+        </a>
 
-        </div>
+        <p class="qcm-info">
+            10 questions aléatoires – 2 points par question –
+            Note sur 20.
+        </p>
 
-    </section>
+        <p class="qcm-info">
+            Questions élaborées à partir du cours et des TD
+            de Gestion S1.
+        </p>
+
+    </div>
+
+</section>
 
 </main>
 
@@ -313,4 +329,5 @@ footer {
 
 </body>
 </html>
+
 
