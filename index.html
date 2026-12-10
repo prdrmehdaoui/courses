@@ -26,7 +26,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
 
 body {
     margin: 0;
@@ -117,6 +120,64 @@ main {
     max-width: 950px;
     margin: auto;
     padding: 1rem 1.2rem;
+}
+
+/* NAVIGATION RAPIDE VERS LES FILIERES */
+
+.navigation-filieres {
+    margin: 1.5rem 0;
+    padding: 1.4rem 1.5rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(23,54,83,.05);
+    text-align: center;
+}
+
+.navigation-filieres h2 {
+    margin: 0 0 .3rem;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+}
+
+.navigation-filieres .nav-description {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.filieres-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filieres-links a {
+    display: inline-block;
+    padding: .65rem 1.15rem;
+    background: #edf4fa;
+    border: 1px solid #dce7ef;
+    border-radius: 25px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: .86rem;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.filieres-links a:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.filieres-links a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 /* ACTUALITES */
@@ -269,6 +330,7 @@ section.cours {
     border-radius: 12px;
     border-top: 4px solid var(--blue);
     box-shadow: 0 4px 18px rgba(23,54,83,.055);
+    scroll-margin-top: 20px;
 }
 
 section.gestion { border-top-color: var(--green); }
@@ -394,7 +456,10 @@ li a:hover {
 
 /* ESPACES EN COURS DE REALISATION */
 
-.projets { margin: 2rem 0; }
+.projets {
+    margin: 2rem 0;
+    scroll-margin-top: 20px;
+}
 
 .projets-heading { margin-bottom: 1rem; }
 
@@ -520,6 +585,26 @@ footer .top-link:hover {
     }
 
     .pedagogie-note p { text-align: left; }
+
+    .navigation-filieres {
+        padding: 1.1rem;
+    }
+
+    .filieres-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filieres-links a {
+        padding: .65rem .4rem;
+        font-size: .78rem;
+    }
+}
+
+@media(max-width:380px) {
+    .filieres-links {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -549,7 +634,7 @@ footer .top-link:hover {
         FST Errachidia
     </p>
 
-    <nav>
+    <nav aria-label="Navigation principale">
         <a href="#actualites">📢 Actualités</a>
         <a href="#economie">📊 Économie S1</a>
         <a href="#gestion">📈 Gestion S1</a>
@@ -559,6 +644,29 @@ footer .top-link:hover {
 </header>
 
 <main>
+
+<!-- NAVIGATION RAPIDE VERS LES FILIERES -->
+
+<div class="navigation-filieres" aria-label="Accès rapide aux filières">
+
+    <h2>🎓 Naviguer vers votre filière</h2>
+
+    <p class="nav-description">
+        Sélectionnez votre filière pour accéder directement
+        aux ressources pédagogiques correspondantes.
+    </p>
+
+    <div class="filieres-links">
+
+        <a href="#economie">📊 Économie S1</a>
+
+        <a href="#gestion">📈 Gestion S1</a>
+
+        <a href="#autres-formations">🎓 Autres formations</a>
+
+    </div>
+
+</div>
 
 <!-- ANNONCES ET ACTUALITES -->
 
@@ -605,33 +713,35 @@ footer .top-link:hover {
 
     <p>
         Cet espace a pour vocation d'accompagner les étudiants
-        dans leur apprentissage et de faciliter la consolidation
-        de leurs connaissances. Il ne remplace en aucun cas
-        les cours magistraux, ni la présence et la participation
-        active aux séances en présentiel.
+        dans leur parcours universitaire et de favoriser
+        l'approfondissement de leurs connaissances. Il ne se substitue
+        en aucun cas aux enseignements magistraux, ni à l'assiduité
+        et à la participation active aux séances d'enseignement présentiel.
     </p>
 
     <p>
-       En effet, les enseignements magistraux ne se limitent pas au contenu 
-        des supports mis à disposition. Ils permettent d'approfondir certaines notions,
-        de développer des raisonnements complémentaires et d'aborder plusieurs aspects qui 
-        ne figurent pas nécessairement dans les documents pédagogiques. 
-        Ils constituent également un cadre privilégié d'échange intellectuel, de discussion, de questionnement
-        et de clarification des difficultés rencontrées.
+        En effet, les enseignements magistraux ne se limitent pas au contenu
+        des supports mis à disposition. Ils permettent d'approfondir
+        certaines notions, de développer des raisonnements complémentaires
+        et d'aborder plusieurs aspects qui ne figurent pas nécessairement
+        dans les documents pédagogiques. Ils constituent également
+        un cadre privilégié d'échange intellectuel, de discussion,
+        de questionnement et de clarification des difficultés rencontrées.
     </p>
 
     <p>
-        Les ressources disponibles sur cette plateforme interviennent
-        donc en complément du travail réalisé durant le semestre.
-        Elles permettent de revenir sur les notions étudiées,
-        de renforcer les acquis et de consolider progressivement
-        les connaissances et les compétences développées.
+        Les ressources proposées sur cette plateforme s'inscrivent ainsi
+        dans une démarche complémentaire aux enseignements dispensés
+        durant le semestre. Elles permettent de reprendre les notions
+        étudiées, de consolider les acquis et d'approfondir progressivement
+        les connaissances et les compétences développées au fil de la formation.
     </p>
 
     <p class="message-final">
-        La plateforme accompagne le cours ; elle ne le remplace pas.
-        La présence, l'écoute, la participation et le travail personnel
-        restent essentiels à votre réussite.
+        Cet espace constitue un outil d'accompagnement et de consolidation
+        des apprentissages, et non une alternative aux enseignements présentiels.
+        L'assiduité, l'implication personnelle et le travail régulier
+        demeurent indispensables à la réussite universitaire.
     </p>
 
 </aside>
@@ -643,17 +753,19 @@ footer .top-link:hover {
     <h2>📌 Conseils méthodologiques aux étudiants</h2>
 
     <p>
-        Cher(e)s étudiant(e)s, pour bien préparer vos examens et tirer pleinement profit des ressources mises à votre disposition, suivez cette démarche étape par étape :
+        Chers étudiants, pour bien préparer vos examens et tirer pleinement
+        profit des ressources mises à votre disposition, suivez cette
+        démarche étape par étape :
     </p>
 
     <ol>
         <li><strong>Lire le cours :</strong> Commencez par lire attentivement chaque chapitre du cours magistral afin d'assimiler les notions et définitions essentielles.</li>
 
-        <li><strong>Traiter la série de TD :</strong> Passez ensuite à la série d'exercices correspondante et cherchez les questions par vous-même avant de regarder le corrigé.</li>
+        <li><strong>Traiter la série de TD :</strong> Passez ensuite à la série d'exercices correspondante et cherchez les questions par vous-même avant de consulter le corrigé.</li>
 
         <li><strong>Vérifier vos réponses :</strong> Comparez votre travail avec les solutions détaillées pour valider votre démarche et corriger vos erreurs.</li>
 
-        <li><strong>Passer aux QCM :</strong> Une fois le travail sur les chapitres et les TD terminé, lancez le QCM d'autoévaluation pour consulter votre note et repérer précisément les points où vous avez commis des erreurs.</li>
+        <li><strong>Passer aux QCM :</strong> Une fois le travail sur les chapitres et les TD terminé, lancez le QCM d'autoévaluation pour consulter votre note et repérer précisément les points à améliorer.</li>
 
         <li><strong>Recommencer l'entraînement :</strong> Générez un nouveau QCM aléatoire, retravaillez les notions mal maîtrisées et répétez l'opération autant de fois que nécessaire.</li>
     </ol>
@@ -796,7 +908,7 @@ footer .top-link:hover {
         <h2>🎓 Autres espaces pédagogiques</h2>
         <p>
             De nouveaux espaces de formation seront progressivement
-            mis à la disposition des étudiant(e)s.
+            mis à la disposition des étudiants.
         </p>
     </div>
 
@@ -880,5 +992,6 @@ footer .top-link:hover {
 
 </body>
 </html>
+
 
 
