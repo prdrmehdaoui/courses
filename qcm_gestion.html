@@ -1,378 +1,529 @@
 
-
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QCM Mathématiques - Gestion S1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Mathématiques – Gestion S1</title>
 
-    <!-- Configuration MathJax : à placer AVANT son chargement -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true
-            },
-            options: {
-                skipHtmlTags: [
-                    'script', 'noscript', 'style',
-                    'textarea', 'pre', 'code'
-                ]
-            },
-            startup: {
-                typeset: false
-            }
-        };
-    </script>
+<!-- Configuration MathJax -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    startup: {
+        typeset: false
+    },
+    options: {
+        skipHtmlTags: [
+            'script', 'noscript', 'style',
+            'textarea', 'pre', 'code'
+        ]
+    }
+};
+</script>
 
-    <!-- Un seul chargement MathJax, sans async -->
-    <script
-        defer
-        id="MathJax-script"
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
+<!-- Chargement de MathJax -->
+<script
+    id="MathJax-script"
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 950px;
-            margin: 30px auto;
-            padding: 20px;
-            background: #f4f6f9;
-            color: #222;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            text-align: center;
-            color: #183b65;
-        }
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    color: #17243a;
+    background: #eef2f6;
+}
 
-        .question {
-            background: white;
-            padding: 20px;
-            margin: 18px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 7px #00000012;
-        }
+header {
+    background: #16816d;
+    color: white;
+    padding: 2rem 1.2rem;
+    border-bottom: 6px solid #d4a23a;
+    text-align: center;
+}
 
-        .question h3 {
-            color: #183b65;
-        }
+header a.retour {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .4rem 1rem;
+    border: 1px solid #d4a23a;
+    border-radius: 2rem;
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: .2s;
+}
 
-        .option {
-            display: block;
-            padding: 9px;
-            margin: 7px 0;
-            background: #f4f6f9;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+header a.retour:hover {
+    background: #d4a23a;
+    color: #153a5b;
+}
 
-        .option:hover {
-            background: #e5edf8;
-        }
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
 
-        button {
-            display: block;
-            margin: 25px auto;
-            padding: 12px 28px;
-            border: none;
-            border-radius: 7px;
-            background: #183b65;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
+header p {
+    margin: .5rem 0 0;
+    font-size: 1rem;
+    opacity: .95;
+}
 
-        button:hover {
-            background: #28588d;
-        }
+main {
+    max-width: 850px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
 
-        .correction {
-            display: none;
-            margin-top: 12px;
-            padding: 12px;
-            background: #eaf5ed;
-            border-left: 4px solid #27934a;
-            border-radius: 5px;
-        }
+.card {
+    background: white;
+    padding: 1.8rem;
+    border-radius: .6rem;
+    border-top: 5px solid #16816d;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    margin-bottom: 1.5rem;
+}
 
-        #score {
-            text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-        }
-    </style>
+.badge {
+    display: inline-block;
+    background: #edf8f5;
+    color: #16816d;
+    border: 1px solid #16816d;
+    padding: .2rem .7rem;
+    border-radius: 1rem;
+    font-size: .82rem;
+    font-weight: bold;
+    margin-bottom: .6rem;
+}
+
+.question-titre {
+    font-size: 1.12rem;
+    font-weight: bold;
+    margin: .4rem 0 1rem;
+    color: #153a5b;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+}
+
+label.option {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border: 1px solid #cdd8e3;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .15s;
+}
+
+label.option:hover {
+    background: #f4faf8;
+    border-color: #16816d;
+}
+
+label.option.correct {
+    background: #e6f7ed;
+    border-color: #1e8e5a;
+    color: #115737;
+    font-weight: bold;
+}
+
+label.option.incorrect {
+    background: #fdecea;
+    border-color: #d93025;
+    color: #8c1d18;
+}
+
+.explication {
+    display: none;
+    margin-top: 1rem;
+    padding: .9rem 1.1rem;
+    background: #f8fafc;
+    border-left: 4px solid #153a5b;
+    border-radius: .3rem;
+    font-size: .95rem;
+}
+
+.actions {
+    text-align: center;
+    margin: 1.5rem 0 2.5rem;
+}
+
+button.btn {
+    background: #16816d;
+    color: white;
+    border: none;
+    padding: .95rem 2rem;
+    font-size: 1.05rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .2s;
+    margin: .4rem;
+}
+
+button.btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+button.btn-secondary {
+    background: #153a5b;
+}
+
+#resultat-box {
+    display: none;
+    text-align: center;
+    background: #edf8f5;
+    border: 2px solid #16816d;
+    padding: 1.5rem;
+    border-radius: .6rem;
+    margin-bottom: 1.5rem;
+}
+
+#resultat-box h2 {
+    margin: 0 0 .5rem;
+    color: #153a5b;
+    font-size: 1.6rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .9rem;
+    color: #52657a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 1.1rem;
+    }
+
+    button.btn {
+        width: 100%;
+        margin: .4rem 0;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>QCM Mathématiques - Gestion S1</h1>
+<header>
+    <a href="./index.html" class="retour">← Retour aux cours</a>
+    <h1>QCM — Mathématiques — Gestion S1</h1>
+    <p>10 questions aléatoires • 2 points par question • Note sur 20</p>
+</header>
 
-    <div id="quiz-container">
-        Chargement des questions...
+<main>
+
+    <div id="resultat-box">
+        <h2 id="score-affiche">Note : -- / 20</h2>
+        <p id="mention-affiche"></p>
     </div>
 
-    <button id="validate-btn" type="button">
-        Valider mes réponses
-    </button>
+    <div id="quiz-container"></div>
 
-    <div id="score"></div>
+    <div class="actions">
+        <button id="btn-valider" class="btn" onclick="validerQCM()">
+            Valider mes réponses
+        </button>
 
-    <script>
-        /*
-         * BANQUE DE QUESTIONS
-         * Remplace les exemples par ta banque complète.
-         * Les formules mathématiques doivent être écrites
-         * entre $...$ ou $$...$$.
-         */
+        <button id="btn-nouveau" class="btn btn-secondary" onclick="genererQCM()">
+            🔄 Nouveau tirage (10 questions)
+        </button>
+    </div>
 
-        const questions = [
-            {
-                chapitre: "Chapitre 1 : Fonctions",
-                question: "Soit $f(x)=x^2+3x+2$. Calculer $f(2)$.",
-                options: [
-                    "$8$",
-                    "$10$",
-                    "$12$",
-                    "$14$"
-                ],
-                correct: 2,
-                explication: "On calcule : $f(2)=2^2+3\\times2+2=12$."
-            },
-            {
-                chapitre: "Chapitre 1 : Fonctions",
-                question: "La dérivée de $f(x)=x^3$ est :",
-                options: [
-                    "$x^2$",
-                    "$2x$",
-                    "$3x^2$",
-                    "$3x$"
-                ],
-                correct: 2,
-                explication: "La règle de dérivation donne : $f'(x)=3x^2$."
-            },
-            {
-                chapitre: "Chapitre 2 : Limites",
-                question: "Calculer $\\lim_{x\\to 2}(x^2+1)$.",
-                options: [
-                    "$3$",
-                    "$4$",
-                    "$5$",
-                    "$6$"
-                ],
-                correct: 2,
-                explication: "Par substitution directe : $2^2+1=5$."
-            },
-            {
-                chapitre: "Chapitre 3 : Intégrales",
-                question: "Une primitive de $f(x)=2x$ est :",
-                options: [
-                    "$x^2+C$",
-                    "$2x^2+C$",
-                    "$x+C$",
-                    "$2+C$"
-                ],
-                correct: 0,
-                explication: "Car $\\frac{d}{dx}(x^2+C)=2x$."
-            },
-            {
-                chapitre: "Chapitre 4 : Probabilités",
-                question: "Si $P(A)=0,4$, alors $P(\\overline A)$ vaut :",
-                options: [
-                    "$0,2$",
-                    "$0,4$",
-                    "$0,6$",
-                    "$0,8$"
-                ],
-                correct: 2,
-                explication: "$P(\\overline A)=1-P(A)=1-0,4=0,6$."
-            }
-        ];
+</main>
 
-        /*
-         * FILE D'ATTENTE POUR LES RENDUS MATHJAX
-         */
+<footer>
+    Faculté d’Économie et de Gestion d’Errachidia — Pr. Mohamed MEHDAOUI
+</footer>
 
-        let renduEnCours = Promise.resolve();
+<script>
 
-        /*
-         * FONCTION DE RENDU MATHJAX
-         */
+/* =====================================================
+   BANQUE DE QUESTIONS
+===================================================== */
 
-        async function actualiserMathJax(container) {
+const BANQUE_QUESTIONS = [
 
-            if (!container) {
-                container = document.getElementById("quiz-container");
-            }
+/* CHAPITRE 1 : FONCTION D'UNE VARIABLE RÉELLE */
 
-            if (!container) return;
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $v(x) = \\frac{1}{\\sqrt{x+2}}$ ?",
+    options: ["$]-2, +\\infty[$", "$[-2, +\\infty[$", "$\\mathbb{R} \\setminus \\{-2\\}$", "$]2, +\\infty[$"],
+    correct: 0,
+    explication: "La racine carrée est au dénominateur, il faut donc strictement $x + 2 > 0 \\iff x > -2$, soit $D_v = ]-2, +\\infty[$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $r(x) = \\ln(4 - x^2)$ ?",
+    options: ["$]-2, 2[$", "$[-2, 2]$", "$]-\\infty, -2[ \\cup ]2, +\\infty[$", "$]0, 4[$"],
+    correct: 0,
+    explication: "Il faut $4 - x^2 > 0 \\iff x^2 < 4 \\iff -2 < x < 2$, donc $D_r = ]-2, 2[$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $s(x) = \\sqrt{\\frac{x-1}{x+2}}$ ?",
+    options: ["$]-\\infty, -2[ \\cup [1, +\\infty[$", "$]-\\infty, -2] \\cup [1, +\\infty[$", "$]-2, 1]$", "$[1, +\\infty[$"],
+    correct: 0,
+    explication: "Il faut $x + 2 \\neq 0$ et $\\frac{x-1}{x+2} \\ge 0$. Le tableau de signes donne $D_s = ]-\\infty, -2[ \\cup [1, +\\infty[$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = x^2 - 4x + 3$. Quels sont les antécédents de $3$ par $f$ ?",
+    options: ["$x = 0$ et $x = 4$", "$x = 1$ et $x = 3$", "$x = 2$ uniquement", "$x = -1$ et $x = 3$"],
+    correct: 0,
+    explication: "$f(x) = 3 \\iff x^2 - 4x + 3 = 3 \\iff x(x - 4) = 0 \\iff x = 0$ ou $x = 4$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de la limite $\\lim_{x \\to +\\infty} \\frac{2x^2 + 3x - 1}{x^2 - 4}$ ?",
+    options: ["$2$", "$0$", "$+\\infty$", "$\\frac{1}{4}$"],
+    correct: 0,
+    explication: "En factorisant par le terme de plus haut degré $x^2$, le quotient des termes dominants vaut $\\frac{2x^2}{x^2} = 2$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de $\\lim_{x \\to 0} \\frac{\\sqrt{1+x} - 1}{x}$ ?",
+    options: ["$\\frac{1}{2}$", "$1$", "$0$", "$+\\infty$"],
+    correct: 0,
+    explication: "En multipliant par la quantité conjuguée, on obtient $\\frac{1}{\\sqrt{1+x}+1}$, qui tend vers $\\frac{1}{2}$ quand $x \\to 0$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = x^2 + 1$ si $x < 2$ et $f(x) = ax + 1$ si $x \\ge 2$. Pour quelle valeur de $a$ la fonction $f$ est-elle continue en $2$ ?",
+    options: ["$a = 2$", "$a = 5$", "$a = \\frac{3}{2}$", "$a = 0$"],
+    correct: 0,
+    explication: "$\\lim_{x \\to 2^-} f(x) = 5$ et $f(2) = 2a + 1$. La continuité exige $2a + 1 = 5 \\iff a = 2$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la dérivée de la fonction $q(x) = \\frac{\\ln x}{x^2}$ sur $]0, +\\infty[$ ?",
+    options: ["$\\frac{1 - 2\\ln x}{x^3}$", "$\\frac{1 + 2\\ln x}{x^3}$", "$\\frac{1}{2x^2}$", "$\\frac{2\\ln x - 1}{x^4}$"],
+    correct: 0,
+    explication: "$q'(x) = \\frac{\\frac{1}{x} \\cdot x^2 - 2x\\ln x}{x^4} = \\frac{x - 2x\\ln x}{x^4} = \\frac{1 - 2\\ln x}{x^3}$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'équation de l'asymptote oblique à la courbe de $f(x) = \\frac{x^2 - 1}{x - 2}$ en $\\pm\\infty$ ?",
+    options: ["$y = x + 2$", "$y = x - 2$", "$y = 2x + 1$", "$y = x$"],
+    correct: 0,
+    explication: "On a $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x} = 1$ et $b = \\lim_{x \\to \\pm\\infty} (f(x) - x) = 2$, d'où l'asymptote $y = x + 2$."
+},
+{
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit la fonction de profit $\\Pi(q) = -2q^2 + 80q - 300$. Quelle est la quantité optimale $q^*$ et le profit maximal ?",
+    options: ["$q^* = 20$ et $\\Pi(20) = 500$", "$q^* = 40$ et $\\Pi(40) = 500$", "$q^* = 20$ et $\\Pi(20) = 1300$", "$q^* = 10$ et $\\Pi(10) = 300$"],
+    correct: 0,
+    explication: "$\\Pi'(q) = -4q + 80 = 0 \\iff q^* = 20$. Le profit maximal vaut $\\Pi(20) = -2(400) + 1600 - 300 = 500$."
+},
 
-            // Attendre le chargement du moteur MathJax
-            if (!window.MathJax || !window.MathJax.startup) {
-                console.warn("MathJax n'est pas encore chargé.");
-                return;
-            }
+/* CHAPITRE 2 : INTÉGRATION */
 
-            renduEnCours = renduEnCours
-                .catch(() => {})
-                .then(async () => {
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $h(x) = \\frac{2x + 1}{x^2 + x + 3}$ sur $\\mathbb{R}$ ?",
+    options: ["$\\ln(x^2 + x + 3) + C$", "$\\frac{1}{2}\\ln(x^2 + x + 3) + C$", "$\\frac{(2x+1)^2}{2} + C$", "$-\\frac{1}{(x^2+x+3)^2} + C$"],
+    correct: 0,
+    explication: "$h(x)$ est de la forme $\\frac{u'(x)}{u(x)}$ avec $u(x) = x^2 + x + 3 > 0$, donc $H(x) = \\ln(x^2 + x + 3) + C$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $v(x) = \\frac{1}{2x + 5}$ ?",
+    options: ["$\\frac{1}{2}\\ln|2x + 5| + C$", "$\\ln|2x + 5| + C$", "$2\\ln|2x + 5| + C$", "$-\\frac{2}{(2x+5)^2} + C$"],
+    correct: 0,
+    explication: "On écrit $v(x) = \\frac{1}{2} \\cdot \\frac{2}{2x+5} = \\frac{1}{2}\\frac{u'(x)}{u(x)}$, d'où $V(x) = \\frac{1}{2}\\ln|2x+5| + C$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $g(x) = \\frac{3}{x^2} + 4\\sqrt{x}$ sur $]0, +\\infty[$ ?",
+    options: ["$-\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$", "$\\frac{3}{x} + 2x\\sqrt{x} + C$", "$-\\frac{6}{x^3} + \\frac{2}{\\sqrt{x}} + C$", "$3\\ln(x^2) + \\frac{8}{3}\\sqrt{x} + C$"],
+    correct: 0,
+    explication: "$g(x) = 3x^{-2} + 4x^{1/2}$, donc $G(x) = 3\\frac{x^{-1}}{-1} + 4\\frac{x^{3/2}}{3/2} + C = -\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Dans la règle ALPES pour l'intégration par parties de $\\int x e^x dx$, quel choix doit-on faire pour $u(x)$ ?",
+    options: ["$u(x) = x$", "$u(x) = e^x$", "$u(x) = xe^x$", "$u(x) = 1$"],
+    correct: 0,
+    explication: "Selon la règle ALPES, le Polynôme (P : $x$) apparaît avant l'Exponentielle (E : $e^x$), on pose donc $u(x) = x$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_1 = \\int_0^1 x e^x dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$e - 2$"],
+    correct: 0,
+    explication: "Par intégration par parties : $I_1 = [xe^x]_0^1 - \\int_0^1 e^x dx = e - (e - 1) = 1$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_2 = \\int_1^e \\ln(x) dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$0$"],
+    correct: 0,
+    explication: "En posant $u(x) = \\ln(x)$ et $v'(x) = 1$, on obtient $I_2 = [x\\ln x]_1^e - \\int_1^e 1 dx = e - (e - 1) = 1$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_3 = \\int_0^{\\pi} x \\cos(x) dx$ ?",
+    options: ["$-2$", "$0$", "$2$", "$\\pi$"],
+    correct: 0,
+    explication: "Par IPP : $I_3 = [x\\sin x]_0^{\\pi} - \\int_0^{\\pi} \\sin x dx = 0 + [\\cos x]_0^{\\pi} = \\cos(\\pi) - \\cos(0) = -1 - 1 = -2$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par changement de variable $\\phi(x) = x^2 + 1$, quelle est la valeur de $\\int_0^1 2x(x^2 + 1)^3 dx$ ?",
+    options: ["$\\frac{15}{4}$", "$4$", "$\\frac{1}{4}$", "$\\frac{16}{3}$"],
+    correct: 0,
+    explication: "Avec $t = x^2 + 1$, les bornes deviennent $1$ et $2$, et $\\int_1^2 t^3 dt = [\\frac{t^4}{4}]_1^2 = 4 - \\frac{1}{4} = \\frac{15}{4}$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_3 = \\int_0^{\\ln 2} e^x(1 + e^x)^{-1} dx$ ?",
+    options: ["$\\ln\\left(\\frac{3}{2}\\right)$", "$\\ln(3)$", "$\\ln(2)$", "$\\frac{1}{2}$"],
+    correct: 0,
+    explication: "En posant $t = 1 + e^x$, on obtient $\\int_2^3 t^{-1} dt = [\\ln|t|]_2^3 = \\ln(3) - \\ln(2) = \\ln(\\frac{3}{2})$."
+},
+{
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_5 = \\int_0^1 (2x + 1)^{-2} dx$ ?",
+    options: ["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$-\\frac{1}{3}$", "$\\frac{1}{6}$"],
+    correct: 0,
+    explication: "Avec $t = 2x + 1$, $I_5 = \\int_1^3 \\frac{1}{2}t^{-2} dt = [-\\frac{1}{2t}]_1^3 = -\\frac{1}{6} + \\frac{1}{2} = \\frac{1}{3}$."
+},
 
-                    // Attendre l'initialisation complète
-                    await MathJax.startup.promise;
+/* CHAPITRE 3 : OPTIMISATION À PLUSIEURS VARIABLES */
 
-                    // Nettoyer les anciens rendus
-                    MathJax.typesetClear([container]);
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\sqrt{4 - x^2 - y^2}$ ?",
+    options: ["Le disque fermé de centre $O(0,0)$ et de rayon $2$", "Le disque ouvert de centre $O(0,0)$ et de rayon $2$", "Le cercle de centre $O(0,0)$ et de rayon $4$", "Tout le plan $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "La condition $4 - x^2 - y^2 \\ge 0 \\iff x^2 + y^2 \\le 4$ définit le disque fermé de centre $(0,0)$ et de rayon $\\sqrt{4} = 2$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\ln(xy) + \\sqrt{9 - x^2}$ ?",
+    options: ["$\\{(x,y) \\in \\mathbb{R}^2 \\mid -3 \\le x \\le 3,\\; xy > 0\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid -3 < x < 3,\\; xy > 0\\}$", "$[-3, 3] \\times ]0, +\\infty[$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid x \\ge 3,\\; y > 0\\}$"],
+    correct: 0,
+    explication: "Il faut simultanément $xy > 0$ (pour $\\ln(xy)$) et $9 - x^2 \\ge 0 \\iff -3 \\le x \\le 3$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Soit $f(x,y) = 3x^4y^2 - 5x^2y^3 + 7y - 2$. Quelle est sa dérivée partielle $f_x(x,y)$ ?",
+    options: ["$12x^3y^2 - 10xy^3$", "$6x^4y - 15x^2y^2 + 7$", "$12x^3y^2 - 10xy^3 + 7$", "$12x^3 - 10x$"],
+    correct: 0,
+    explication: "En dérivant par rapport à $x$ avec $y$ considéré comme constant, le terme $7y - 2$ a une dérivée nulle et on obtient $12x^3y^2 - 10xy^3$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Soit $f(x,y) = \\frac{2x + 3y}{x - y}$. Quelle est sa dérivée partielle $f_x(x,y)$ ?",
+    options: ["$-\\frac{5y}{(x - y)^2}$", "$\\frac{5x}{(x - y)^2}$", "$\\frac{2}{(x - y)^2}$", "$\\frac{5y}{(x - y)^2}$"],
+    correct: 0,
+    explication: "$f_x = \\frac{2(x-y) - (2x+3y)(1)}{(x-y)^2} = \\frac{2x - 2y - 2x - 3y}{(x-y)^2} = -\\frac{5y}{(x-y)^2}$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le degré d'homogénéité de la fonction $f(x,y) = \\frac{x^3 + 2xy^2}{x + y}$ ?",
+    options: ["Homogène de degré $2$", "Homogène de degré $3$", "Homogène de degré $1$", "Non homogène"],
+    correct: 0,
+    explication: "$f(tx, ty) = \\frac{t^3(x^3 + 2xy^2)}{t(x+y)} = t^2 f(x,y)$. Elle est donc homogène de degré $2$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La fonction $g(x,y) = \\sqrt{x^2 + y^2 + 4}$ est-elle homogène ?",
+    options: ["Non, en raison du terme constant $4$", "Oui, de degré $1$", "Oui, de degré $2$", "Oui, de degré $0$"],
+    correct: 0,
+    explication: "$g(tx, ty) = \\sqrt{t^2(x^2 + y^2) + 4}$ ne peut pas s'écrire sous la forme $t^k g(x,y)$ à cause de la constante $4$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La fonction de production $F(K,L) = 4K^2 + 6KL + 2L^2$ est homogène de degré $2$. Quelle est la nature de ses rendements d'échelle ?",
+    options: ["Rendements d'échelle croissants", "Rendements d'échelle constants", "Rendements d'échelle décroissants", "Rendements nuls"],
+    correct: 0,
+    explication: "Comme le degré d'homogénéité $k = 2 > 1$, multiplier les facteurs par $t > 1$ multiplie la production par $t^2 > t$ : les rendements sont croissants."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1, -2)$ sachant que $\\Delta = \\det H_f(1, -2) = -72$ ?",
+    options: ["Un point selle", "Un minimum local strict", "Un maximum local strict", "On ne peut pas conclure"],
+    correct: 0,
+    explication: "Lorsque le déterminant de la matrice hessienne est strictement négatif ($\\Delta = -72 < 0$), le point critique est un point selle."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le minimum global de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
+    options: ["$228$ atteint en $(3, 8)$", "$19$ atteint en $(3, 8)$", "$228$ atteint en $(8, 3)$", "$1444$ atteint en $(19, 0)$"],
+    correct: 0,
+    explication: "Par substitution $x = 19 - 2y$, on trouve $y = 8$ et $x = 3$. La valeur minimale est $f(3,8) = 4(9) + 3(64) = 228$."
+},
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Dans la méthode des multiplicateurs de Lagrange appliquée à $f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$, quel point correspond au maximum global ?",
+    options: ["$(3, 4)$ avec $f(3,4) = 25$", "$(-3, -4)$ avec $f(-3,-4) = -25$", "$(4, 3)$ avec $f(4,3) = 24$", "$(5, 0)$ avec $f(5,0) = 15$"],
+    correct: 0,
+    explication: "Pour $\\lambda = \\frac{1}{2}$, on obtient $(x,y) = (3,4)$ avec $\\det(H_B) = 100 > 0$, ce qui donne le maximum $f(3,4) = 25$."
+},
 
-                    // Recalculer les formules du conteneur
-                    await MathJax.typesetPromise([container]);
+/* CHAPITRE 4 : CALCUL MATRICIEL ET SYSTÈMES LINÉAIRES */
 
-                })
-                .catch(error => {
-                    console.error("Erreur MathJax :", error);
-                });
-
-            return renduEnCours;
-        }
-
-        /*
-         * GENERATION DU QCM
-         */
-
-        function genererQCM() {
-
-            const container =
-                document.getElementById("quiz-container");
-
-            // Nettoyer MathJax avant de remplacer le contenu
-            if (window.MathJax && window.MathJax.typesetClear) {
-                MathJax.typesetClear([container]);
-            }
-
-            container.innerHTML = "";
-
-            let chapitreActuel = "";
-
-            questions.forEach((q, index) => {
-
-                if (q.chapitre !== chapitreActuel) {
-                    chapitreActuel = q.chapitre;
-
-                    const titre = document.createElement("h2");
-                    titre.textContent = chapitreActuel;
-
-                    container.appendChild(titre);
-                }
-
-                const bloc = document.createElement("div");
-                bloc.className = "question";
-
-                let html = `
-                    <h3>Question ${index + 1}</h3>
-                    <p>${q.question}</p>
-                `;
-
-                q.options.forEach((option, i) => {
-                    html += `
-                        <label class="option">
-                            <input
-                                type="radio"
-                                name="question${index}"
-                                value="${i}"
-                            >
-                            ${option}
-                        </label>
-                    `;
-                });
-
-                html += `
-                    <div
-                        class="correction"
-                        id="correction${index}"
-                    >
-                        <strong>Explication :</strong>
-                        <p>${q.explication}</p>
-                    </div>
-                `;
-
-                bloc.innerHTML = html;
-                container.appendChild(bloc);
-            });
-
-            // Rendre les formules après insertion dans le DOM
-            actualiserMathJax(container);
-        }
-
-        /*
-         * VALIDATION DU QCM
-         */
-
-        async function validerQCM() {
-
-            let score = 0;
-
-            questions.forEach((q, index) => {
-
-                const selection =
-                    document.querySelector(
-                        `input[name="question${index}"]:checked`
-                    );
-
-                const correction =
-                    document.getElementById(
-                        `correction${index}`
-                    );
-
-                correction.style.display = "block";
-
-                if (selection &&
-                    Number(selection.value) === q.correct) {
-                    score++;
-                }
-            });
-
-            document.getElementById("score").textContent =
-                "Votre score : " + score + " / " + questions.length;
-
-            // Rendre aussi les formules des corrections
-            await actualiserMathJax(
-                document.getElementById("quiz-container")
-            );
-        }
-
-        /*
-         * INITIALISATION
-         */
-
-        document.addEventListener("DOMContentLoaded", async () => {
-
-            try {
-                // Attendre que le script MathJax soit prêt
-                await MathJax.startup.promise;
-
-                // Générer le QCM
-                genererQCM();
-
-            } catch (error) {
-
-                console.error(
-                    "Impossible de charger MathJax :",
-                    error
-                );
-
-                document.getElementById("quiz-container").textContent =
-                    "Impossible de charger les formules mathématiques. Vérifiez votre connexion Internet.";
-            }
-        });
-
-        document.getElementById("validate-btn")
-            .addEventListener("click", validerQCM);
-
-    </script>
-
-</body>
-</html>
+{
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est une matrice de dimension $2 \\times 3$, quelle est la dimension de sa transposée $A^T$ ?",
+    options: ["$3 \\times 2$", "$2 \\times 3$", "$2 \\times 2$", "$3 \\times 3$"],
+    correct: 0,
+    explication: "La transposition échange les lignes et les colonnes : une matrice $2 \\times 3$ devient une matrice $3 \\times 2$."
+},
+{
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Soit $A$ de dimension $2 \\times 3$ et $B$ de dimension $3 \\times 2$. Quelle est la dimension du produit $AB$ ?",
+    options: ["$2 \\times 2$", "$3 \\times 3$", "$2 \\times 3$", "Le produit n'est pas défini"],
+    correct: 0,
+    explication: "Le nombre de colonnes de $A$ ($3$) égale le nombre de lignes de $B$ ($3$). Le résultat $AB$ a donc $2$ lignes et $2$ colonnes ($2 \\times 2$)."
+},
+{
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le produit matriciel est-il commutatif en général (c'est-à-dire $AB = BA$) ?",
+    options: ["Non, en général $AB \\neq BA$", "Oui, toujours", "Oui, dès que $A$ et $B$ sont définies", "Oui, si $A$ et $B$ sont de dimension $2 \\times 3$"],
+    correct: 0,
+    explication: "Le produit matriciel n'est pas commutatif : en général $AB \\neq BA$ (ils peuvent même avoir des dimensions différentes)."
+},
+{
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "À quelle condition une matrice carrée $M$ est-elle dite symétrique ?",
+    options: ["$M^T = M$", "$M^T = -M$", "$\\det(M) = 0$", "$M^2 = I$"],
+    correct: 0,
+    explication: "Par définition, une matrice carrée $M$ est symétrique si et seulement si elle est égale à sa transposée ($M^T = M$)."
+},
+{
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel est le déterminant de la matrice $A = \\begin{pmatrix} 3 & 2 \\\\ 5 & 4 \\end{pmatrix}$ ?",
+    options: ["$2$", "$22$", "$-2$", "$12$"],
+    correct: 0,
+    explication: "$\\det(A) = 3 \\times 4 - 2 \\times
 
 
