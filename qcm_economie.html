@@ -4,50 +4,380 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM — Mathématiques 1 — Économie S1</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        if (typeof startAttempt === 'function') startAttempt();
+      });
+    }
+  }
+};
+(function() {
+  var s = document.createElement('script');
+  s.src = 'https://cdnjs.' + 'https://cloudflare.com';
+  s.async = true;
+  s.onload = function() {
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      MathJax.typesetPromise();
+    }
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#17243a;font-family:Georgia,serif;line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:#17243a;font-family:Georgia,serif;line-height:1.6}
 header{background:#153a5b;color:white;text-align:center;padding:1.8rem 1rem;border-bottom:5px solid #d4a23a}
-main{max-width:850px;margin:2rem auto;padding:0 1rem}.panel{background:white;border-radius:10px;padding:1.4rem;box-shadow:0 3px 14px #14243a12}
-.meta{color:#52657a;font-size:.95rem}.question{padding:1rem 0;border-bottom:1px solid #dce4ec}.question:last-child{border:0}
-.option{display:block;padding:.55rem .7rem;margin:.4rem 0;border:1px solid #d4dee8;border-radius:6px;cursor:pointer}
-.option:hover{background:#f2f6fa}.option input{margin-right:.55rem}
-button{background:#153a5b;color:white;border:0;border-radius:6px;padding:.8rem 1.2rem;font:inherit;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
-.result{margin-top:1.2rem;padding:1rem;background:#eef7f1;border-left:4px solid #26834a;border-radius:6px}
-.explanation{font-size:.94rem;color:#40536a;margin:.5rem 0 0}.hidden{display:none}
-.back{display:inline-block;margin:0 0 1rem;color:white}
-footer{text-align:center;color:#66778a;padding:1.5rem}
+header h1{margin:.4rem 0;font-size:1.9rem}
+header p{margin:.3rem 0 0;opacity:.95}
+main{max-width:850px;margin:2rem auto;padding:0 1rem}
+.panel{background:white;border-radius:10px;padding:1.6rem;box-shadow:0 3px 14px #14243a12;border-top:5px solid #153a5b}
+.meta{color:#52657a;font-size:.95rem;background:#edf4fa;padding:.7rem 1rem;border-radius:6px;border-left:4px solid #d4a23a}
+.question{padding:1.2rem 0;border-bottom:1px solid #dce4ec}
+.question:last-child{border:0}
+.badge{display:inline-block;background:#edf4fa;color:#153a5b;border:1px solid #1f5f8b;padding:.15rem .65rem;border-radius:1rem;font-size:.8rem;font-weight:bold;margin-bottom:.4rem}
+.question h3{margin:.3rem 0 .8rem;color:#153a5b;font-size:1.08rem}
+.option{display:block;padding:.65rem .85rem;margin:.45rem 0;border:1px solid #d4dee8;border-radius:6px;cursor:pointer;transition:.15s}
+.option:hover{background:#f2f6fa;border-color:#153a5b}
+.option input{margin-right:.6rem}
+.option.correct{background:#e6f7ed;border-color:#1e8e5a;color:#115737;font-weight:bold}
+.option.incorrect{background:#fdecea;border-color:#d93025;color:#8c1d18}
+button{background:#153a5b;color:white;border:0;border-radius:6px;padding:.85rem 1.4rem;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.result{margin-bottom:1.4rem;padding:1.1rem;background:#edf4fa;border-left:5px solid #153a5b;border-radius:6px;font-size:1.05rem}
+.explanation{font-size:.94rem;color:#2c3e50;background:#f8fafc;padding:.75rem 1rem;border-left:4px solid #d4a23a;border-radius:4px;margin:.7rem 0 0}
+.hidden{display:none}
+.back{display:inline-block;margin:0 0 .6rem;padding:.35rem .9rem;border:1px solid #d4a23a;border-radius:2rem;color:white;text-decoration:none;font-size:.9rem}
+.back:hover{background:#d4a23a;color:#153a5b}
+footer{text-align:center;color:#66778a;padding:1.5rem;font-size:.9rem}
 </style>
 </head>
 <body>
+
 <header>
 <a class="back" href="index.html">← Retour aux cours</a>
 <h1>QCM — Mathématiques 1 — Économie S1</h1>
-<p>10 questions · 2 points par question · Note sur 20</p>
+<p>10 questions aléatoires · 2 points par question · Note sur 20</p>
 </header>
+
 <main>
 <div class="panel">
-<p id="status" class="meta">Chargement de la banque de questions…</p>
+<div id="result" class="result hidden" aria-live="polite"></div>
+<p id="status" class="meta">Banque disponible : 40 questions tirées du cours et des TD d'Économie S1.</p>
 <div id="quiz"></div>
 <div class="actions">
-<button id="submit" disabled>Valider mes réponses</button>
-<button id="restart" class="hidden" type="button">Nouvelle tentative</button>
+<button id="submit" type="button">Valider mes réponses</button>
+<button id="restart" class="hidden" type="button">🔄 Nouvelle tentative</button>
 </div>
-<div id="result" class="result hidden" aria-live="polite"></div>
 </div>
 </main>
-<footer>Faculté d’Économie et de Gestion d’Errachidia</footer>
+
+<footer>Faculté d’Économie et de Gestion d’Errachidia — Pr. Mohamed MEHDAOUI</footer>
+
 <script>
 "use strict";
-const BANK_URL = "questions/economie.json";
+
+const bank = [
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $v(x) = \\frac{1}{\\sqrt{x+2}}$ ?",
+    choices: ["$]-2, +\\infty[$", "$[-2, +\\infty[$", "$\\mathbb{R} \\setminus \\{-2\\}$", "$]2, +\\infty[$"],
+    correct_index: 0,
+    explanation: "La racine étant au dénominateur, il faut strictement $x + 2 > 0 \\iff x > -2$, soit $D_v = ]-2, +\\infty[$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $s(x) = \\sqrt{\\frac{x-1}{x+2}}$ ?",
+    choices: ["$]-\\infty, -2[ \\cup [1, +\\infty[$", "$]-\\infty, -2] \\cup [1, +\\infty[$", "$]-2, 1]$", "$[1, +\\infty[$"],
+    correct_index: 0,
+    explanation: "Il faut $x + 2 \\neq 0$ et $\\frac{x-1}{x+2} \\ge 0$. Le tableau de signes donne $D_s = ]-\\infty, -2[ \\cup [1, +\\infty[$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de $\\lim_{x \\to 0} \\frac{\\sqrt{1+x} - 1}{x}$ ?",
+    choices: ["$\\frac{1}{2}$", "$1$", "$0$", "$+\\infty$"],
+    correct_index: 0,
+    explanation: "En multipliant par la quantité conjuguée, on obtient $\\frac{1}{\\sqrt{1+x}+1}$, qui tend vers $\\frac{1}{2}$ quand $x \\to 0$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = ax^2 + 1$ si $x < 2$ et $f(x) = 5x - 3$ si $x \\ge 2$. Existe-t-il une valeur de $a$ rendant $f$ dérivable en $2$ ?",
+    choices: ["Non, aucune valeur de $a$ ne convient", "Oui, pour $a = \\frac{3}{2}$", "Oui, pour $a = \\frac{5}{4}$", "Oui, pour $a = 2$"],
+    correct_index: 0,
+    explanation: "La continuité impose $a = \\frac{3}{2}$ (donnant $f'_-(2) = 6$), alors que l'égalité des dérivées imposerait $a = \\frac{5}{4}$ : la courbe présente un point anguleux."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la dérivée de $q(x) = \\frac{\\ln x}{x^2}$ sur $]0, +\\infty[$ ?",
+    choices: ["$\\frac{1 - 2\\ln x}{x^3}$", "$\\frac{1 + 2\\ln x}{x^3}$", "$\\frac{1}{2x^2}$", "$\\frac{2\\ln x - 1}{x^4}$"],
+    correct_index: 0,
+    explanation: "$q'(x) = \\frac{\\frac{1}{x} \\cdot x^2 - 2x\\ln x}{x^4} = \\frac{1 - 2\\ln x}{x^3}$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Pour la fonction de bénéfice $B(q) = q^2 + 10q - 200$ sur $[0, 20]$, quelle est la valeur $\\alpha$ donnée par le TVI annulant $B$ (seuil de rentabilité) ?",
+    choices: ["$\\alpha = 10$", "$\\alpha = 20$", "$\\alpha = 5$", "$\\alpha = 15$"],
+    correct_index: 0,
+    explanation: "$B(q) = 0 \\iff q^2 + 10q - 200 = 0$. Les racines sont $-20$ et $10$ ; sur $[0, 20]$, le seuil de rentabilité est $\\alpha = 10$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $P(q) = -q^2 + 20q - 64$ sur $[4, 16]$. Quelle est la valeur $c \\in ]4, 16[$ garantie par le théorème de Rolle telle que $P'(c) = 0$ ?",
+    choices: ["$c = 10$ (bénéfice maximal $36$)", "$c = 8$ (bénéfice maximal $32$)", "$c = 12$ (bénéfice maximal $32$)", "$c = 4$ (bénéfice nul)"],
+    correct_index: 0,
+    explanation: "On a $P(4) = P(16) = 0$ et $P'(q) = -2q + 20 = 0 \\iff c = 10 \\in ]4, 16[$, avec $P(10) = 36$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit la fonction de coût $C(q) = q^2 + 4q + 20$. Quelle est la valeur $c \\in ]2, 8[$ donnée par le théorème des accroissements finis telle que $C'(c) = \\frac{C(8) - C(2)}{8 - 2}$ ?",
+    choices: ["$c = 5$ (coût marginal égal à $14$)", "$c = 4$ (coût marginal égal à $12$)", "$c = 6$ (coût marginal égal à $16$)", "$c = 3$ (coût marginal égal à $10$)"],
+    correct_index: 0,
+    explanation: "$\\frac{C(8) - C(2)}{8 - 2} = \\frac{116 - 32}{6} = 14$. Or $C'(c) = 2c + 4 = 14 \\iff c = 5$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'équation de l'asymptote oblique à la courbe de $f(x) = \\frac{x^2 - 1}{x - 2}$ en $\\pm\\infty$ ?",
+    choices: ["$y = x + 2$", "$y = x - 2$", "$y = 2x + 1$", "$y = x$"],
+    correct_index: 0,
+    explanation: "On a $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x} = 1$ et $b = \\lim_{x \\to \\pm\\infty} (f(x) - x) = 2$, d'où l'asymptote $y = x + 2$."
+  },
+  {
+    chapter: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $\\Pi(q) = -2q^2 + 80q - 300$. Quelle est la quantité optimale $q^*$ et le profit maximal ?",
+    choices: ["$q^* = 20$ et $\\Pi(20) = 500$", "$q^* = 40$ et $\\Pi(40) = 500$", "$q^* = 20$ et $\\Pi(20) = 1300$", "$q^* = 10$ et $\\Pi(10) = 300$"],
+    correct_index: 0,
+    explanation: "$\\Pi'(q) = -4q + 80 = 0 \\iff q^* = 20$, et $\\Pi(20) = -2(400) + 1600 - 300 = 500$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $h(x) = \\frac{2x + 1}{x^2 + x + 3}$ sur $\\mathbb{R}$ ?",
+    choices: ["$\\ln(x^2 + x + 3) + C$", "$\\frac{1}{2}\\ln(x^2 + x + 3) + C$", "$\\frac{(2x+1)^2}{2} + C$", "$-\\frac{1}{(x^2+x+3)^2} + C$"],
+    correct_index: 0,
+    explanation: "$h(x)$ est de la forme $\\frac{u'(x)}{u(x)}$ avec $u(x) = x^2 + x + 3 > 0$, donc $H(x) = \\ln(x^2 + x + 3) + C$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $v(x) = \\frac{1}{2x + 5}$ ?",
+    choices: ["$\\frac{1}{2}\\ln|2x + 5| + C$", "$\\ln|2x + 5| + C$", "$2\\ln|2x + 5| + C$", "$-\\frac{2}{(2x+5)^2} + C$"],
+    correct_index: 0,
+    explanation: "On écrit $v(x) = \\frac{1}{2} \\cdot \\frac{2}{2x+5}$, d'où $V(x) = \\frac{1}{2}\\ln|2x+5| + C$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $g(x) = \\frac{3}{x^2} + 4\\sqrt{x}$ sur $]0, +\\infty[$ ?",
+    choices: ["$-\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$", "$\\frac{3}{x} + 2x\\sqrt{x} + C$", "$-\\frac{6}{x^3} + \\frac{2}{\\sqrt{x}} + C$", "$3\\ln(x^2) + \\frac{8}{3}\\sqrt{x} + C$"],
+    correct_index: 0,
+    explanation: "$g(x) = 3x^{-2} + 4x^{1/2}$, donc $G(x) = -\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$."
+  },
+
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Selon la règle ALPES pour calculer $\\int_0^1 x e^x dx$ par parties, quel choix fait-on pour $u(x)$ ?",
+    choices: ["$u(x) = x$", "$u(x) = e^x$", "$u(x) = xe^x$", "$u(x) = 1$"],
+    correct_index: 0,
+    explanation: "Le Polynôme (P : $x$) apparaît avant l'Exponentielle (E : $e^x$) dans ALPES, donc $u(x) = x$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_1 = \\int_0^1 x e^x dx$ ?",
+    choices: ["$1$", "$e - 1$", "$e$", "$e - 2$"],
+    correct_index: 0,
+    explanation: "$I_1 = [xe^x]_0^1 - \\int_0^1 e^x dx = e - (e - 1) = 1$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_2 = \\int_1^e \\ln(x) dx$ ?",
+    choices: ["$1$", "$e - 1$", "$e$", "$0$"],
+    correct_index: 0,
+    explanation: "En posant $u(x) = \\ln(x)$ et $v'(x) = 1$, on obtient $I_2 = [x\\ln x]_1^e - \\int_1^e 1 dx = e - (e - 1) = 1$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_3 = \\int_0^{\\pi} x \\cos(x) dx$ ?",
+    choices: ["$-2$", "$0$", "$2$", "$\\pi$"],
+    correct_index: 0,
+    explanation: "Par IPP : $I_3 = [x\\sin x]_0^{\\pi} - \\int_0^{\\pi} \\sin x dx = [\\cos x]_0^{\\pi} = -1 - 1 = -2$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_4 = \\int_0^1 x^2 e^x dx$ sachant que $\\int_0^1 x e^x dx = 1$ ?",
+    choices: ["$e - 2$", "$e - 1$", "$2e - 2$", "$1$"],
+    correct_index: 0,
+    explanation: "$I_4 = [x^2 e^x]_0^1 - 2\\int_0^1 x e^x dx = e - 2(1) = e - 2$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Par changement de variable $\\phi(x) = x^2 + 1$, quelle est la valeur de $\\int_0^1 2x(x^2 + 1)^3 dx$ ?",
+    choices: ["$\\frac{15}{4}$", "$4$", "$\\frac{1}{4}$", "$\\frac{16}{3}$"],
+    correct_index: 0,
+    explanation: "Avec $t = x^2 + 1$, on calcule $\\int_1^2 t^3 dt = [\\frac{t^4}{4}]_1^2 = 4 - \\frac{1}{4} = \\frac{15}{4}$."
+  },
+  {
+    chapter: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_3 = \\int_0^{\\ln 2} e^x(1 + e^x)^{-1} dx$ ?",
+    choices: ["$\\ln\\left(\\frac{3}{2}\\right)$", "$\\ln(3)$", "$\\ln(2)$", "$\\frac{1}{2}$"],
+    correct_index: 0,
+    explanation: "Avec $t = 1 + e^x$, on trouve $\\int_2^3 t^{-1} dt = \\ln(3) - \\ln(2) = \\ln(\\frac{3}{2})$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\frac{\\sqrt{x-y}}{x+y}$ ?",
+    choices: ["$\\{(x,y) \\in \\mathbb{R}^2 \\mid y \\le x \\text{ et } y \\neq -x\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid y < x \\text{ et } y \\neq -x\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid x \\ge y\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid y \\neq -x\\}$"],
+    correct_index: 0,
+    explanation: "Il faut simultanément $x - y \\ge 0 \\iff y \\le x$ (radicand positif ou nul) et $x + y \\neq 0 \\iff y \\neq -x$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que vaut $\\lim_{(x,y) \\to (0,0)} \\frac{3x^2 y}{x^2 + y^2}$ ?",
+    choices: ["$0$", "La limite n'existe pas", "$3$", "$1$"],
+    correct_index: 0,
+    explanation: "En coordonnées polaires, $|\\frac{3x^2y}{x^2+y^2}| = |3r\\cos^2\\theta\\sin\\theta| \\le 3r \\to 0$ quand $r \\to 0$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "La limite $\\lim_{(x,y) \\to (0,0)} \\frac{xy}{x^2 + y^2}$ existe-t-elle ?",
+    choices: ["Non, car la limite le long de $y = mx$ vaut $\\frac{m}{1+m^2}$ et dépend de $m$", "Oui, elle vaut $0$", "Oui, elle vaut $\\frac{1}{2}$", "Oui, elle vaut $1$"],
+    correct_index: 0,
+    explanation: "Pour $m = 0$ on obtient $0$, et pour $m = 1$ on obtient $\\frac{1}{2}$ : les limites directionnelles diffèrent, donc la limite n'existe pas."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que vaut $\\lim_{(x,y) \\to (0,0)} \\frac{x^4 - y^4}{x^2 + y^2}$ ?",
+    choices: ["$0$", "La limite n'existe pas", "$1$", "$-1$"],
+    correct_index: 0,
+    explanation: "En factorisant, $\\frac{(x^2-y^2)(x^2+y^2)}{x^2+y^2} = x^2 - y^2 \\to 0$ quand $(x,y) \\to (0,0)$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit la fonction de demande $D(p,R) = 200 R^{1,2} p^{-2}$. Quelle est l'élasticité-prix $\\varepsilon_{D/p}$ ?",
+    choices: ["$-2$", "$1,2$", "$-400$", "$2$"],
+    correct_index: 0,
+    explanation: "$\\varepsilon_{D/p} = \\frac{\\partial D}{\\partial p} \\times \\frac{p}{D} = (-400 R^{1,2} p^{-3}) \\times \\frac{p}{200 R^{1,2} p^{-2}} = -2$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Pour la même fonction $D(p,R) = 200 R^{1,2} p^{-2}$, quelle est l'élasticité-revenu $\\varepsilon_{D/R}$ ?",
+    choices: ["$1,2$", "$-2$", "$240$", "$0,2$"],
+    correct_index: 0,
+    explanation: "$\\varepsilon_{D/R} = \\frac{\\partial D}{\\partial R} \\times \\frac{R}{D} = (240 R^{0,2} p^{-2}) \\times \\frac{R}{200 R^{1,2} p^{-2}} = \\frac{240}{200} = 1,2$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit $f(x,y) = 100 e^{-0,04x + 0,02y}$. Quelle est son élasticité partielle $\\varepsilon_{f/x}$ ?",
+    choices: ["$-0,04x$", "$-0,04$", "$0,02y$", "$-4x$"],
+    correct_index: 0,
+    explanation: "$\\varepsilon_{f/x} = \\frac{\\partial f}{\\partial x} \\times \\frac{x}{f(x,y)} = (-0,04 f(x,y)) \\times \\frac{x}{f(x,y)} = -0,04x$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Quel est le degré d'homogénéité de la fonction $k(x,y) = \\ln\\left(\\frac{x^2}{y^2}\\right)$ ?",
+    choices: ["Homogène de degré $0$", "Homogène de degré $2$", "Homogène de degré $1$", "Non homogène"],
+    correct_index: 0,
+    explanation: "$k(tx, ty) = \\ln\\left(\\frac{t^2 x^2}{t^2 y^2}\\right) = \\ln\\left(\\frac{x^2}{y^2}\\right) = t^0 k(x,y)$ : elle est homogène de degré $0$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que stipule le théorème de Schwarz pour une fonction $f(x,y)$ de classe $\\mathcal{C}^2$ ?",
+    choices: ["$f_{xy}(x,y) = f_{yx}(x,y)$", "$f_{xx}(x,y) = f_{yy}(x,y)$", "$f_x(x,y) = f_y(x,y)$", "$\\det(H_f) = 0$"],
+    correct_index: 0,
+    explanation: "Le théorème de Schwarz garantit l'égalité des dérivées partielles secondes croisées : $f_{xy} = f_{yx}$."
+  },
+  {
+    chapter: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit $g(x,y) = x e^{2y} + y\\ln(x)$. Que vaut la dérivée partielle croisée $g_{xy}(x,y)$ ?",
+    choices: ["$2e^{2y} + \\frac{1}{x}$", "$4x e^{2y}$", "$-\\frac{y}{x^2}$", "$e^{2y} + \\frac{y}{x}$"],
+    correct_index: 0,
+    explanation: "On a $g_x(x,y) = e^{2y} + \\frac{y}{x}$, donc en dérivant par rapport à $y$, $g_{xy}(x,y) = 2e^{2y} + \\frac{1}{x}$."
+  },
+
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quels sont les quatre points critiques de la fonction $f(x,y) = x^3 + y^3 - 3x - 12y + 20$ ?",
+    choices: ["$(1,2)$, $(1,-2)$, $(-1,2)$ et $(-1,-2)$", "$(1,2)$ et $(-1,-2)$ uniquement", "$(3,12)$ et $(-3,-12)$", "$(0,0)$ et $(1,2)$"],
+    correct_index: 0,
+    explanation: "$f_x = 3x^2 - 3 = 0 \\iff x = \\pm 1$ et $f_y = 3y^2 - 12 = 0 \\iff y = \\pm 2$, soit les 4 couples possibles."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,2)$ ?",
+    choices: ["Un minimum local strict (valeur $2$)", "Un maximum local strict (valeur $38$)", "Un point selle", "Un minimum global sur $\\mathbb{R}^2$"],
+    correct_index: 0,
+    explanation: "En $(1,2)$, $\\Delta = \\det H_f(1,2) = 36(1)(2) = 72 > 0$ et $f_{xx}(1,2) = 6 > 0$ : c'est un minimum local strict."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(-1,-2)$ ?",
+    choices: ["Un maximum local strict (valeur $38$)", "Un minimum local strict (valeur $2$)", "Un point selle", "Un maximum global sur $\\mathbb{R}^2$"],
+    correct_index: 0,
+    explanation: "En $(-1,-2)$, $\\Delta = 72 > 0$ et $f_{xx}(-1,-2) = -6 < 0$ : c'est un maximum local strict de valeur $38$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,-2)$ ?",
+    choices: ["Un point selle", "Un minimum local strict", "Un maximum local strict", "Un point d'inflexion"],
+    correct_index: 0,
+    explanation: "En $(1,-2)$, le déterminant hessien vaut $\\Delta = 36(1)(-2) = -72 < 0$, il s'agit donc d'un point selle."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "En utilisant la méthode de substitution pour $f(x,y) = 4x^2 + 3y^2$ sous $x + 2y = 19$, quelle fonction d'une variable $g(y)$ obtient-on ?",
+    choices: ["$g(y) = 19y^2 - 304y + 1444$", "$g(y) = 7y^2 - 76y + 361$", "$g(y) = 19y^2 + 304y + 1444$", "$g(y) = 4y^2 - 38y + 19$"],
+    correct_index: 0,
+    explanation: "En remplaçant $x = 19 - 2y$, on a $g(y) = 4(19 - 2y)^2 + 3y^2 = 19y^2 - 304y + 1444$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quel est l'extremum de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
+    choices: ["Un minimum global égal à $228$ atteint en $(3,8)$", "Un maximum global égal à $228$ atteint en $(3,8)$", "Un minimum global égal à $1444$ atteint en $(19,0)$", "Un minimum local égal à $19$ atteint en $(8,3)$"],
+    correct_index: 0,
+    explanation: "$g'(y) = 38y - 304 = 0 \\iff y = 8$, d'où $x = 3$. Comme $g''(8) = 38 > 0$, c'est un minimum global de valeur $f(3,8) = 228$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quel est le Lagrangien associé à la maximisation de $f(x,y) = 3x + 4y$ sous la contrainte $x^2 + y^2 = 25$ ?",
+    choices: ["$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2)$", "$\\mathcal{L}(x,y,\\lambda) = (3x + 4y)(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = x^2 + y^2 - 25 - \\lambda(3x + 4y)$"],
+    correct_index: 0,
+    explanation: "Le Lagrangien s'écrit $\\mathcal{L}(x,y,\\lambda) = f(x,y) - \\lambda g(x,y) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Dans l'exercice 3 ($f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$), quelles sont les deux valeurs possibles du multiplicateur $\\lambda$ ?",
+    choices: ["$\\lambda = \\frac{1}{2}$ et $\\lambda = -\\frac{1}{2}$", "$\\lambda = 2$ et $\\lambda = -2$", "$\\lambda = \\frac{1}{4}$ et $\\lambda = -\\frac{1}{4}$", "$\\lambda = 5$ et $\\lambda = -5$"],
+    correct_index: 0,
+    explanation: "La substitution de $x = \\frac{3}{2\\lambda}$ et $y = \\frac{2}{\\lambda}$ dans $x^2 + y^2 = 25$ donne $\\frac{25}{4\\lambda^2} = 25 \\iff \\lambda^2 = \\frac{1}{4} \\iff \\lambda = \\pm\\frac{1}{2}$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$, que vaut le déterminant de la matrice hessienne bordée $\\det(H_B)$ sur la contrainte ?",
+    choices: ["$\\det(H_B) = 200\\lambda$", "$\\det(H_B) = 8\\lambda$", "$\\det(H_B) = -200\\lambda$", "$\\det(H_B) = 25\\lambda$"],
+    correct_index: 0,
+    explanation: "On trouve $\\det(H_B) = 8\\lambda(x^2 + y^2)$ ; comme $x^2 + y^2 = 25$, on obtient $\\det(H_B) = 200\\lambda$."
+  },
+  {
+    chapter: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quels sont les extrema globaux de $f(x,y) = 3x + 4y$ sur le cercle compact $x^2 + y^2 = 25$ ?",
+    choices: ["Maximum $25$ en $(3,4)$ et minimum $-25$ en $(-3,-4)$", "Maximum $25$ en $(4,3)$ et minimum $-25$ en $(-4,-3)$", "Maximum $15$ en $(5,0)$ et minimum $-15$ en $(-5,0)$", "Maximum $20$ en $(0,5)$ et minimum $-20$ en $(0,-5)$"],
+    correct_index: 0,
+    explanation: "Pour $\\lambda = \\frac{1}{2}$, $(x,y) = (3,4)$ donne $\\det(H_B) = 100 > 0$ (maximum $25$) ; pour $\\lambda = -\\frac{1}{2}$, $(-3,-4)$ donne $\\det(H_B) = -100 < 0$ (minimum $-25$)."
+  }
+];
+
 const QUESTION_COUNT = 10;
 const POINTS = 2;
-let bank = [];
 let selected = [];
 let submitted = false;
 
 const quizEl = document.getElementById("quiz");
-const statusEl = document.getElementById("status");
 const submitBtn = document.getElementById("submit");
 const restartBtn = document.getElementById("restart");
 const resultEl = document.getElementById("result");
@@ -61,13 +391,6 @@ function shuffle(items) {
   return a;
 }
 
-function validQuestion(q) {
-  return q && typeof q.question === "string" &&
-    Array.isArray(q.choices) && q.choices.length === 4 &&
-    Number.isInteger(q.correct_index) && q.correct_index >= 0 &&
-    q.correct_index < 4;
-}
-
 function startAttempt() {
   submitted = false;
   selected = [];
@@ -75,28 +398,55 @@ function startAttempt() {
   resultEl.innerHTML = "";
   restartBtn.classList.add("hidden");
   submitBtn.disabled = false;
-  const chosen = shuffle(bank).slice(0, QUESTION_COUNT);
+
+  const chosen = shuffle(bank).slice(0, QUESTION_COUNT).map(q => {
+    const correctText = q.choices[q.correct_index];
+    const shuffledChoices = shuffle(q.choices);
+    return {
+      chapter: q.chapter,
+      question: q.question,
+      choices: shuffledChoices,
+      correct_index: shuffledChoices.indexOf(correctText),
+      explanation: q.explanation
+    };
+  });
+
   quizEl.innerHTML = "";
   chosen.forEach((q, i) => {
     const block = document.createElement("section");
     block.className = "question";
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = q.chapter;
+    block.appendChild(badge);
+
     const title = document.createElement("h3");
-    title.textContent = `${i + 1}. ${q.question}`;
+    title.innerHTML = `${i + 1}. ${q.question}`;
     block.appendChild(title);
+
     q.choices.forEach((choice, j) => {
       const label = document.createElement("label");
       label.className = "option";
+      label.id = `opt-${i}-${j}`;
       const input = document.createElement("input");
       input.type = "radio";
       input.name = `q${i}`;
       input.value = String(j);
       input.addEventListener("change", () => selected[i] = j);
-      label.append(input, document.createTextNode(choice));
+      const span = document.createElement("span");
+      span.innerHTML = choice;
+      label.append(input, span);
       block.appendChild(label);
     });
     quizEl.appendChild(block);
   });
+
   window.currentQuestions = chosen;
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function submitAttempt() {
@@ -107,41 +457,44 @@ function submitAttempt() {
   }
   submitted = true;
   let correct = 0;
+
   window.currentQuestions.forEach((q, i) => {
-    if (selected[i] === q.correct_index) correct++;
+    const userChoice = selected[i];
+    const correctLabel = document.getElementById(`opt-${i}-${q.correct_index}`);
+    if (correctLabel) correctLabel.classList.add("correct");
+
+    if (userChoice === q.correct_index) {
+      correct++;
+    } else if (Number.isInteger(userChoice)) {
+      const wrongLabel = document.getElementById(`opt-${i}-${userChoice}`);
+      if (wrongLabel) wrongLabel.classList.add("incorrect");
+    }
+
     const block = quizEl.children[i];
-    const explanation = document.createElement("p");
+    const explanation = document.createElement("div");
     explanation.className = "explanation";
-    explanation.textContent =
-      `Réponse correcte : ${q.choices[q.correct_index]}. ${q.explanation || ""}`;
+    explanation.innerHTML = `<strong>Explication :</strong> ${q.explanation}`;
     block.appendChild(explanation);
     block.querySelectorAll("input").forEach(input => input.disabled = true);
   });
+
   const score = correct * POINTS;
-  resultEl.innerHTML = `<strong>Résultat : ${score}/20</strong><br>${correct} bonne(s) réponse(s) sur 10.`;
+  resultEl.innerHTML = `<strong>Résultat : ${score} / 20</strong><br>${correct} bonne(s) réponse(s) sur 10.`;
   resultEl.classList.remove("hidden");
   submitBtn.disabled = true;
   restartBtn.classList.remove("hidden");
+
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 submitBtn.addEventListener("click", submitAttempt);
 restartBtn.addEventListener("click", startAttempt);
-
-fetch(BANK_URL, {cache: "no-store"})
-  .then(r => { if (!r.ok) throw new Error("Impossible de lire la banque de questions."); return r.json(); })
-  .then(data => {
-    bank = Array.isArray(data.questions) ? data.questions.filter(validQuestion) : [];
-    if (bank.length < QUESTION_COUNT) {
-      statusEl.textContent = `La banque contient ${bank.length} question(s) validée(s). Le QCM sera disponible dès qu'elle contiendra au moins 10 questions approuvées par l'enseignant.`;
-      return;
-    }
-    statusEl.textContent = `Banque disponible : ${bank.length} questions. Une sélection aléatoire de 10 questions sera proposée à chaque tentative.`;
-    submitBtn.disabled = false;
-    startAttempt();
-  })
-  .catch(err => {
-    statusEl.textContent = err.message + " Réessaie plus tard.";
-  });
+window.addEventListener("DOMContentLoaded", startAttempt);
 </script>
 </body>
 </html>
+
+  
