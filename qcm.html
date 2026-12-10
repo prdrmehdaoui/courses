@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM de mathématiques S1</title>
+<style>
+body{font-family:Georgia,serif;max-width:42rem;margin:auto;padding:1.2rem;line-height:1.6;color:#17243a;background:#eef2f6}
+fieldset{background:#fff;border:0;border-top:4px solid #1f5f8b;margin:1rem 0;padding:1rem}
+label{display:block;padding:.3rem 0}
+button{font:inherit;padding:.6rem 1.2rem;margin:.3rem;background:#153a5b;color:#fff;border:0;border-radius:.4rem}
+</style>
+</head>
+<body>
+<p><a href="index.html">Retour à l’accueil</a></p>
+<h1>QCM d’entraînement</h1>
+<div id="qcm"></div>
+<button id="ok">Corriger</button><button id="new">Nouveau QCM</button>
+<p id="score" aria-live="polite"></p>
+<script>
+const n=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const melange=t=>{for(let i=t.length-1;i>0;i--){const j=n(0,i);[t[i],t[j]]=[t[j],t[i]]}return t};
+// Chaque fonction renvoie : [question, bonne réponse, 3 fausses réponses, explication]
+const modeles=[
+()=>{const a=n(2,9),k=n(3,6);return[`Dérivée de f(x) = ${a}x^${k}`,`${a*k}x^${k-1}`,[`${a}x^${k-1}`,`${a*k}x^${k}`,`${a*k}x^${k+1}`],`La dérivée de a·x^n est n·a·x^(n−1).`]},
+()=>{const a=n(2,9);let c=n(2,9);while(c===a)c=n(2,9);return[`Limite en +∞ de (${a}x² + 1) / (${c}x² + 3)`,`${a}/${c}`,[`${c}/${a}`,`0`,`+∞`],`On garde le rapport des termes de plus haut degré.`]},
+()=>{const k=n(2,9);return[`En quel point f(x) = x² − ${2*k}x + 1 atteint-elle son minimum ?`,`x = ${k}`,[`x = ${-k}`,`x = ${2*k}`,`x = 0`],`f′(x) = 2x − ${2*k} s’annule en x = ${k}, et f″ = 2 > 0.`]},
+()=>{const A=n(10,90),k=n(2,5);return[`Élasticité-prix de la demande q(p) = ${A}·p^(−${k})`,`−${k}`,[`${k}`,`−${A}`,`−${A*k}`],`L’élasticité est p·q′(p)/q(p), ici égale à −${k}.`]},
+()=>{const a=n(2,9),b=n(1,9),d=`(${a}x + ${b})`;return[`Dérivée de ln${d}`,`${a} / ${d}`,[`1 / ${d}`,`${a}·ln${d}`,`1 / (${a}x)`],`La dérivée de ln(u) est u′/u.`]}
+];
+let serie;
+function nouveau(){
+  serie=melange(modeles.map(m=>m()));
+  qcm.innerHTML=serie.map(([q,bon,faux],i)=>`<fieldset><legend>Question ${i+1}</legend><p>${q}</p>`+
+    melange([bon,...faux]).map(r=>`<label><input type="radio" name="q${i}" value="${r}"> ${r}</label>`).join('')+`<p id="c${i}"></p></fieldset>`).join('');
+  score.textContent='';
+}
+ok.onclick=()=>{
+  let s=0;
+  serie.forEach(([q,bon,faux,exp],i)=>{
+    const r=document.querySelector(`input[name=q${i}]:checked`), juste=r&&r.value===bon;
+    if(juste)s++;
+    document.getElementById('c'+i).textContent=(juste?'Correct. ':`Réponse attendue : ${bon}. `)+exp;
+  });
+  score.textContent=`Score : ${s} / ${serie.length}`;
+};
+document.getElementById('new').onclick=nouveau;
+nouveau();
+</script>
+</body>
+</html>
