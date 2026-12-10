@@ -1,460 +1,1275 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243d">
 
-<title>Pr. Mohamed MEHDAOUI – Enseignement</title>
+<title>Pr. Mohamed MEHDAOUI | Plateforme pédagogique</title>
+<meta name="description" content="Plateforme pédagogique du Pr. Mohamed MEHDAOUI : cours, travaux dirigés, corrigés et autoévaluations en mathématiques pour les étudiants d'Économie et de Gestion.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+    --navy: #10243d;
+    --navy2: #183957;
+    --blue: #2876a5;
+    --gold: #d5a94d;
+    --green: #138775;
+    --bg: #f4f7fb;
+    --white: #ffffff;
+    --text: #25364b;
+    --muted: #718096;
+    --border: #e4eaf1;
+    --shadow: 0 12px 35px rgba(16,36,61,.07);
+    --radius: 18px;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 95px; }
 
 body {
     margin: 0;
-    font-family: Georgia, serif;
-    line-height: 1.6;
-    color: #17243a;
-    background: #eef2f6;
-}
-
-header {
-    background: #153a5b;
-    color: white;
-    padding: 2.2rem 1.2rem 2.5rem;
-    border-bottom: 6px solid #d4a23a;
-    text-align: center;
-}
-
-.logo-feg {
-    display: inline-block;
-    background: #ffffff;
-    padding: .55rem 1.1rem;
-    border-radius: .6rem;
-    border: 2px solid #d4a23a;
-    margin-bottom: 1.1rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
-}
-
-.logo-feg img {
-    display: block;
-    height: 70px;
-    width: auto;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 2.2rem;
-}
-
-header p {
-    margin: .4rem 0 0;
-}
-
-nav {
-    margin-top: 1.2rem;
-}
-
-nav a {
-    display: inline-block;
-    margin: .3rem;
-    padding: .5rem 1.2rem;
-    border: 1px solid #d4a23a;
-    border-radius: 2rem;
-    color: white;
-    text-decoration: none;
-    transition: .2s;
-}
-
-nav a:hover {
-    background: #d4a23a;
-    color: #153a5b;
-}
-
-main {
-    max-width: 850px;
-    margin: auto;
-    padding: 1rem;
-}
-
-/* Bloc Conseils méthodologiques */
-.conseils {
-    background: #fffdf7;
-    margin: 1.5rem 0;
-    padding: 1.5rem;
-    border-radius: .6rem;
-    border-top: 5px solid #d4a23a;
-    border-left: 5px solid #d4a23a;
-    box-shadow: 0 3px 12px rgba(0,0,0,.05);
-}
-
-.conseils h2 {
-    margin: 0 0 .6rem;
-    color: #153a5b;
-    font-size: 1.25rem;
-}
-
-.conseils p {
-    margin: 0 0 .8rem;
-}
-
-.conseils ol {
-    margin: 0;
-    padding-left: 1.4rem;
-}
-
-.conseils li {
-    margin-bottom: .45rem;
-}
-
-.conseils li:last-child {
-    margin-bottom: 0;
-}
-
-section {
-    background: white;
-    margin: 1.5rem 0;
-    padding: 1.5rem;
-    border-radius: .6rem;
-    border-top: 5px solid #1f5f8b;
-    box-shadow: 0 3px 12px rgba(0,0,0,.05);
-}
-
-section.gestion {
-    border-top-color: #16816d;
-}
-
-h2 {
-    margin: 0;
-    color: #153a5b;
-}
-
-h3 {
-    margin: 1.4rem 0 .6rem;
-    font-size: 1.05rem;
-}
-
-ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-li a {
-    display: block;
-    padding: .7rem 1rem;
-    border: 1px solid #cdd8e3;
-    border-radius: .4rem;
-    color: #1f5f8b;
-    text-decoration: none;
-    transition: .2s;
-}
-
-li a:hover {
-    background: #1f5f8b;
-    color: white;
-}
-
-.grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: .6rem;
-}
-
-.qcm {
-    margin-top: 1rem;
-    padding: 1.4rem;
-    border-radius: .6rem;
-    background: #edf4fa;
-    border-left: 5px solid #d4a23a;
-}
-
-.gestion .qcm {
-    background: #edf8f5;
-    border-left-color: #16816d;
-}
-
-.qcm a {
-    display: block;
-    padding: .9rem;
-    text-align: center;
-    background: #153a5b;
-    color: white;
-    border-radius: .4rem;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .2s;
-}
-
-.gestion .qcm a {
-    background: #16816d;
-}
-
-.qcm a:hover {
-    opacity: .85;
-    transform: translateY(-2px);
-}
-
-.qcm-info {
-    text-align: center;
-    color: #52657a;
-    font-size: .9rem;
-    margin-bottom: 0;
-}
-
-footer {
-    background: #153a5b;
-    color: #e2e8f0;
-    border-top: 4px solid #d4a23a;
-    margin-top: 2.5rem;
-    padding: 1.8rem 1.2rem;
-    text-align: center;
-    font-size: .9rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.7;
 }
 
-footer strong {
-    color: #ffffff;
+a { color: inherit; }
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
 }
 
-footer .footer-sub {
-    color: #cbd5e1;
-    font-size: .85rem;
-    margin-top: .3rem;
+/* NAVIGATION */
+
+.topbar {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
 }
 
-footer .top-link {
-    display: inline-block;
-    margin-top: .9rem;
-    padding: .35rem .9rem;
-    border: 1px solid #d4a23a;
-    border-radius: 2rem;
-    color: #d4a23a;
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
-    font-size: .85rem;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.brand-text strong {
+    display: block;
+    font-size: .92rem;
+    letter-spacing: .3px;
+}
+
+.brand-text span {
+    font-size: .72rem;
+    color: #b9c8d9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #dce6f1;
+    font-size: .84rem;
+    padding: 9px 13px;
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,.12);
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    border: 1px solid #526981;
+    background: transparent;
+    color: white;
+    font-size: 1.35rem;
+    border-radius: 8px;
+    padding: 4px 11px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(54,132,174,.3), transparent 30%),
+        linear-gradient(125deg, #10243d 0%, #183c5c 65%, #205475 100%);
+    padding: 85px 0 90px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -100px;
+    top: -130px;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                0 0 0 90px rgba(255,255,255,.02);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 790px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #f0c96f;
+    background: rgba(213,169,77,.12);
+    border: 1px solid rgba(213,169,77,.35);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.12;
+    margin: 25px 0 15px;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero-subtitle {
+    font-size: 1.08rem;
+    color: #d1deeb;
+    max-width: 690px;
+    margin: 0;
+}
+
+.hero-description {
+    font-size: .94rem;
+    color: #b8c9d9;
+    margin-top: 18px;
+    max-width: 690px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: .88rem;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-gold:hover {
+    background: #e7c477;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,.12);
+}
+
+/* BANDEAU */
+
+.info-strip {
+    position: relative;
+    margin-top: -30px;
+    z-index: 2;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 23px;
+}
+
+.info-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 15px;
+    border-right: 1px solid var(--border);
+}
+
+.info-item:last-child { border: none; }
+
+.info-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #edf4fa;
+    border-radius: 12px;
+    font-size: 1.25rem;
+}
+
+.info-item strong {
+    display: block;
+    color: var(--navy);
+    font-size: .95rem;
+}
+
+.info-item small {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 75px 0 15px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-tag {
+    color: var(--blue);
+    text-transform: uppercase;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--navy);
+    margin: 7px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+    max-width: 700px;
+    font-size: .93rem;
+}
+
+/* ACTUALITES */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.news-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    box-shadow: 0 5px 20px rgba(16,36,61,.035);
+    transition: .25s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.news-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #eef4fa;
+    border-radius: 13px;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.news-label {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #fff5df;
+    color: #916a21;
+    font-size: .68rem;
+    font-weight: 800;
+}
+
+.news-card h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 12px 0 8px;
+}
+
+.news-card p {
+    color: var(--muted);
+    font-size: .84rem;
+    margin: 0;
+}
+
+.news-note {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* CONSEILS */
+
+.method-box {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px;
+}
+
+.method-intro {
+    color: var(--muted);
+    margin: 7px 0 25px;
+    font-size: .92rem;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+}
+
+.step {
+    position: relative;
+    padding: 17px 13px;
+    border-radius: 13px;
+    background: #f6f8fb;
+    border: 1px solid var(--border);
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 800;
+    border-radius: 10px;
+    margin-bottom: 13px;
+}
+
+.step h3 {
+    font-size: .87rem;
+    color: var(--navy);
+    margin: 0 0 6px;
+}
+
+.step p {
+    font-size: .76rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* COURS */
+
+.course-section {
+    padding: 75px 0 20px;
+}
+
+.course-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.course-header {
+    padding: 25px 30px;
+    background: linear-gradient(110deg,#173e5d,#28749b);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.course-header.green {
+    background: linear-gradient(110deg,#11675e,#209b83);
+}
+
+.course-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.course-emoji {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,255,255,.15);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+}
+
+.course-header h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 1.45rem;
+    margin: 0;
+}
+
+.course-header p {
+    color: #d6e7f1;
+    margin: 3px 0 0;
+    font-size: .8rem;
+}
+
+.semester {
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    padding: 6px 13px;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.course-body { padding: 28px; }
+
+.resource-group { margin-bottom: 27px; }
+.resource-group:last-child { margin-bottom: 0; }
+
+.resource-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: .94rem;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.resource-heading span {
+    font-size: 1.15rem;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+}
+
+.resource-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 13px;
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: #36536e;
+    font-size: .82rem;
+    font-weight: 600;
     transition: .2s;
 }
 
-footer .top-link:hover {
-    background: #d4a23a;
-    color: #153a5b;
+.resource-link:hover {
+    background: #eaf3fa;
+    border-color: #9bbbd2;
+    color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.resource-link span { font-size: 1.05rem; }
+
+.main-course-link {
+    background: #edf5fb;
+    border: 1px solid #d5e5f1;
+    color: var(--navy);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .88rem;
+    transition: .2s;
+}
+
+.main-course-link:hover {
+    background: #dcecf7;
+}
+
+.qcm-box {
+    border-radius: 14px;
+    background: linear-gradient(110deg,#102b47,#1c4b6e);
+    color: white;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gestion-card .qcm-box {
+    background: linear-gradient(110deg,#105c52,#188976);
+}
+
+.qcm-box h3 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+}
+
+.qcm-box p {
+    color: #d2e0e9;
+    margin: 0;
+    font-size: .78rem;
+}
+
+.qcm-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-size: .83rem;
+    font-weight: 800;
+    padding: 12px 17px;
+    border-radius: 9px;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.gestion-card .qcm-button { background: white; }
+
+.qcm-button:hover { transform: translateY(-3px); }
+
+/* PRESENTATION */
+
+.about {
+    margin-top: 75px;
+    padding: 48px 0;
+    background: #eaf0f6;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.about-logo {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.about-logo img {
+    max-width: 100%;
+    max-height: 130px;
+    object-fit: contain;
+}
+
+.about-text h2 {
+    font-family: 'Playfair Display',serif;
+    color: var(--navy);
+    font-size: 1.8rem;
+    margin: 0 0 12px;
+}
+
+.about-text p {
+    color: #62758a;
+    font-size: .9rem;
+    margin: 8px 0;
+}
+
+.research-tag {
+    display: inline-block;
+    margin-top: 12px;
+    background: white;
+    border: 1px solid #d8e2ed;
+    color: #315e7c;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: #d2deea;
+    padding: 45px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+footer h3 {
+    color: white;
+    margin: 0 0 10px;
+    font-family: 'Playfair Display',serif;
+}
+
+footer p {
+    font-size: .84rem;
+    color: #aebfd0;
+    margin: 5px 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: start;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #d6e2ee;
+    font-size: .82rem;
+    border: 1px solid #38516a;
+    border-radius: 8px;
+    padding: 7px 11px;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.copyright {
+    border-top: 1px solid #30475f;
+    padding-top: 17px;
+    text-align: center;
+    font-size: .77rem;
+    color: #91a6ba;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content { animation: appear .8s ease both; }
+
+@media(max-width:850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 15px 20px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        border-top: 1px solid #30475f;
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 11px; }
+    .menu-btn { display: block; }
+
+    .steps { grid-template-columns: repeat(3,1fr); }
+    .news-grid { grid-template-columns: repeat(2,1fr); }
+    .resource-grid { grid-template-columns: repeat(2,1fr); }
 }
 
 @media(max-width:600px) {
-    .logo-feg img {
-        height: 56px;
+    .container { width: min(100% - 28px,1120px); }
+
+    .hero { padding: 65px 0 75px; }
+    .hero h1 { font-size: 2.65rem; }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        padding: 12px 20px;
     }
 
-    header h1 {
-        font-size: 1.7rem;
+    .info-item {
+        justify-content: flex-start;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
     }
 
-    section, .conseils {
-        padding: 1rem;
+    .info-item:last-child { border: none; }
+
+    .section { padding-top: 55px; }
+
+    .news-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2,1fr); }
+
+    .method-box { padding: 19px; }
+
+    .course-header {
+        padding: 20px;
+        align-items: flex-start;
     }
 
-    nav a {
-        padding: .45rem .8rem;
+    .course-header h2 { font-size: 1.15rem; }
+    .semester { font-size: .68rem; }
+
+    .course-body { padding: 19px; }
+
+    .resource-grid { grid-template-columns: repeat(2,1fr); }
+    .resource-link { font-size: .75rem; padding: 10px 8px; }
+
+    .qcm-box {
+        flex-direction: column;
+        align-items: flex-start;
     }
+
+    .about-content { grid-template-columns: 1fr; }
+
+    .footer-content { grid-template-columns: 1fr; }
+}
+
+@media(max-width:370px) {
+    .resource-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- NAVIGATION -->
+<div class="topbar">
+    <div class="container nav-inner">
+        <a class="brand" href="#accueil">
+            <img src="./logo.jpg" alt="Logo FEGE">
+            <div class="brand-text">
+                <strong>MOHAMED MEHDAOUI</strong>
+                <span>Plateforme pédagogique</span>
+            </div>
+        </a>
 
-    <div class="logo-feg">
-        <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#accueil">Accueil</a>
+            <a href="#actualites">Actualités</a>
+            <a href="#conseils">Méthodologie</a>
+            <a href="#economie">Économie S1</a>
+            <a href="#gestion">Gestion S1</a>
+            <a href="#apropos">À propos</a>
+        </nav>
     </div>
+</div>
 
-    <h1>Pr. Mohamed MEHDAOUI</h1>
+<!-- ACCUEIL -->
+<header class="hero" id="accueil">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">
+                ✦ ESPACE UNIVERSITAIRE & PÉDAGOGIQUE
+            </div>
 
-    <p>
-        Maître de Conférences à la Faculté d’Économie
-        et de Gestion d’Errachidia
-    </p>
+            <h1>Pr. Mohamed<br><span>MEHDAOUI</span></h1>
 
-    <p>
-        Membre de l’équipe de recherche :
-        Modélisation, Analyse et Contrôle des Systèmes (MAMCS),
-        FST Errachidia
-    </p>
+            <p class="hero-subtitle">
+                Maître de Conférences à la Faculté d'Économie
+                et de Gestion d'Errachidia.
+            </p>
 
-    <nav>
-        <a href="#economie">Économie S1</a>
-        <a href="#gestion">Gestion S1</a>
-    </nav>
+            <p class="hero-description">
+                Bienvenue sur votre espace pédagogique.
+                Retrouvez ici les cours magistraux, les travaux dirigés,
+                les corrigés détaillés et les outils d'autoévaluation
+                pour accompagner votre réussite universitaire.
+            </p>
 
+            <div class="hero-actions">
+                <a class="btn btn-gold" href="#economie">
+                    📚 Accéder aux cours
+                </a>
+                <a class="btn btn-outline" href="#actualites">
+                    ✦ Voir les actualités
+                </a>
+            </div>
+        </div>
+    </div>
 </header>
+
+<!-- INFORMATIONS -->
+<div class="container info-strip">
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-icon">🎓</div>
+            <div>
+                <strong>Enseignement universitaire</strong>
+                <small>Économie & Gestion</small>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">📐</div>
+            <div>
+                <strong>Mathématiques</strong>
+                <small>Cours, TD et exercices corrigés</small>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">📝</div>
+            <div>
+                <strong>Autoévaluation</strong>
+                <small>QCM interactifs</small>
+            </div>
+        </div>
+    </div>
+</div>
 
 <main>
 
-<!-- ====================================== -->
-<!-- CONSEILS AUX ÉTUDIANTS                 -->
-<!-- ====================================== -->
+<!-- ACTUALITES -->
+<section class="section" id="actualites">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">Restez informés</span>
+            <h2>Actualités pédagogiques</h2>
+            <p>
+                Retrouvez les informations, les rappels et les ressources
+                utiles pour organiser votre travail universitaire.
+            </p>
+        </div>
 
-<div class="conseils" role="region" aria-label="Conseils méthodologiques aux étudiants">
-    <h2>📌 Conseils méthodologiques aux étudiants</h2>
-    <p>
-        Cher(e)s étudiant(e)s, pour bien préparer vos examens et tirer pleinement profit des ressources mises à votre disposition, suivez cette démarche étape par étape :
-    </p>
-    <ol>
-        <li><strong>Lire le cours :</strong> Commencez par lire attentivement chaque chapitre du cours magistral afin d'assimiler les notions et définitions essentielles.</li>
-        <li><strong>Traiter la série de TD :</strong> Passez ensuite à la série d'exercices correspondante et cherchez les questions par vous-même avant de regarder le corrigé.</li>
-        <li><strong>Vérifier vos réponses :</strong> Comparez votre travail avec les solutions détaillées pour valider votre démarche et corriger vos erreurs.</li>
-        <li><strong>Passer aux QCM :</strong> Une fois le travail sur les chapitres et les TD terminé, lancez le QCM d'autoévaluation pour consulter votre note et repérer précisément les points où vous avez commis des erreurs.</li>
-        <li><strong>Recommencer l'entraînement :</strong> Générez un nouveau QCM aléatoire, retravaillez les notions mal maîtrisées et répétez l'opération autant de fois que nécessaire.</li>
-    </ol>
-</div>
+        <div class="news-grid">
 
+            <article class="news-card">
+                <div class="news-icon">📢</div>
+                <span class="news-label">Information pédagogique</span>
+                <h3>Préparation des examens</h3>
+                <p>
+                    Pensez à réviser régulièrement les notions du cours
+                    et à traiter les séries de TD avant les évaluations.
+                </p>
+                <div class="news-note">
+                    Exemple d'annonce – à actualiser par l'enseignant.
+                </div>
+            </article>
 
-<!-- ====================================== -->
-<!-- PARCOURS ECONOMIE S1                   -->
-<!-- ====================================== -->
+            <article class="news-card">
+                <div class="news-icon">📚</div>
+                <span class="news-label">Ressources pédagogiques</span>
+                <h3>Supports de cours et corrigés</h3>
+                <p>
+                    Les supports de cours, les travaux dirigés et les
+                    solutions détaillées sont accessibles dans les
+                    espaces Économie S1 et Gestion S1.
+                </p>
+                <div class="news-note">
+                    Exemple d'annonce – à actualiser par l'enseignant.
+                </div>
+            </article>
 
-<section id="economie">
+            <article class="news-card">
+                <div class="news-icon">📝</div>
+                <span class="news-label">Entraînement</span>
+                <h3>Testez vos connaissances</h3>
+                <p>
+                    Utilisez les QCM interactifs pour évaluer votre
+                    compréhension du cours et identifier les notions
+                    à approfondir.
+                </p>
+                <div class="news-note">
+                    Exemple d'annonce – à actualiser par l'enseignant.
+                </div>
+            </article>
 
-    <h2>Mathématiques 1 – Économie S1</h2>
-
-    <h3>Cours magistral</h3>
-
-    <ul>
-        <li>
-            <a href="./COURS_FINAL_Mathematiques1_Economie.pdf">
-                Cours Mathématiques 1 (PDF)
-            </a>
-        </li>
-    </ul>
-
-    <h3>Travaux dirigés</h3>
-
-    <ul class="grille">
-        <li><a href="./TD1_Mathematiques1_Economie.pdf">TD 1</a></li>
-        <li><a href="./TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
-        <li><a href="./TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
-        <li><a href="./TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
-    </ul>
-
-    <h3>Solutions détaillées</h3>
-
-    <ul class="grille">
-        <li><a href="./Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
-        <li><a href="./Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
-        <li><a href="./Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
-        <li><a href="./Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
-    </ul>
-
-    <!-- QCM ECONOMIE -->
-
-    <h3>Autoévaluation – Économie S1</h3>
-
-    <div class="qcm">
-
-        <a href="./qcm_economie.html"
-           target="_blank"
-           rel="noopener noreferrer">
-            📝 Accéder au QCM d'Économie S1
-        </a>
-
-        <p class="qcm-info">
-            10 questions aléatoires – 2 points par question –
-            Note sur 20.
-        </p>
-
-        <p class="qcm-info">
-            Questions élaborées à partir du cours et des TD
-            d'Économie S1.
-        </p>
-
+        </div>
     </div>
-
 </section>
 
+<!-- METHODOLOGIE -->
+<section class="section" id="conseils">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">Conseils aux étudiants</span>
+            <h2>La bonne méthode pour réussir</h2>
+            <p>
+                Une démarche progressive pour apprendre efficacement
+                et préparer vos évaluations.
+            </p>
+        </div>
 
-<!-- ====================================== -->
-<!-- PARCOURS GESTION S1                    -->
-<!-- ====================================== -->
+        <div class="method-box">
+            <p class="method-intro">
+                Chers étudiants, nous vous recommandons de suivre
+                les cinq étapes suivantes :
+            </p>
 
-<section id="gestion" class="gestion">
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Lire le cours</h3>
+                    <p>Assimilez les définitions, les propriétés et les méthodes.</p>
+                </div>
 
-    <h2>Mathématiques – Gestion S1</h2>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Traiter les TD</h3>
+                    <p>Cherchez les exercices par vous-même avant de consulter les solutions.</p>
+                </div>
 
-    <h3>Cours magistral</h3>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Vérifier</h3>
+                    <p>Comparez vos réponses avec les corrigés détaillés.</p>
+                </div>
 
-    <ul>
-        <li>
-            <a href="./COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
-                Cours Mathématiques (PDF)
-            </a>
-        </li>
-    </ul>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <h3>Faire les QCM</h3>
+                    <p>Évaluez vos connaissances et identifiez vos erreurs.</p>
+                </div>
 
-    <h3>Travaux dirigés</h3>
+                <div class="step">
+                    <div class="step-number">05</div>
+                    <h3>Recommencer</h3>
+                    <p>Retravaillez les points faibles et entraînez-vous régulièrement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <ul class="grille">
-        <li><a href="./TD1_Mathématiques.pdf">TD 1</a></li>
-        <li><a href="./TD2_Mathematiques.pdf">TD 2</a></li>
-        <li><a href="./TD3_Mathematiques.pdf">TD 3</a></li>
-        <li><a href="./TD4_Mathematiques.pdf">TD 4</a></li>
-    </ul>
+<!-- ECONOMIE -->
+<section class="course-section" id="economie">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">Espace de formation</span>
+            <h2>Parcours Économie S1</h2>
+            <p>
+                Retrouvez l'ensemble des ressources du module
+                Mathématiques 1 – Économie.
+            </p>
+        </div>
 
-    <h3>Solutions détaillées</h3>
+        <article class="course-card">
+            <div class="course-header">
+                <div class="course-title">
+                    <div class="course-emoji">📊</div>
+                    <div>
+                        <h2>Mathématiques 1</h2>
+                        <p>Filière Économie – Semestre 1</p>
+                    </div>
+                </div>
+                <span class="semester">S1 · ÉCONOMIE</span>
+            </div>
 
-    <ul class="grille">
-        <li><a href="./Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
-        <li><a href="./Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
-        <li><a href="./Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
-        <li><a href="./Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
-    </ul>
+            <div class="course-body">
 
-    <!-- QCM GESTION -->
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>📖</span> Cours magistral
+                    </div>
+                    <a class="main-course-link"
+                       href="./COURS_FINAL_Mathematiques1_Economie.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        <span>📄 Cours Mathématiques 1 (PDF)</span>
+                        <span>↗</span>
+                    </a>
+                </div>
 
-    <h3>Autoévaluation – Gestion S1</h3>
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>✍️</span> Travaux dirigés
+                    </div>
+                    <div class="resource-grid">
+                        <a class="resource-link" href="./TD1_Mathematiques1_Economie.pdf">📄 TD 1</a>
+                        <a class="resource-link" href="./TD2_Mathematiques1_Economie.pdf">📄 TD 2</a>
+                        <a class="resource-link" href="./TD3_Mathematiques1_Economie.pdf">📄 TD 3</a>
+                        <a class="resource-link" href="./TD4_Mathematiques1_Economie.pdf">📄 TD 4</a>
+                    </div>
+                </div>
 
-    <div class="qcm">
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>✅</span> Solutions détaillées
+                    </div>
+                    <div class="resource-grid">
+                        <a class="resource-link" href="./Corrige_TD1_Mathematiques1.pdf">📘 Solution TD 1</a>
+                        <a class="resource-link" href="./Corrige_TD2_Mathematiques1.pdf">📘 Solution TD 2</a>
+                        <a class="resource-link" href="./Corrige_TD3_Mathematiques1.pdf">📘 Solution TD 3</a>
+                        <a class="resource-link" href="./Corrige_TD4_Mathematiques1.pdf">📘 Solution TD 4</a>
+                    </div>
+                </div>
 
-        <a href="./qcm_gestion.html"
-           target="_blank"
-           rel="noopener noreferrer">
-            📝 Accéder au QCM de Gestion S1
-        </a>
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>🎯</span> Autoévaluation
+                    </div>
 
-        <p class="qcm-info">
-            10 questions aléatoires – 2 points par question –
-            Note sur 20.
-        </p>
+                    <div class="qcm-box">
+                        <div>
+                            <h3>QCM interactif – Économie S1</h3>
+                            <p>10 questions aléatoires · 2 points par question · Note sur 20</p>
+                            <p>Questions basées sur le cours et les travaux dirigés.</p>
+                        </div>
+                        <a class="qcm-button"
+                           href="./qcm_economie.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Commencer le QCM →
+                        </a>
+                    </div>
+                </div>
 
-        <p class="qcm-info">
-            Questions élaborées à partir du cours et des TD
-            de Gestion S1.
-        </p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- GESTION -->
+<section class="course-section" id="gestion">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">Espace de formation</span>
+            <h2>Parcours Gestion S1</h2>
+            <p>
+                Retrouvez les supports et les activités du module
+                Mathématiques – Gestion.
+            </p>
+        </div>
+
+        <article class="course-card gestion-card">
+            <div class="course-header green">
+                <div class="course-title">
+                    <div class="course-emoji">📈</div>
+                    <div>
+                        <h2>Mathématiques</h2>
+                        <p>Filière Gestion – Semestre 1</p>
+                    </div>
+                </div>
+                <span class="semester">S1 · GESTION</span>
+            </div>
+
+            <div class="course-body">
+
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>📖</span> Cours magistral
+                    </div>
+                    <a class="main-course-link"
+                       href="./COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        <span>📄 Cours Mathématiques (PDF)</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>✍️</span> Travaux dirigés
+                    </div>
+                    <div class="resource-grid">
+                        <a class="resource-link" href="./TD1_Mathématiques.pdf">📄 TD 1</a>
+                        <a class="resource-link" href="./TD2_Mathematiques.pdf">📄 TD 2</a>
+                        <a class="resource-link" href="./TD3_Mathematiques.pdf">📄 TD 3</a>
+                        <a class="resource-link" href="./TD4_Mathematiques.pdf">📄 TD 4</a>
+                    </div>
+                </div>
+
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>✅</span> Solutions détaillées
+                    </div>
+                    <div class="resource-grid">
+                        <a class="resource-link" href="./Corrige_TD1_Mathematiques.pdf">📘 Solution TD 1</a>
+                        <a class="resource-link" href="./Corrige_TD2_Mathematiques.pdf">📘 Solution TD 2</a>
+                        <a class="resource-link" href="./Corrige_TD3_Mathematiques.pdf">📘 Solution TD 3</a>
+                        <a class="resource-link" href="./Corrige_TD4_Mathematiques.pdf">📘 Solution TD 4</a>
+                    </div>
+                </div>
+
+                <div class="resource-group">
+                    <div class="resource-heading">
+                        <span>🎯</span> Autoévaluation
+                    </div>
+
+                    <div class="qcm-box">
+                        <div>
+                            <h3>QCM interactif – Gestion S1</h3>
+                            <p>10 questions aléatoires · 2 points par question · Note sur 20</p>
+                            <p>Questions basées sur le cours et les travaux dirigés.</p>
+                        </div>
+                        <a class="qcm-button"
+                           href="./qcm_gestion.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Commencer le QCM →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="about" id="apropos">
+    <div class="container about-content">
+
+        <div class="about-logo">
+            <img src="./logo.jpg"
+                 alt="Faculté d'Économie et de Gestion d'Errachidia">
+        </div>
+
+        <div class="about-text">
+            <span class="section-tag">Présentation académique</span>
+            <h2>À propos de l'enseignant</h2>
+
+            <p>
+                <strong>Pr. Mohamed MEHDAOUI</strong>, Maître de Conférences
+                à la Faculté d'Économie et de Gestion d'Errachidia,
+                Université Moulay Ismaïl.
+            </p>
+
+            <p>
+                Membre de l'équipe de recherche
+                <strong>Modélisation, Analyse et Contrôle des Systèmes (MAMCS)</strong>,
+                FST Errachidia.
+            </p>
+
+            <p>
+                Cet espace a pour vocation de faciliter l'accès aux
+                ressources pédagogiques, d'accompagner les étudiants
+                dans leur apprentissage et de favoriser leur autonomie.
+            </p>
+
+            <span class="research-tag">
+                🔬 Recherche · 📚 Enseignement · 🎓 Formation
+            </span>
+        </div>
 
     </div>
-
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer>
-    <div>
-        <strong>Pr. Mohamed MEHDAOUI</strong> – Département d’Économie et de Gestion
-    </div>
-    <div>
-        Faculté d’Économie et de Gestion d’Errachidia (FEGE) • Université Moulay Ismaïl
-    </div>
-    <div class="footer-sub">
-        Plateforme pédagogique : Cours magistraux, TD et QCM d’autoévaluation
-    </div>
-    <div class="footer-sub">
-        © 2026 Pr. Mohamed MEHDAOUI – Tous droits réservés
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <h3>Pr. Mohamed MEHDAOUI</h3>
+                <p>Département d'Économie et de Gestion</p>
+                <p>Faculté d'Économie et de Gestion d'Errachidia (FEGE)</p>
+                <p>Université Moulay Ismaïl</p>
+                <p>Plateforme pédagogique universitaire</p>
+            </div>
 
+            <div class="footer-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#actualites">Actualités</a>
+                <a href="#conseils">Méthodologie</a>
+                <a href="#economie">Économie S1</a>
+                <a href="#gestion">Gestion S1</a>
+                <a href="#apropos">À propos</a>
+            </div>
+        </div>
 
+        <div class="copyright">
+            © 2026 Pr. Mohamed MEHDAOUI – Tous droits réservés.
+            <br>
+            Conçu pour accompagner la réussite universitaire.
+        </div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', function () {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuBtn.textContent = isOpen ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+    });
+});
+</script>
+
+</body>
+</html>
 
