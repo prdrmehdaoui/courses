@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM – Mathématiques – Gestion S1</title>
 
-<!-- CONFIGURATION MATHJAX -->
+<!-- CONFIGURATION MATHJAX CORRIGÉE -->
 <script>
 window.MathJax = {
     tex: {
@@ -24,7 +24,6 @@ window.MathJax = {
 };
 </script>
 
-<!-- CHARGEMENT MATHJAX -->
 <script
     id="MathJax-script"
     defer
@@ -33,6 +32,7 @@ window.MathJax = {
 
 <style>
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     font-family: Georgia, serif;
@@ -40,6 +40,7 @@ body {
     color: #17243a;
     background: #eef2f6;
 }
+
 header {
     background: #16816d;
     color: white;
@@ -47,6 +48,7 @@ header {
     border-bottom: 6px solid #d4a23a;
     text-align: center;
 }
+
 header a.retour {
     display: inline-block;
     margin-bottom: 1rem;
@@ -58,24 +60,29 @@ header a.retour {
     font-size: .9rem;
     transition: .2s;
 }
+
 header a.retour:hover {
     background: #d4a23a;
     color: #153a5b;
 }
+
 header h1 {
     margin: 0;
     font-size: 2rem;
 }
+
 header p {
     margin: .5rem 0 0;
     font-size: 1rem;
     opacity: .95;
 }
+
 main {
     max-width: 850px;
     margin: 1.5rem auto;
     padding: 0 1rem;
 }
+
 .card {
     background: white;
     padding: 1.8rem;
@@ -84,6 +91,7 @@ main {
     box-shadow: 0 3px 12px rgba(0,0,0,.06);
     margin-bottom: 1.5rem;
 }
+
 .badge {
     display: inline-block;
     background: #edf8f5;
@@ -95,17 +103,20 @@ main {
     font-weight: bold;
     margin-bottom: .6rem;
 }
+
 .question-titre {
     font-size: 1.12rem;
     font-weight: bold;
     margin: .4rem 0 1rem;
     color: #153a5b;
 }
+
 .options {
     display: flex;
     flex-direction: column;
     gap: .65rem;
 }
+
 label.option {
     display: flex;
     align-items: center;
@@ -116,21 +127,25 @@ label.option {
     cursor: pointer;
     transition: .15s;
 }
+
 label.option:hover {
     background: #f4faf8;
     border-color: #16816d;
 }
+
 label.option.correct {
     background: #e6f7ed;
     border-color: #1e8e5a;
     color: #115737;
     font-weight: bold;
 }
+
 label.option.incorrect {
     background: #fdecea;
     border-color: #d93025;
     color: #8c1d18;
 }
+
 .explication {
     display: none;
     margin-top: 1rem;
@@ -140,10 +155,12 @@ label.option.incorrect {
     border-radius: .3rem;
     font-size: .95rem;
 }
+
 .actions {
     text-align: center;
     margin: 1.5rem 0 2.5rem;
 }
+
 button.btn {
     background: #16816d;
     color: white;
@@ -157,13 +174,16 @@ button.btn {
     transition: .2s;
     margin: .4rem;
 }
+
 button.btn:hover {
     opacity: .9;
     transform: translateY(-1px);
 }
+
 button.btn-secondary {
     background: #153a5b;
 }
+
 #resultat-box {
     display: none;
     text-align: center;
@@ -173,16 +193,33 @@ button.btn-secondary {
     border-radius: .6rem;
     margin-bottom: 1.5rem;
 }
+
 #resultat-box h2 {
     margin: 0 0 .5rem;
     color: #153a5b;
     font-size: 1.6rem;
 }
+
 footer {
     text-align: center;
     padding: 1.5rem;
     font-size: .9rem;
     color: #52657a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 1.1rem;
+    }
+
+    button.btn {
+        width: 100%;
+        margin: .4rem 0;
+    }
 }
 </style>
 </head>
