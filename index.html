@@ -1,14 +1,14 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Pr. Mohamed MEHDAOUI – Enseignement</title>
+<title>Pr. Mohamed MEHDAOUI – Plateforme pédagogique</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -23,9 +23,7 @@
     --border: #e1e8ef;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
@@ -47,7 +45,6 @@ header {
     padding: 2.5rem 1.2rem 2.2rem;
     border-bottom: 5px solid var(--gold);
     text-align: center;
-    position: relative;
 }
 
 .logo-feg {
@@ -72,15 +69,27 @@ header h1 {
     font-family: 'Playfair Display', serif;
     margin: 0;
     font-size: 2.5rem;
-    letter-spacing: .5px;
 }
 
 header h1 span {
     color: #e6c477;
 }
 
+.platform-title {
+    display: inline-block;
+    margin: 1rem 0 .3rem;
+    padding: .4rem 1.1rem;
+    border: 1px solid rgba(230,196,119,.65);
+    border-radius: 25px;
+    color: #f0d18b;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
 header p {
-    margin: .45rem 0 0;
+    margin: .4rem 0 0;
     color: #dce7f0;
     font-size: .94rem;
 }
@@ -115,7 +124,7 @@ main {
     padding: 1rem 1.2rem;
 }
 
-/* ANNONCES ET ACTUALITES */
+/* ACTUALITES */
 
 .actualites {
     margin: 1.5rem 0;
@@ -138,48 +147,46 @@ main {
     margin: 0 0 1.1rem;
 }
 
-.annonces-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .8rem;
-}
-
 .annonce {
-    background: #f7f9fc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1rem;
-    transition: .25s;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px;
+    background: #fffaf0;
+    border: 1px solid #f0e2c3;
+    border-left: 4px solid var(--gold);
+    border-radius: 9px;
+    transition: .2s;
 }
 
 .annonce:hover {
-    border-color: #c9a45d;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(23,54,83,.07);
+    background: #fff7e7;
+    transform: translateY(-2px);
 }
 
 .annonce-icon {
-    font-size: 1.45rem;
-    margin-bottom: .35rem;
+    font-size: 1.8rem;
+    min-width: 38px;
+    text-align: center;
 }
 
 .annonce h3 {
-    font-size: .92rem;
+    margin: 0 0 5px;
     color: var(--navy);
-    margin: 0 0 .35rem;
+    font-size: .98rem;
 }
 
 .annonce p {
-    font-size: .79rem;
-    color: var(--muted);
+    color: #627286;
+    font-size: .86rem;
     margin: 0;
 }
 
 .annonce-date {
     display: block;
-    margin-top: .65rem;
+    margin-top: 7px;
     color: #a17a32;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 700;
 }
 
@@ -215,7 +222,7 @@ main {
     font-size: .9rem;
 }
 
-/* SECTIONS DES FILIERES */
+/* SECTIONS DISPONIBLES */
 
 section.cours {
     background: white;
@@ -351,6 +358,80 @@ li a:hover {
     margin: .45rem 0 0;
 }
 
+/* ESPACES EN COURS DE REALISATION */
+
+.projets {
+    margin: 2rem 0;
+}
+
+.projets-heading {
+    margin-bottom: 1rem;
+}
+
+.projets-heading h2 {
+    color: var(--navy);
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.projets-heading p {
+    color: var(--muted);
+    font-size: .86rem;
+    margin: .2rem 0 0;
+}
+
+.projets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.projet-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: .25s;
+}
+
+.projet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(23,54,83,.07);
+    border-color: #c6d4e1;
+}
+
+.projet-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: grid;
+    place-items: center;
+    background: #eef3f8;
+    border-radius: 11px;
+    font-size: 1.4rem;
+}
+
+.projet-card h3 {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--navy);
+    line-height: 1.4;
+}
+
+.projet-card p {
+    margin: 5px 0 0;
+    color: #a17a32;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.projet-card p span {
+    margin-right: 4px;
+}
+
 /* PIED DE PAGE */
 
 footer {
@@ -402,7 +483,7 @@ footer .top-link:hover {
         height: 56px;
     }
 
-    .annonces-grid {
+    .projets-grid {
         grid-template-columns: 1fr;
     }
 
@@ -424,13 +505,17 @@ footer .top-link:hover {
 
 <body>
 
-<header>
+<header id="top">
 
     <div class="logo-feg">
         <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
     </div>
 
     <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
+
+    <div class="platform-title">
+        ✦ Plateforme pédagogique universitaire ✦
+    </div>
 
     <p>
         Maître de Conférences à la Faculté d’Économie
@@ -447,55 +532,45 @@ footer .top-link:hover {
         <a href="#actualites">📢 Actualités</a>
         <a href="#economie">📊 Économie S1</a>
         <a href="#gestion">📈 Gestion S1</a>
+        <a href="#autres-formations">🎓 Autres formations</a>
     </nav>
 
 </header>
 
 <main>
 
-<!-- ACTUALITES ET ANNONCES -->
+<!-- ANNONCES ET ACTUALITES -->
 
 <div class="actualites" id="actualites">
 
     <h2>📢 Annonces et actualités</h2>
 
     <p class="actualites-intro">
-        Les informations et rappels pédagogiques destinés aux étudiants.
+        Retrouvez les dernières informations relatives aux activités pédagogiques.
     </p>
 
-    <div class="annonces-grid">
+    <article class="annonce">
 
-        <article class="annonce">
-            <div class="annonce-icon">📚</div>
-            <h3>Ressources pédagogiques</h3>
+        <div class="annonce-icon">📚</div>
+
+        <div>
+            <h3>Mise à disposition des supports pédagogiques</h3>
+
             <p>
-                Les cours, séries de TD et corrigés sont disponibles
-                dans les espaces dédiés à chaque filière.
+                Les supports pédagogiques des modules concernés,
+                notamment les cours magistraux et les travaux dirigés (TD),
+                dans leur version finale, ont été ajoutés à la plateforme.
+                Les étudiants sont invités à consulter les espaces
+                correspondant à leurs filières.
             </p>
-            <span class="annonce-date">Information pédagogique</span>
-        </article>
 
-        <article class="annonce">
-            <div class="annonce-icon">📝</div>
-            <h3>Préparation aux examens</h3>
-            <p>
-                Pensez à réviser régulièrement le cours et à traiter
-                les exercices proposés dans les TD.
-            </p>
-            <span class="annonce-date">Conseil aux étudiants</span>
-        </article>
+            <span class="annonce-date">
+                Information pédagogique
+            </span>
+        </div>
 
-        <article class="annonce">
-            <div class="annonce-icon">🎯</div>
-            <h3>Autoévaluation en ligne</h3>
-            <p>
-                Entraînez-vous avec les QCM interactifs afin de tester
-                vos connaissances et identifier vos difficultés.
-            </p>
-            <span class="annonce-date">Espace d'entraînement</span>
-        </article>
+    </article>
 
-    </div>
 </div>
 
 <!-- CONSEILS METHODOLOGIQUES -->
@@ -510,9 +585,13 @@ footer .top-link:hover {
 
     <ol>
         <li><strong>Lire le cours :</strong> Commencez par lire attentivement chaque chapitre du cours magistral afin d'assimiler les notions et définitions essentielles.</li>
+
         <li><strong>Traiter la série de TD :</strong> Passez ensuite à la série d'exercices correspondante et cherchez les questions par vous-même avant de regarder le corrigé.</li>
+
         <li><strong>Vérifier vos réponses :</strong> Comparez votre travail avec les solutions détaillées pour valider votre démarche et corriger vos erreurs.</li>
+
         <li><strong>Passer aux QCM :</strong> Une fois le travail sur les chapitres et les TD terminé, lancez le QCM d'autoévaluation pour consulter votre note et repérer précisément les points où vous avez commis des erreurs.</li>
+
         <li><strong>Recommencer l'entraînement :</strong> Générez un nouveau QCM aléatoire, retravaillez les notions mal maîtrisées et répétez l'opération autant de fois que nécessaire.</li>
     </ol>
 
@@ -646,6 +725,56 @@ footer .top-link:hover {
 
 </section>
 
+<!-- AUTRES FORMATIONS EN COURS -->
+
+<section class="projets" id="autres-formations">
+
+    <div class="projets-heading">
+        <h2>🎓 Autres espaces pédagogiques</h2>
+        <p>
+            De nouveaux espaces de formation seront progressivement
+            mis à la disposition des étudiants.
+        </p>
+    </div>
+
+    <div class="projets-grid">
+
+        <article class="projet-card">
+            <div class="projet-icon">📊</div>
+            <div>
+                <h3>Économie S2</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">📈</div>
+            <div>
+                <h3>Gestion S2</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">📉</div>
+            <div>
+                <h3>Économétrie S6</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">🧮</div>
+            <div>
+                <h3>Analyse numérique matricielle</h3>
+                <p>◷ Cycle d'ingénieur IFA · En cours de réalisation</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
 </main>
 
 <footer>
@@ -672,4 +801,5 @@ footer .top-link:hover {
 
 </body>
 </html>
+
 
