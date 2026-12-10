@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-s.src = ['https://cdnjs', 'cloudflare.com', 'ajax', 'libs', 'mathjax', '3.2.2', 'es5', 'tex-mml-chtml.js'].join('/').replace('cdnjs/', 'cdnjs.');
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +21,6 @@ window.MathJax = {
 (function() {
   var s = document.createElement('script');
   s.src = ['https://cdnjs', 'cloudflare.com', 'ajax', 'libs', 'mathjax', '3.2.2', 'es5', 'tex-mml-chtml.js'].join('/').replace('cdnjs/', 'cdnjs.');
-  s.src = 'https://cdnjs.' + 'https://cloudflare.com';
   s.async = true;
   s.onload = function() {
     if (window.MathJax && window.MathJax.typesetPromise) {
@@ -32,32 +30,7 @@ window.MathJax = {
   document.head.appendChild(s);
 })();
 </script>
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']]
-  },
-  startup: {
-    pageReady: function () {
-      return MathJax.startup.defaultPageReady().then(function () {
-        if (typeof genererQCM === 'function') genererQCM();
-      });
-    }
-  }
-};
-(function() {
-  var s = document.createElement('script');
-  s.src = 'https://cdnjs.' + 'https://cloudflare.com';
-  s.async = true;
-  s.onload = function() {
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      MathJax.typesetPromise();
-    }
-  };
-  document.head.appendChild(s);
-})();
-</script>
+
 
 <style>
 * { box-sizing: border-box; }
