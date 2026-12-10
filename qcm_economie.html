@@ -1,9 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCM – Mathématiques 1 – Économie S1</title>
 <script>
 window.MathJax = {
   tex: {
@@ -20,7 +14,7 @@ window.MathJax = {
 };
 (function() {
   var s = document.createElement('script');
-  s.src = ['https://cdnjs', 'cloudflare.com', 'ajax', 'libs', 'mathjax', '3.2.2', 'es5', 'tex-mml-chtml.js'].join('/').replace('cdnjs/', 'cdnjs.');
+  s.src = 'https://cdnjs.' + 'https://cloudflare.com';
   s.async = true;
   s.onload = function() {
     if (window.MathJax && window.MathJax.typesetPromise) {
@@ -31,7 +25,37 @@ window.MathJax = {
 })();
 </script>
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Mathématiques – Gestion S1</title>
 
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+(function() {
+  var s = document.createElement('script');
+  s.src = 'https://jsdelivr.net' + '/npm/mathjax@3/es5/tex-mml-chtml.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+<script id="MathJax-script" async src="https://jsdelivr.net"></script>
 
 <style>
 * { box-sizing: border-box; }
@@ -43,7 +67,7 @@ body {
     background: #eef2f6;
 }
 header {
-    background: #153a5b;
+    background: #16816d;
     color: white;
     padding: 2rem 1.2rem;
     border-bottom: 6px solid #d4a23a;
@@ -82,15 +106,15 @@ main {
     background: white;
     padding: 1.8rem;
     border-radius: .6rem;
-    border-top: 5px solid #1f5f8b;
+    border-top: 5px solid #16816d;
     box-shadow: 0 3px 12px rgba(0,0,0,.06);
     margin-bottom: 1.5rem;
 }
 .badge {
     display: inline-block;
-    background: #edf4fa;
-    color: #153a5b;
-    border: 1px solid #1f5f8b;
+    background: #edf8f5;
+    color: #16816d;
+    border: 1px solid #16816d;
     padding: .2rem .7rem;
     border-radius: 1rem;
     font-size: .82rem;
@@ -119,8 +143,8 @@ label.option {
     transition: .15s;
 }
 label.option:hover {
-    background: #f2f6fa;
-    border-color: #1f5f8b;
+    background: #f4faf8;
+    border-color: #16816d;
 }
 label.option.correct {
     background: #e6f7ed;
@@ -138,7 +162,7 @@ label.option.incorrect {
     margin-top: 1rem;
     padding: .9rem 1.1rem;
     background: #f8fafc;
-    border-left: 4px solid #d4a23a;
+    border-left: 4px solid #153a5b;
     border-radius: .3rem;
     font-size: .95rem;
 }
@@ -147,7 +171,7 @@ label.option.incorrect {
     margin: 1.5rem 0 2.5rem;
 }
 button.btn {
-    background: #153a5b;
+    background: #16816d;
     color: white;
     border: none;
     padding: .95rem 2rem;
@@ -164,13 +188,13 @@ button.btn:hover {
     transform: translateY(-1px);
 }
 button.btn-secondary {
-    background: #1f5f8b;
+    background: #153a5b;
 }
 #resultat-box {
     display: none;
     text-align: center;
-    background: #edf4fa;
-    border: 2px solid #153a5b;
+    background: #edf8f5;
+    border: 2px solid #16816d;
     padding: 1.5rem;
     border-radius: .6rem;
     margin-bottom: 1.5rem;
@@ -189,6 +213,7 @@ footer {
 </style>
 </head>
 <body>
+
 
 <header>
     <a href="./index.html" class="retour">← Retour aux cours</a>
