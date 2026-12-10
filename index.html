@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,6 +11,10 @@
 <style>
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -49,6 +54,7 @@ nav a {
     border-radius: 2rem;
     color: white;
     text-decoration: none;
+    transition: .2s;
 }
 
 nav a:hover {
@@ -134,6 +140,7 @@ li a:hover {
     border-radius: .4rem;
     text-decoration: none;
     font-weight: bold;
+    transition: .2s;
 }
 
 .gestion .qcm a {
@@ -142,6 +149,7 @@ li a:hover {
 
 .qcm a:hover {
     opacity: .85;
+    transform: translateY(-2px);
 }
 
 .qcm-info {
@@ -165,6 +173,10 @@ footer {
 
     section {
         padding: 1rem;
+    }
+
+    nav a {
+        padding: .45rem .8rem;
     }
 }
 </style>
@@ -208,7 +220,7 @@ footer {
 
     <ul>
         <li>
-            <a href="COURS_FINAL_Mathematiques1_Economie.pdf">
+            <a href="./COURS_FINAL_Mathematiques1_Economie.pdf">
                 Cours Mathématiques 1 (PDF)
             </a>
         </li>
@@ -217,19 +229,19 @@ footer {
     <h3>Travaux dirigés</h3>
 
     <ul class="grille">
-        <li><a href="TD1_Mathématiques1_Economie.pdf">TD 1</a></li>
-        <li><a href="TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
-        <li><a href="TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
-        <li><a href="TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
+        <li><a href="./TD1_Mathematiques1_Economie.pdf">TD 1</a></li>
+        <li><a href="./TD2_Mathematiques1_Economie.pdf">TD 2</a></li>
+        <li><a href="./TD3_Mathematiques1_Economie.pdf">TD 3</a></li>
+        <li><a href="./TD4_Mathematiques1_Economie.pdf">TD 4</a></li>
     </ul>
 
     <h3>Solutions détaillées</h3>
 
     <ul class="grille">
-        <li><a href="Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
-        <li><a href="Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
-        <li><a href="Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
-        <li><a href="Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
+        <li><a href="./Corrige_TD1_Mathematiques1.pdf">Solution TD 1</a></li>
+        <li><a href="./Corrige_TD2_Mathematiques1.pdf">Solution TD 2</a></li>
+        <li><a href="./Corrige_TD3_Mathematiques1.pdf">Solution TD 3</a></li>
+        <li><a href="./Corrige_TD4_Mathematiques1.pdf">Solution TD 4</a></li>
     </ul>
 
     <!-- QCM ECONOMIE -->
@@ -238,8 +250,10 @@ footer {
 
     <div class="qcm">
 
-        <a href="qcm_economie.html">
-            Accéder au QCM d'Économie S1
+        <a href="./qcm_economie.html"
+           target="_blank"
+           rel="noopener noreferrer">
+            📝 Accéder au QCM d'Économie S1
         </a>
 
         <p class="qcm-info">
@@ -269,7 +283,7 @@ footer {
 
     <ul>
         <li>
-            <a href="COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
+            <a href="./COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
                 Cours Mathématiques (PDF)
             </a>
         </li>
@@ -278,19 +292,19 @@ footer {
     <h3>Travaux dirigés</h3>
 
     <ul class="grille">
-        <li><a href="TD1_Mathématiques.pdf">TD 1</a></li>
-        <li><a href="TD2_Mathematiques.pdf">TD 2</a></li>
-        <li><a href="TD3_Mathematiques.pdf">TD 3</a></li>
-        <li><a href="TD4_Mathematiques.pdf">TD 4</a></li>
+        <li><a href="./TD1_Mathématiques.pdf">TD 1</a></li>
+        <li><a href="./TD2_Mathematiques.pdf">TD 2</a></li>
+        <li><a href="./TD3_Mathematiques.pdf">TD 3</a></li>
+        <li><a href="./TD4_Mathematiques.pdf">TD 4</a></li>
     </ul>
 
     <h3>Solutions détaillées</h3>
 
     <ul class="grille">
-        <li><a href="Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
-        <li><a href="Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
-        <li><a href="Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
-        <li><a href="Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
+        <li><a href="./Corrige_TD1_Mathematiques.pdf">Solution TD 1</a></li>
+        <li><a href="./Corrige_TD2_Mathematiques.pdf">Solution TD 2</a></li>
+        <li><a href="./Corrige_TD3_Mathematiques.pdf">Solution TD 3</a></li>
+        <li><a href="./Corrige_TD4_Mathematiques.pdf">Solution TD 4</a></li>
     </ul>
 
     <!-- QCM GESTION -->
@@ -299,8 +313,10 @@ footer {
 
     <div class="qcm">
 
-        <a href="qcm_gestion.html">
-            Accéder au QCM de Gestion S1
+        <a href="./qcm_gestion.html"
+           target="_blank"
+           rel="noopener noreferrer">
+            📝 Accéder au QCM de Gestion S1
         </a>
 
         <p class="qcm-info">
