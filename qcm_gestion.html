@@ -29,6 +29,7 @@ window.MathJax = {
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
 
+    
 <style>
 * { box-sizing: border-box; }
 
@@ -47,7 +48,25 @@ header {
     border-bottom: 6px solid #d4a23a;
     text-align: center;
 }
+let renduEnCours = Promise.resolve();
 
+function actualiserMathJax() {
+
+    if (!window.MathJax || !window.MathJax.typesetPromise) {
+        return Promise.resolve();
+    }
+
+    renduEnCours = renduEnCours
+        .catch(() => {})
+        .then(() => {
+            return MathJax.typesetPromise();
+        })
+        .catch(error => {
+            console.error("Erreur MathJax :", error);
+        });
+
+    return renduEnCours;
+}
 header a.retour {
     display: inline-block;
     margin-bottom: 1rem;
