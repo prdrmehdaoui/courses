@@ -608,6 +608,7 @@ footer .top-link:hover {
 }
 </style>
 
+
 </head>
 
 <body>
@@ -616,7 +617,7 @@ footer .top-link:hover {
 
     <div class="logo-feg">
         <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
-        <span>✦ Espace de ressources pédagogiques ✦</span>
+        <div class="resource-title">✦ Espace de ressources pédagogiques ✦</div>
     </div>
 
     <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
@@ -638,31 +639,31 @@ footer .top-link:hover {
 
 <style>
 .logo-feg {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     margin: 15px auto 22px;
     padding: 5px;
-    color: #193b59 !important;
-    font-size: 17px;
-    font-weight: 600;
-    visibility: visible !important;
-    opacity: 1 !important;
 }
 
 .logo-feg img {
-    display: block !important;
-    width: 60px;
-    height: 60px;
+    display: block;
+    width: 90px;
+    height: 65px;
     object-fit: contain;
 }
 
-.logo-feg span {
-    display: inline-block !important;
-    color: #193b59 !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+.resource-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: .6px;
+    color: #f0cf7b;
+    text-align: center;
+    margin-bottom: 5px;
 }
 
 .platform-title {
@@ -675,17 +676,17 @@ footer .top-link:hover {
 }
 
 @media (max-width: 600px) {
-    .logo-feg {
-        gap: 8px;
-        font-size: 14px;
+    .logo-feg img {
+        width: 70px;
+        height: 55px;
     }
 
-    .logo-feg img {
-        width: 48px;
-        height: 48px;
+    .resource-title {
+        font-size: 19px;
     }
 }
 </style>
+
 
 
     <nav aria-label="Navigation principale">
