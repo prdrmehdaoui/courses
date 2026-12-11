@@ -539,7 +539,112 @@ const BANQUE_QUESTIONS = [
     explication: "Pour $\\lambda = \\frac{1}{2}$, $(x,y) = (3,4)$ donne $\\det(H_B) = 100 > 0$ (maximum $25$) ; pour $\\lambda = -\\frac{1}{2}$, $(-3,-4)$ donne $\\det(H_B) = -100 < 0$ (minimum $-25$)."
   }
 ];
+// 80 questions supplémentaires : à charger APRÈS le fichier qui définit BANQUE_QUESTIONS.
+// Q(question, [BONNE réponse, 3 distracteurs], explication) ; les options sont mélangées à la fin.
+(() => {
+const R = String.raw;
+let chapitre;
+const Q = (question, options, explication) =>
+  BANQUE_QUESTIONS.push({ chapitre, question, options, correct: 0, explication });
 
+chapitre = "Chapitre 1 : Fonction d'une variable réelle";
+Q(R`Quel est le domaine de définition de $f(x) = \ln(4 - x^2)$ ?`, [R`$]-2, 2[$`, R`$[-2, 2]$`, R`$]-\infty, -2[ \cup ]2, +\infty[$`, R`$]-\infty, 2[$`], R`Il faut $4 - x^2 > 0 \iff x^2 < 4 \iff -2 < x < 2$.`);
+Q(R`La fonction $f(x) = x^3 - 3x$ est :`, ["Impaire", "Paire", "Ni paire ni impaire", "Périodique"], R`$f(-x) = -x^3 + 3x = -f(x)$ sur $\mathbb{R}$.`);
+Q(R`Que vaut $\lim_{x \to +\infty} \frac{3x^2 - x}{2x^2 + 5}$ ?`, [R`$\frac{3}{2}$`, R`$0$`, R`$+\infty$`, R`$-\frac{1}{5}$`], R`La limite d'une fraction rationnelle à l'infini est celle du quotient des termes de plus haut degré : $\frac{3x^2}{2x^2}$.`);
+Q(R`Que vaut $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$ ?`, [R`$4$`, R`$0$`, R`$2$`, "La limite n'existe pas"], R`Pour $x \neq 2$, le quotient vaut $x + 2$, qui tend vers $4$.`);
+Q(R`Que vaut $\lim_{x \to 0} \frac{e^{3x} - 1}{x}$ ?`, [R`$3$`, R`$1$`, R`$0$`, R`$\frac{1}{3}$`], R`C'est le taux d'accroissement de $e^{3x}$ en $0$, égal à sa dérivée $3e^0 = 3$.`);
+Q(R`Que vaut $\lim_{x \to +\infty} \frac{\ln x}{x}$ ?`, [R`$0$`, R`$1$`, R`$+\infty$`, R`$e$`], R`Par croissances comparées, $x$ l'emporte sur $\ln x$.`);
+Q(R`Pour quelle valeur de $k$ la fonction $f(x) = \frac{x^2 - 9}{x - 3}$ ($x \neq 3$), $f(3) = k$, est-elle continue en $3$ ?`, [R`$k = 6$`, R`$k = 0$`, R`$k = 3$`, R`$k = 9$`], R`$\lim_{x \to 3} f(x) = \lim_{x \to 3} (x + 3) = 6$.`);
+Q(R`Que peut-on dire de $f(x) = |x - 1|$ en $x = 1$ ?`, ["Continue mais non dérivable", "Dérivable mais non continue", "Continue et dérivable", "Ni continue ni dérivable"], R`$f$ est continue, mais $f'_-(1) = -1 \neq f'_+(1) = 1$.`);
+Q(R`Quelle est la dérivée de $f(x) = x e^{-x}$ ?`, [R`$(1 - x)e^{-x}$`, R`$-e^{-x}$`, R`$(1 + x)e^{-x}$`, R`$(x - 1)e^{-x}$`], R`$(uv)' = u'v + uv'$ donne $e^{-x} - xe^{-x}$.`);
+Q(R`Quelle est la dérivée de $f(x) = \sqrt{x^2 + 1}$ ?`, [R`$\frac{x}{\sqrt{x^2+1}}$`, R`$\frac{2x}{\sqrt{x^2+1}}$`, R`$\frac{1}{2\sqrt{x^2+1}}$`, R`$\frac{x}{2\sqrt{x^2+1}}$`], R`$(\sqrt{u})' = \frac{u'}{2\sqrt{u}}$ avec $u' = 2x$.`);
+Q(R`Quelle est l'équation de la tangente à la courbe de $f(x) = \ln x$ au point d'abscisse $1$ ?`, [R`$y = x - 1$`, R`$y = x + 1$`, R`$y = x$`, R`$y = 1 - x$`], R`$y = f(1) + f'(1)(x - 1)$ avec $f(1) = 0$ et $f'(1) = 1$.`);
+Q(R`Pour le coût $C(q) = 0,5q^2 + 3q + 50$, quel est le coût marginal en $q = 10$ ?`, [R`$13$`, R`$130$`, R`$8$`, R`$10$`], R`$C'(q) = q + 3$, donc $C'(10) = 13$.`);
+Q(R`Pour $C(q) = q^2 + 2q + 49$ avec $q > 0$, quelle quantité minimise le coût moyen ?`, [R`$q = 7$`, R`$q = 49$`, R`$q = 1$`, R`$q = 14$`], R`$CM(q) = q + 2 + \frac{49}{q}$ ; $CM'(q) = 1 - \frac{49}{q^2} = 0 \iff q = 7$, et $CM'' > 0$.`);
+Q(R`Pour la demande $D(p) = 100 - 2p$, quelle est l'élasticité-prix en $p = 20$ ?`, [R`$-\frac{2}{3}$`, R`$-2$`, R`$-\frac{3}{2}$`, R`$-40$`], R`$\varepsilon = D'(p)\frac{p}{D(p)} = -2 \times \frac{20}{60} = -\frac{2}{3}$ : la demande est inélastique.`);
+Q(R`Avec la demande inverse $p = 60 - 3q$, quelle quantité maximise la recette totale ?`, [R`$q = 10$`, R`$q = 20$`, R`$q = 30$`, R`$q = 5$`], R`$RT(q) = 60q - 3q^2$ ; $RT'(q) = 60 - 6q = 0 \iff q = 10$.`);
+Q(R`Sur quel intervalle la fonction $f(x) = x^3 - 3x$ est-elle décroissante ?`, [R`$[-1, 1]$`, R`$[1, +\infty[$`, R`$]-\infty, -1]$`, R`$[0, +\infty[$`], R`$f'(x) = 3(x - 1)(x + 1) \le 0$ si et seulement si $x \in [-1, 1]$.`);
+Q(R`Quel est le point d'inflexion de la courbe de $f(x) = x^3 - 6x^2 + 5$ ?`, [R`$(2, -11)$`, R`$(0, 5)$`, R`$(4, -27)$`, R`$(2, 0)$`], R`$f''(x) = 6x - 12$ s'annule en changeant de signe en $2$, et $f(2) = -11$.`);
+Q(R`La fonction $f(x) = \ln x$ sur $]0, +\infty[$ est :`, ["Concave", "Convexe", "Décroissante", "Ni concave ni convexe"], R`$f''(x) = -\frac{1}{x^2} < 0$.`);
+Q(R`Que garantit le TVI pour l'équation $x^3 + x - 1 = 0$ sur $[0, 1]$ ?`, ["Une unique solution", "Aucune solution", "Exactement deux solutions", R`La solution $x = \frac{1}{2}$`], R`$f(0) = -1 < 0 < f(1) = 1$ ($f$ continue) et $f'(x) = 3x^2 + 1 > 0$ : la solution existe et est unique.`);
+Q(R`Quel est le développement limité à l'ordre $2$ de $e^x$ en $0$ ?`, [R`$1 + x + \frac{x^2}{2} + o(x^2)$`, R`$1 + x + x^2 + o(x^2)$`, R`$x - \frac{x^2}{2} + o(x^2)$`, R`$1 - x + \frac{x^2}{2} + o(x^2)$`], R`Formule de Taylor-Young : $f(0) = f'(0) = f''(0) = 1$.`);
+
+chapitre = "Chapitre 2 : Intégration";
+Q(R`Quelle est une primitive de $e^{3x}$ ?`, [R`$\frac{1}{3}e^{3x} + C$`, R`$3e^{3x} + C$`, R`$e^{3x} + C$`, R`$\frac{e^{3x+1}}{3x+1} + C$`], R`$\int e^{ax}dx = \frac{1}{a}e^{ax} + C$ pour $a \neq 0$.`);
+Q(R`Quelle est une primitive de $x e^{x^2}$ ?`, [R`$\frac{1}{2}e^{x^2} + C$`, R`$e^{x^2} + C$`, R`$2e^{x^2} + C$`, R`$\frac{x^2}{2}e^{x^2} + C$`], R`$x e^{x^2} = \frac{1}{2}u'e^u$ avec $u = x^2$.`);
+Q(R`Quelle est une primitive de $(2x + 1)^4$ ?`, [R`$\frac{(2x+1)^5}{10} + C$`, R`$\frac{(2x+1)^5}{5} + C$`, R`$8(2x+1)^3 + C$`, R`$\frac{(2x+1)^5}{2} + C$`], R`On écrit $\frac{1}{2}u'u^4$ avec $u = 2x+1$, d'où $\frac{u^5}{10}$.`);
+Q(R`Quelle est une primitive de $\frac{\ln x}{x}$ sur $]0, +\infty[$ ?`, [R`$\frac{(\ln x)^2}{2} + C$`, R`$\ln(\ln x) + C$`, R`$\frac{1 - \ln x}{x^2} + C$`, R`$(\ln x)^2 + C$`], R`Forme $u'u$ avec $u = \ln x$.`);
+Q(R`Que vaut $\int_0^2 (3x^2 - 2x) dx$ ?`, [R`$4$`, R`$8$`, R`$12$`, R`$0$`], R`$[x^3 - x^2]_0^2 = 8 - 4 = 4$.`);
+Q(R`Que vaut $\int_1^4 \frac{1}{\sqrt{x}} dx$ ?`, [R`$2$`, R`$1$`, R`$4$`, R`$\ln 2$`], R`$[2\sqrt{x}]_1^4 = 4 - 2 = 2$.`);
+Q(R`Que vaut $\int_{-1}^{1} x^3 dx$ ?`, [R`$0$`, R`$\frac{1}{2}$`, R`$\frac{1}{4}$`, R`$2$`], R`L'intégrale d'une fonction impaire continue sur un intervalle symétrique est nulle.`);
+Q(R`Que vaut $\int_0^3 |x - 1| dx$ ?`, [R`$\frac{5}{2}$`, R`$\frac{3}{2}$`, R`$2$`, R`$\frac{1}{2}$`], R`Par la relation de Chasles : $\int_0^1 (1-x)dx + \int_1^3 (x-1)dx = \frac{1}{2} + 2$.`);
+Q(R`Quelle est la valeur moyenne de $f(x) = x^2$ sur $[0, 3]$ ?`, [R`$3$`, R`$9$`, R`$\frac{9}{2}$`, R`$1$`], R`$\frac{1}{3}\int_0^3 x^2 dx = \frac{1}{3} \times 9 = 3$.`);
+Q(R`Quelle est l'aire comprise entre les courbes $y = x$ et $y = x^2$ sur $[0, 1]$ ?`, [R`$\frac{1}{6}$`, R`$\frac{1}{2}$`, R`$\frac{1}{3}$`, R`$\frac{5}{6}$`], R`$x \ge x^2$ sur $[0,1]$, donc l'aire vaut $\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$.`);
+Q(R`Si $F(x) = \int_0^x \sqrt{1 + t^2} dt$, que vaut $F'(x)$ ?`, [R`$\sqrt{1 + x^2}$`, R`$\frac{x}{\sqrt{1+x^2}}$`, R`$\sqrt{1+x^2} - 1$`, R`$2x\sqrt{1+x^2}$`], R`Théorème fondamental de l'analyse : l'intégrande étant continue, $F' (x) = \sqrt{1+x^2}$.`);
+Q(R`Quelle est une primitive de $x \ln x$ sur $]0, +\infty[$ ?`, [R`$\frac{x^2}{2}\ln x - \frac{x^2}{4} + C$`, R`$\frac{x^2}{2}\ln x + C$`, R`$\ln x + 1 + C$`, R`$\frac{x^2}{2}\ln x - \frac{x^2}{2} + C$`], R`IPP avec $u = \ln x$ et $v' = x$ : $\frac{x^2}{2}\ln x - \int \frac{x}{2}dx$.`);
+Q(R`Que vaut $\int_0^1 \frac{2x}{x^2 + 1} dx$ ?`, [R`$\ln 2$`, R`$1$`, R`$2\ln 2$`, R`$\frac{1}{2}\ln 2$`], R`$[\ln(x^2+1)]_0^1 = \ln 2$.`);
+Q(R`Avec $t = \sqrt{x}$, que devient $\int_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}} dx$ ?`, [R`$\int_1^2 2e^t dt$`, R`$\int_1^4 2e^t dt$`, R`$\int_1^2 e^t dt$`, R`$\int_1^2 \frac{e^t}{t} dt$`], R`$dt = \frac{dx}{2\sqrt{x}}$, donc $\frac{dx}{\sqrt{x}} = 2dt$, et les bornes deviennent $1$ et $2$.`);
+Q(R`Quelle décomposition de $\frac{1}{x(x+1)}$ est correcte ?`, [R`$\frac{1}{x} - \frac{1}{x+1}$`, R`$\frac{1}{x} + \frac{1}{x+1}$`, R`$\frac{1}{x+1} - \frac{1}{x}$`, R`$\frac{1}{x^2} + \frac{1}{x}$`], R`$\frac{(x+1) - x}{x(x+1)} = \frac{1}{x(x+1)}$.`);
+Q(R`Le coût marginal est $C_m(q) = 4q + 3$ et le coût fixe vaut $20$. Quel est le coût total ?`, [R`$C(q) = 2q^2 + 3q + 20$`, R`$C(q) = 4q^2 + 3q + 20$`, R`$C(q) = 2q^2 + 3q$`, R`$C(q) = 4q + 23$`], R`$C(q) = \int C_m(q)dq = 2q^2 + 3q + K$ avec $K = C(0) = 20$.`);
+Q(R`Pour la demande inverse $p = 20 - 2q$ et le prix d'équilibre $p^* = 8$, quel est le surplus du consommateur ?`, [R`$36$`, R`$72$`, R`$48$`, R`$84$`], R`$q^* = 6$ et $S = \int_0^6 (20 - 2q - 8)dq = [12q - q^2]_0^6 = 36$.`);
+Q(R`Pour l'offre inverse $p = 2 + q$ et le prix d'équilibre $p^* = 8$, quel est le surplus du producteur ?`, [R`$18$`, R`$36$`, R`$48$`, R`$30$`], R`$q^* = 6$ et $S = \int_0^6 (8 - 2 - q)dq = 36 - 18 = 18$.`);
+Q(R`Que vaut l'intégrale généralisée $\int_1^{+\infty} \frac{1}{x^2} dx$ ?`, [R`$1$`, R`$+\infty$`, R`$0$`, R`$2$`], R`$\int_1^A x^{-2}dx = 1 - \frac{1}{A} \to 1$.`);
+Q(R`Que vaut $\int_0^{+\infty} e^{-2t} dt$ ?`, [R`$\frac{1}{2}$`, R`$2$`, R`$1$`, R`$+\infty$`], R`$\int_0^A e^{-2t}dt = \frac{1 - e^{-2A}}{2} \to \frac{1}{2}$.`);
+
+chapitre = "Chapitre 3 : Fonctions de plusieurs variables";
+Q(R`Quel est le domaine de définition de $f(x,y) = \ln(x + y - 1)$ ?`, [R`$\{(x,y) \mid x + y > 1\}$`, R`$\{(x,y) \mid x + y \ge 1\}$`, R`$\{(x,y) \mid x > 1, y > 1\}$`, R`$\{(x,y) \mid x + y \neq 1\}$`], R`L'argument du logarithme doit être strictement positif.`);
+Q(R`Le domaine de $f(x,y) = \sqrt{9 - x^2 - y^2}$ est :`, ["Le disque fermé de centre O et de rayon 3", "Le disque ouvert de rayon 3", "Le disque fermé de rayon 9", "Le cercle de rayon 3"], R`Il faut $x^2 + y^2 \le 9$.`);
+Q(R`Les courbes de niveau $k > 0$ de $f(x,y) = x^2 + y^2$ sont :`, [R`Des cercles de rayon $\sqrt{k}$`, R`Des cercles de rayon $k$`, "Des droites", "Des hyperboles"], R`$x^2 + y^2 = k$ est le cercle de centre O et de rayon $\sqrt{k}$.`);
+Q(R`Que vaut $\lim_{(x,y) \to (1,2)} (x^2 y + 3x)$ ?`, [R`$5$`, R`$7$`, R`$8$`, "La limite n'existe pas"], R`La fonction polynomiale est continue : $1 \times 2 + 3 = 5$.`);
+Q(R`La limite en $(0,0)$ de $\frac{x^2 y}{x^4 + y^2}$ existe-t-elle ?`, [R`Non : elle diffère le long de $y = 0$ et de $y = x^2$`, R`Oui, elle vaut $0$ car toutes les droites donnent $0$`, R`Oui, elle vaut $\frac{1}{2}$`, R`Oui, elle vaut $1$`], R`Le long de $y = 0$ on obtient $0$, le long de $y = x^2$ on obtient $\frac{1}{2}$. Les droites seules ne suffisent pas.`);
+Q(R`Soit $f(x,y) = x^3 y^2$. Que vaut $f_x(x,y)$ ?`, [R`$3x^2 y^2$`, R`$2x^3 y$`, R`$6x^2 y$`, R`$3x^2$`], R`On dérive par rapport à $x$ en traitant $y$ comme une constante.`);
+Q(R`Soit $f(x,y) = e^{xy}$. Que vaut $f_y(x,y)$ ?`, [R`$x e^{xy}$`, R`$y e^{xy}$`, R`$e^{xy}$`, R`$xy e^{xy}$`], R`$(e^u)_y = u_y e^u$ avec $u_y = x$.`);
+Q(R`Quel est le gradient de $f(x,y) = x^2 + 3xy$ au point $(1,2)$ ?`, [R`$(8, 3)$`, R`$(3, 8)$`, R`$(2, 3)$`, R`$(8, 6)$`], R`$\nabla f = (2x + 3y, 3x)$.`);
+Q(R`Quelle est la différentielle de $f(x,y) = x^2 y$ ?`, [R`$df = 2xy\,dx + x^2 dy$`, R`$df = x^2 dx + 2xy\,dy$`, R`$df = 2x\,dx + dy$`, R`$df = 2xy + x^2$`], R`$df = f_x dx + f_y dy$.`);
+Q(R`Quelle approximation linéaire de $f(x,y) = \sqrt{x^2 + y^2}$ obtient-on pour $f(3,02 ; 3,99)$ à partir de $(3,4)$ ?`, [R`$5,004$`, R`$5,020$`, R`$4,996$`, R`$5,010$`], R`$f(3,4) = 5$, $\nabla f(3,4) = (0,6 ; 0,8)$, d'où $5 + 0,6(0,02) + 0,8(-0,01) = 5,004$.`);
+Q(R`Quel est le plan tangent à $z = x^2 + y^2$ au point $(1,1,2)$ ?`, [R`$z = 2x + 2y - 2$`, R`$z = 2x + 2y$`, R`$z = x + y$`, R`$z = 2x + 2y + 2$`], R`$z = 2 + 2(x-1) + 2(y-1)$.`);
+Q(R`Soit $z = xy$ avec $x = t^2$ et $y = 3t$. Que vaut $\frac{dz}{dt}$ ?`, [R`$9t^2$`, R`$6t$`, R`$3t^2$`, R`$6t^2$`], R`Règle de la chaîne : $y \cdot 2t + x \cdot 3 = 6t^2 + 3t^2 = 9t^2$.`);
+Q(R`Si $F(x,y) = x^2 + y^2 - 25 = 0$, que vaut $\frac{dy}{dx}$ au point $(3,4)$ ?`, [R`$-\frac{3}{4}$`, R`$\frac{3}{4}$`, R`$-\frac{4}{3}$`, R`$\frac{4}{3}$`], R`Théorème des fonctions implicites : $\frac{dy}{dx} = -\frac{F_x}{F_y} = -\frac{6}{8}$ ($F_y \neq 0$).`);
+Q(R`Pour $Q(K,L) = 10 K^{0,3} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Constants", "Croissants", "Décroissants", R`Nuls`], R`$Q(tK,tL) = t^{0,3+0,7}Q(K,L) = tQ(K,L)$ pour $t > 0$.`);
+Q(R`Pour $Q(K,L) = K^{0,6} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Croissants", "Constants", "Décroissants", "Indéterminés"], R`Le degré d'homogénéité est $1,3 > 1$.`);
+Q(R`Si $f$ est de classe $\mathcal{C}^1$ et homogène de degré $3$, que vaut $x f_x + y f_y$ (théorème d'Euler) ?`, [R`$3f(x,y)$`, R`$f(x,y)$`, R`$0$`, R`$f(x,y)^3$`], R`Théorème d'Euler : $x f_x + y f_y = r f(x,y)$ avec $r = 3$.`);
+Q(R`Pour $Q(K,L) = K^{0,5} L^{0,5}$, quelle est la productivité marginale du travail en $(K,L) = (16,4)$ ?`, [R`$1$`, R`$\frac{1}{4}$`, R`$2$`, R`$8$`], R`$Q_L = 0,5 K^{0,5} L^{-0,5} = 0,5 \times 4 \times \frac{1}{2} = 1$.`);
+Q(R`Pour $U(x,y) = x^2 y$, quel est le TMS $= \frac{U_x}{U_y}$ de $y$ à $x$ en $(2,6)$ ?`, [R`$6$`, R`$3$`, R`$\frac{1}{6}$`, R`$12$`], R`$\frac{2xy}{x^2} = \frac{2y}{x} = 6$.`);
+Q(R`Quelle est la matrice hessienne de $f(x,y) = x^2 + 4xy + y^3$ ?`, [R`$\begin{pmatrix} 2 & 4 \\ 4 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2 & 0 \\ 0 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2x & 4 \\ 4 & 3y^2 \end{pmatrix}$`, R`$\begin{pmatrix} 6y & 4 \\ 4 & 2 \end{pmatrix}$`], R`$f_{xx} = 2$, $f_{xy} = f_{yx} = 4$, $f_{yy} = 6y$.`);
+Q(R`La demande d'un bien $1$ est $D_1 = 100 - 2p_1 + 3p_2$. Les deux biens sont :`, ["Substituables", "Complémentaires", "Indépendants", "Inférieurs"], R`$\frac{\partial D_1}{\partial p_2} = 3 > 0$ : la hausse de $p_2$ augmente la demande du bien $1$.`);
+
+chapitre = "Chapitre 4 : Optimisation à plusieurs variables";
+Q(R`Quel est le point critique de $f(x,y) = x^2 + y^2 - 4x + 6y$ ?`, [R`$(2,-3)$`, R`$(-2,3)$`, R`$(4,-6)$`, R`$(0,0)$`], R`$2x - 4 = 0$ et $2y + 6 = 0$.`);
+Q(R`Quel est le minimum global de $f(x,y) = x^2 + y^2 - 4x + 6y$ ?`, [R`$-13$`, R`$13$`, R`$0$`, R`$-5$`], R`$f = (x-2)^2 + (y+3)^2 - 13 \ge -13$.`);
+Q(R`Quelle est la nature du point $(0,0)$ pour $f(x,y) = x^2 - y^2$ ?`, ["Point selle", "Minimum local", "Maximum local", "Point non critique"], R`$\det H = -4 < 0$.`);
+Q(R`Si en un point critique $\det H > 0$ et $f_{xx} < 0$, il s'agit :`, ["D'un maximum local strict", "D'un minimum local strict", "D'un point selle", "D'un cas indéterminé"], R`La hessienne est alors définie négative.`);
+Q(R`Que conclure du test hessien si $\det H = 0$ en un point critique ?`, ["Le test ne permet pas de conclure", "C'est un point selle", "C'est un minimum local", "Le point n'est pas critique"], R`Il faut étudier directement le signe de $f(x,y) - f(a,b)$ au voisinage.`);
+Q(R`Quelle est la nature de $(0,0)$ pour $f(x,y) = x^4 + y^4$ ?`, ["Minimum global strict", "Point selle", "Maximum local", "Point non critique"], R`La hessienne est nulle en $(0,0)$, mais $f(x,y) > 0 = f(0,0)$ pour tout $(x,y) \neq (0,0)$.`);
+Q(R`Quel est le point critique de $f(x,y) = x^2 + xy + y^2 - 3x$ ?`, [R`$(2,-1)$`, R`$(1,-2)$`, R`$(-2,1)$`, R`$(\frac{3}{2}, 0)$`], R`$2x + y = 3$ et $x + 2y = 0$ donnent $x = 2$, $y = -1$.`);
+Q(R`La fonction $f(x,y) = x^2 + xy + y^2$ est sur $\mathbb{R}^2$ :`, ["Strictement convexe", "Strictement concave", "Ni convexe ni concave", "Linéaire"], R`$H = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ est définie positive ($2 > 0$, $\det H = 3 > 0$).`);
+Q(R`Quels sont les points critiques de $f(x,y) = x^3 + y^3 - 3xy$ ?`, [R`$(0,0)$ et $(1,1)$`, R`$(0,0)$ seulement`, R`$(1,1)$ et $(-1,-1)$`, R`$(0,1)$ et $(1,0)$`], R`$y = x^2$ et $x = y^2$ donnent $x^4 = x$, soit $x = 0$ ou $x = 1$.`);
+Q(R`Pour $f(x,y) = x^3 + y^3 - 3xy$, quelle est la nature de $(1,1)$ ?`, [R`Minimum local strict (valeur $-1$)`, R`Maximum local strict (valeur $-1$)`, "Point selle", R`Minimum global (valeur $-1$)`], R`$\det H = 36 - 9 = 27 > 0$ et $f_{xx} = 6 > 0$ ; non global car $f(x,0) = x^3 \to -\infty$.`);
+Q(R`Le profit est $\Pi(x,y) = -x^2 - y^2 + 10x + 8y$. Quel est le profit maximal ?`, [R`$41$`, R`$82$`, R`$18$`, R`$9$`], R`Maximum en $(5,4)$ ($\Pi$ strictement concave) : $\Pi = -25 - 16 + 50 + 32 = 41$.`);
+Q(R`Quel est le maximum de $f(x,y) = xy$ sous $x + y = 10$ ?`, [R`$25$ en $(5,5)$`, R`$24$ en $(4,6)$`, R`$100$ en $(10,10)$`, R`$50$ en $(5,5)$`], R`$g(x) = x(10 - x)$ est maximale en $x = 5$.`);
+Q(R`Quel est le minimum de $x^2 + y^2$ sous $x + y = 4$ ?`, [R`$8$`, R`$16$`, R`$4$`, R`$10$`], R`Par symétrie et stricte convexité, le minimum est atteint en $(2,2)$.`);
+Q(R`Maximiser $U = xy$ sous $2x + 5y = 100$. Quel est le panier optimal ?`, [R`$(25, 10)$`, R`$(10, 16)$`, R`$(20, 12)$`, R`$(10, 25)$`], R`$\frac{y}{x} = \frac{2}{5}$ et la contrainte donnent $x = 25$, $y = 10$.`);
+Q(R`Dans ce même problème ($\mathcal{L} = xy - \lambda(2x + 5y - 100)$), que vaut $\lambda^*$ ?`, [R`$5$`, R`$2$`, R`$10$`, R`$\frac{1}{5}$`], R`$y - 2\lambda = 0$ avec $y = 10$ donne $\lambda = 5$.`);
+Q(R`Comment interpréter $\lambda^* = 5$ dans ce problème ?`, ["Une unité de revenu en plus augmente l'utilité maximale d'environ 5", "Le prix du bien 2 vaut 5", "L'utilité maximale vaut 5", "Il faut consommer 5 unités de chaque bien"], R`Le multiplicateur mesure la variation marginale de la valeur optimale par rapport au second membre de la contrainte.`);
+Q(R`Pour maximiser $U = x^{1/3} y^{2/3}$ sous $x + 2y = 90$, quel est l'optimum ?`, [R`$(30, 30)$`, R`$(45 ; 22,5)$`, R`$(60, 15)$`, R`$(15 ; 37,5)$`], R`Cobb-Douglas : $p_x x = \frac{1}{3} \times 90 = 30$ et $p_y y = 60$.`);
+Q(R`Minimiser le coût $2K + 8L$ sous $KL = 100$ ($K, L > 0$). Quelle est la solution ?`, [R`$(K,L) = (20, 5)$`, R`$(K,L) = (10, 10)$`, R`$(K,L) = (5, 20)$`, R`$(K,L) = (25, 4)$`], R`$\frac{L}{K} = \frac{2}{8}$, donc $K = 4L$ et $4L^2 = 100$.`);
+Q(R`Quel est le maximum de $x + y$ sur le cercle $x^2 + y^2 = 2$ ?`, [R`$2$`, R`$\sqrt{2}$`, R`$4$`, R`$2\sqrt{2}$`], R`Par Cauchy-Schwarz, $x + y \le \sqrt{2}\sqrt{x^2+y^2} = 2$, atteint en $(1,1)$.`);
+Q(R`Quel théorème assure qu'une fonction continue sur un ensemble fermé borné non vide de $\mathbb{R}^2$ atteint ses extrema ?`, ["Le théorème de Weierstrass", "Le théorème de Schwarz", "Le théorème d'Euler", "Le théorème de Rolle"], R`Sur un compact non vide, une fonction continue est bornée et atteint ses bornes.`);
+
+// Mélange des options (anciennes et nouvelles questions) : la bonne réponse n'est plus toujours la première.
+BANQUE_QUESTIONS.forEach(q => {
+  const bonne = q.options[q.correct];
+  for (let i = q.options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+  }
+  q.correct = q.options.indexOf(bonne);
+});
+})();
 
 /* =====================================================
    VARIABLES DU QCM
