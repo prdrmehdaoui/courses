@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Mathématiques – Gestion S1</title>
+
+<!-- CONFIGURATION MATHJAX CORRIGÉE -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    startup: {
+        typeset: false
+    },
+    options: {
+        skipHtmlTags: [
+            'script', 'noscript', 'style',
+            'textarea', 'pre', 'code'
+        ]
+    }
+};
+</script>
+
+<script
+    id="MathJax-script"
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    color: #17243a;
+    background: #eef2f6;
+}
+
+header {
+    background: #16816d;
+    color: white;
+    padding: 2rem 1.2rem;
+    border-bottom: 6px solid #d4a23a;
+    text-align: center;
+}
+
+header a.retour {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .4rem 1rem;
+    border: 1px solid #d4a23a;
+    border-radius: 2rem;
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: .2s;
+}
+
+header a.retour:hover {
+    background: #d4a23a;
+    color: #153a5b;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: .5rem 0 0;
+    font-size: 1rem;
+    opacity: .95;
+}
+
+main {
+    max-width: 850px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: white;
+    padding: 1.8rem;
+    border-radius: .6rem;
+    border-top: 5px solid #16816d;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    margin-bottom: 1.5rem;
+}
+
+.badge {
+    display: inline-block;
+    background: #edf8f5;
+    color: #16816d;
+    border: 1px solid #16816d;
+    padding: .2rem .7rem;
+    border-radius: 1rem;
+    font-size: .82rem;
+    font-weight: bold;
+    margin-bottom: .6rem;
+}
+
+.question-titre {
+    font-size: 1.12rem;
+    font-weight: bold;
+    margin: .4rem 0 1rem;
+    color: #153a5b;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+}
+
+label.option {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border: 1px solid #cdd8e3;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .15s;
+}
+
+label.option:hover {
+    background: #f4faf8;
+    border-color: #16816d;
+}
+
+label.option.correct {
+    background: #e6f7ed;
+    border-color: #1e8e5a;
+    color: #115737;
+    font-weight: bold;
+}
+
+label.option.incorrect {
+    background: #fdecea;
+    border-color: #d93025;
+    color: #8c1d18;
+}
+
+.explication {
+    display: none;
+    margin-top: 1rem;
+    padding: .9rem 1.1rem;
+    background: #f8fafc;
+    border-left: 4px solid #153a5b;
+    border-radius: .3rem;
+    font-size: .95rem;
+}
+
+.actions {
+    text-align: center;
+    margin: 1.5rem 0 2.5rem;
+}
+
+button.btn {
+    background: #16816d;
+    color: white;
+    border: none;
+    padding: .95rem 2rem;
+    font-size: 1.05rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .2s;
+    margin: .4rem;
+}
+
+button.btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+button.btn-secondary {
+    background: #153a5b;
+}
+
+#resultat-box {
+    display: none;
+    text-align: center;
+    background: #edf8f5;
+    border: 2px solid #16816d;
+    padding: 1.5rem;
+    border-radius: .6rem;
+    margin-bottom: 1.5rem;
+}
+
+#resultat-box h2 {
+    margin: 0 0 .5rem;
+    color: #153a5b;
+    font-size: 1.6rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .9rem;
+    color: #52657a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 1.1rem;
+    }
+
+    button.btn {
+        width: 100%;
+        margin: .4rem 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="./index.html" class="retour">← Retour aux cours</a>
+    <h1>QCM — Mathématiques 1 — Économie S1</h1>
+    <p>20 versions différentes • 10 questions par QCM • 2 points par question • Note sur 20</p>
+</header>
+
+<main>
+    <div id="resultat-box">
+        <h2 id="score-affiche">Note : -- / 20</h2>
+        <p id="mention-affiche"></p>
+    </div>
+
+    <p id="progression-qcm" style="text-align:center;font-weight:bold;color:#16816d;">Préparation de la première version...</p>
+    <div id="quiz-container"></div>
+
+    <div class="actions">
+        <button id="btn-valider" class="btn" onclick="validerQCM()">Valider mes réponses</button>
+        <button id="btn-nouveau" class="btn btn-secondary" onclick="genererQCM()">🔄 Générer le QCM suivant (2/20)</button>
+        <button class="btn btn-secondary" onclick="reinitialiserSerieQCM()">Recommencer la série des 20 QCM</button>
+    </div>
+</main>
+
+<footer>
+    Faculté d’Économie et de Gestion d’Errachidia — Pr. Mohamed MEHDAOUI
+</footer>
+
+<script>
+
+/* =====================================================
+   BANQUE DE QUESTIONS ORIGINALE
+   CONTENU CONSERVÉ SANS MODIFICATION
+===================================================== */
+
+const BANQUE_QUESTIONS = [
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $v(x) = \\frac{1}{\\sqrt{x+2}}$ ?",
+    options: ["$]-2, +\\infty[$", "$[-2, +\\infty[$", "$\\mathbb{R} \\setminus \\{-2\\}$", "$]2, +\\infty[$"],
+    correct: 0,
+    explication: "La racine étant au dénominateur, il faut strictement $x + 2 > 0 \\iff x > -2$, soit $D_v = ]-2, +\\infty[$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $s(x) = \\sqrt{\\frac{x-1}{x+2}}$ ?",
+    options: ["$]-\\infty, -2[ \\cup [1, +\\infty[$", "$]-\\infty, -2] \\cup [1, +\\infty[$", "$]-2, 1]$", "$[1, +\\infty[$"],
+    correct: 0,
+    explication: "Il faut $x + 2 \\neq 0$ et $\\frac{x-1}{x+2} \\ge 0$. Le tableau de signes donne $D_s = ]-\\infty, -2[ \\cup [1, +\\infty[$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de $\\lim_{x \\to 0} \\frac{\\sqrt{1+x} - 1}{x}$ ?",
+    options: ["$\\frac{1}{2}$", "$1$", "$0$", "$+\\infty$"],
+    correct: 0,
+    explication: "En multipliant par la quantité conjuguée, on obtient $\\frac{1}{\\sqrt{1+x}+1}$, qui tend vers $\\frac{1}{2}$ quand $x \\to 0$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = ax^2 + 1$ si $x < 2$ et $f(x) = 5x - 3$ si $x \\ge 2$. Existe-t-il une valeur de $a$ rendant $f$ dérivable en $2$ ?",
+    options: ["Non, aucune valeur de $a$ ne convient", "Oui, pour $a = \\frac{3}{2}$", "Oui, pour $a = \\frac{5}{4}$", "Oui, pour $a = 2$"],
+    correct: 0,
+    explication: "La continuité impose $a = \\frac{3}{2}$ (donnant $f'_-(2) = 6$), alors que l'égalité des dérivées imposerait $a = \\frac{5}{4}$ : la courbe présente un point anguleux."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la dérivée de $q(x) = \\frac{\\ln x}{x^2}$ sur $]0, +\\infty[$ ?",
+    options: ["$\\frac{1 - 2\\ln x}{x^3}$", "$\\frac{1 + 2\\ln x}{x^3}$", "$\\frac{1}{2x^2}$", "$\\frac{2\\ln x - 1}{x^4}$"],
+    correct: 0,
+    explication: "$q'(x) = \\frac{\\frac{1}{x} \\cdot x^2 - 2x\\ln x}{x^4} = \\frac{1 - 2\\ln x}{x^3}$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Pour la fonction de bénéfice $B(q) = q^2 + 10q - 200$ sur $[0, 20]$, quelle est la valeur $\\alpha$ donnée par le TVI annulant $B$ (seuil de rentabilité) ?",
+    options: ["$\\alpha = 10$", "$\\alpha = 20$", "$\\alpha = 5$", "$\\alpha = 15$"],
+    correct: 0,
+    explication: "$B(q) = 0 \\iff q^2 + 10q - 200 = 0$. Les racines sont $-20$ et $10$ ; sur $[0, 20]$, le seuil de rentabilité est $\\alpha = 10$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $P(q) = -q^2 + 20q - 64$ sur $[4, 16]$. Quelle est la valeur $c \\in ]4, 16[$ garantie par le théorème de Rolle telle que $P'(c) = 0$ ?",
+    options: ["$c = 10$ (bénéfice maximal $36$)", "$c = 8$ (bénéfice maximal $32$)", "$c = 12$ (bénéfice maximal $32$)", "$c = 4$ (bénéfice nul)"],
+    correct: 0,
+    explication: "On a $P(4) = P(16) = 0$ et $P'(q) = -2q + 20 = 0 \\iff c = 10 \\in ]4, 16[$, avec $P(10) = 36$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit la fonction de coût $C(q) = q^2 + 4q + 20$. Quelle est la valeur $c \\in ]2, 8[$ donnée par le théorème des accroissements finis telle que $C'(c) = \\frac{C(8) - C(2)}{8 - 2}$ ?",
+    options: ["$c = 5$ (coût marginal égal à $14$)", "$c = 4$ (coût marginal égal à $12$)", "$c = 6$ (coût marginal égal à $16$)", "$c = 3$ (coût marginal égal à $10$)"],
+    correct: 0,
+    explication: "$\\frac{C(8) - C(2)}{8 - 2} = \\frac{116 - 32}{6} = 14$. Or $C'(c) = 2c + 4 = 14 \\iff c = 5$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'équation de l'asymptote oblique à la courbe de $f(x) = \\frac{x^2 - 1}{x - 2}$ en $\\pm\\infty$ ?",
+    options: ["$y = x + 2$", "$y = x - 2$", "$y = 2x + 1$", "$y = x$"],
+    correct: 0,
+    explication: "On a $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x} = 1$ et $b = \\lim_{x \\to \\pm\\infty} (f(x) - x) = 2$, d'où l'asymptote $y = x + 2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $\\Pi(q) = -2q^2 + 80q - 300$. Quelle est la quantité optimale $q^*$ et le profit maximal ?",
+    options: ["$q^* = 20$ et $\\Pi(20) = 500$", "$q^* = 40$ et $\\Pi(40) = 500$", "$q^* = 20$ et $\\Pi(20) = 1300$", "$q^* = 10$ et $\\Pi(10) = 300$"],
+    correct: 0,
+    explication: "$\\Pi'(q) = -4q + 80 = 0 \\iff q^* = 20$, et $\\Pi(20) = -2(400) + 1600 - 300 = 500$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $h(x) = \\frac{2x + 1}{x^2 + x + 3}$ sur $\\mathbb{R}$ ?",
+    options: ["$\\ln(x^2 + x + 3) + C$", "$\\frac{1}{2}\\ln(x^2 + x + 3) + C$", "$\\frac{(2x+1)^2}{2} + C$", "$-\\frac{1}{(x^2+x+3)^2} + C$"],
+    correct: 0,
+    explication: "$h(x)$ est de la forme $\\frac{u'(x)}{u(x)}$ avec $u(x) = x^2 + x + 3 > 0$, donc $H(x) = \\ln(x^2 + x + 3) + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $v(x) = \\frac{1}{2x + 5}$ ?",
+    options: ["$\\frac{1}{2}\\ln|2x + 5| + C$", "$\\ln|2x + 5| + C$", "$2\\ln|2x + 5| + C$", "$-\\frac{2}{(2x+5)^2} + C$"],
+    correct: 0,
+    explication: "On écrit $v(x) = \\frac{1}{2} \\cdot \\frac{2}{2x+5}$, d'où $V(x) = \\frac{1}{2}\\ln|2x+5| + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $g(x) = \\frac{3}{x^2} + 4\\sqrt{x}$ sur $]0, +\\infty[$ ?",
+    options: ["$-\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$", "$\\frac{3}{x} + 2x\\sqrt{x} + C$", "$-\\frac{6}{x^3} + \\frac{2}{\\sqrt{x}} + C$", "$3\\ln(x^2) + \\frac{8}{3}\\sqrt{x} + C$"],
+    correct: 0,
+    explication: "$g(x) = 3x^{-2} + 4x^{1/2}$, donc $G(x) = -\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Selon la règle ALPES pour calculer $\\int_0^1 x e^x dx$ par parties, quel choix fait-on pour $u(x)$ ?",
+    options: ["$u(x) = x$", "$u(x) = e^x$", "$u(x) = xe^x$", "$u(x) = 1$"],
+    correct: 0,
+    explication: "Le Polynôme (P : $x$) apparaît avant l'Exponentielle (E : $e^x$) dans ALPES, donc $u(x) = x$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_1 = \\int_0^1 x e^x dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$e - 2$"],
+    correct: 0,
+    explication: "$I_1 = [xe^x]_0^1 - \\int_0^1 e^x dx = e - (e - 1) = 1$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_2 = \\int_1^e \\ln(x) dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$0$"],
+    correct: 0,
+    explication: "En posant $u(x) = \\ln(x)$ et $v'(x) = 1$, on obtient $I_2 = [x\\ln x]_1^e - \\int_1^e 1 dx = e - (e - 1) = 1$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_3 = \\int_0^{\\pi} x \\cos(x) dx$ ?",
+    options: ["$-2$", "$0$", "$2$", "$\\pi$"],
+    correct: 0,
+    explication: "Par IPP : $I_3 = [x\\sin x]_0^{\\pi} - \\int_0^{\\pi} \\sin x dx = [\\cos x]_0^{\\pi} = -1 - 1 = -2$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_4 = \\int_0^1 x^2 e^x dx$ sachant que $\\int_0^1 x e^x dx = 1$ ?",
+    options: ["$e - 2$", "$e - 1$", "$2e - 2$", "$1$"],
+    correct: 0,
+    explication: "$I_4 = [x^2 e^x]_0^1 - 2\\int_0^1 x e^x dx = e - 2(1) = e - 2$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par changement de variable $\\phi(x) = x^2 + 1$, quelle est la valeur de $\\int_0^1 2x(x^2 + 1)^3 dx$ ?",
+    options: ["$\\frac{15}{4}$", "$4$", "$\\frac{1}{4}$", "$\\frac{16}{3}$"],
+    correct: 0,
+    explication: "Avec $t = x^2 + 1$, on calcule $\\int_1^2 t^3 dt = [\\frac{t^4}{4}]_1^2 = 4 - \\frac{1}{4} = \\frac{15}{4}$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de $I_3 = \\int_0^{\\ln 2} e^x(1 + e^x)^{-1} dx$ ?",
+    options: ["$\\ln\\left(\\frac{3}{2}\\right)$", "$\\ln(3)$", "$\\ln(2)$", "$\\frac{1}{2}$"],
+    correct: 0,
+    explication: "Avec $t = 1 + e^x$, on trouve $\\int_2^3 t^{-1} dt = \\ln(3) - \\ln(2) = \\ln(\\frac{3}{2})$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\frac{\\sqrt{x-y}}{x+y}$ ?",
+    options: ["$\\{(x,y) \\in \\mathbb{R}^2 \\mid y \\le x \\text{ et } y \\neq -x\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid y < x \\text{ et } y \\neq -x\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid x \\ge y\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid y \\neq -x\\}$"],
+    correct: 0,
+    explication: "Il faut simultanément $x - y \\ge 0 \\iff y \\le x$ (radicand positif ou nul) et $x + y \\neq 0 \\iff y \\neq -x$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que vaut $\\lim_{(x,y) \\to (0,0)} \\frac{3x^2 y}{x^2 + y^2}$ ?",
+    options: ["$0$", "La limite n'existe pas", "$3$", "$1$"],
+    correct: 0,
+    explication: "En coordonnées polaires, $|\\frac{3x^2y}{x^2+y^2}| = |3r\\cos^2\\theta\\sin\\theta| \\le 3r \\to 0$ quand $r \\to 0$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "La limite $\\lim_{(x,y) \\to (0,0)} \\frac{xy}{x^2 + y^2}$ existe-t-elle ?",
+    options: ["Non, car la limite le long de $y = mx$ vaut $\\frac{m}{1+m^2}$ et dépend de $m$", "Oui, elle vaut $0$", "Oui, elle vaut $\\frac{1}{2}$", "Oui, elle vaut $1$"],
+    correct: 0,
+    explication: "Pour $m = 0$ on obtient $0$, et pour $m = 1$ on obtient $\\frac{1}{2}$ : les limites directionnelles diffèrent, donc la limite n'existe pas."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que vaut $\\lim_{(x,y) \\to (0,0)} \\frac{x^4 - y^4}{x^2 + y^2}$ ?",
+    options: ["$0$", "La limite n'existe pas", "$1$", "$-1$"],
+    correct: 0,
+    explication: "En factorisant, $\\frac{(x^2-y^2)(x^2+y^2)}{x^2+y^2} = x^2 - y^2 \\to 0$ quand $(x,y) \\to (0,0)$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit la fonction de demande $D(p,R) = 200 R^{1,2} p^{-2}$. Quelle est l'élasticité-prix $\\varepsilon_{D/p}$ ?",
+    options: ["$-2$", "$1,2$", "$-400$", "$2$"],
+    correct: 0,
+    explication: "$\\varepsilon_{D/p} = \\frac{\\partial D}{\\partial p} \\times \\frac{p}{D} = (-400 R^{1,2} p^{-3}) \\times \\frac{p}{200 R^{1,2} p^{-2}} = -2$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Pour la même fonction $D(p,R) = 200 R^{1,2} p^{-2}$, quelle est l'élasticité-revenu $\\varepsilon_{D/R}$ ?",
+    options: ["$1,2$", "$-2$", "$240$", "$0,2$"],
+    correct: 0,
+    explication: "$\\varepsilon_{D/R} = \\frac{\\partial D}{\\partial R} \\times \\frac{R}{D} = (240 R^{0,2} p^{-2}) \\times \\frac{R}{200 R^{1,2} p^{-2}} = \\frac{240}{200} = 1,2$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit $f(x,y) = 100 e^{-0,04x + 0,02y}$. Quelle est son élasticité partielle $\\varepsilon_{f/x}$ ?",
+    options: ["$-0,04x$", "$-0,04$", "$0,02y$", "$-4x$"],
+    correct: 0,
+    explication: "$\\varepsilon_{f/x} = \\frac{\\partial f}{\\partial x} \\times \\frac{x}{f(x,y)} = (-0,04 f(x,y)) \\times \\frac{x}{f(x,y)} = -0,04x$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Quel est le degré d'homogénéité de la fonction $k(x,y) = \\ln\\left(\\frac{x^2}{y^2}\\right)$ ?",
+    options: ["Homogène de degré $0$", "Homogène de degré $2$", "Homogène de degré $1$", "Non homogène"],
+    correct: 0,
+    explication: "$k(tx, ty) = \\ln\\left(\\frac{t^2 x^2}{t^2 y^2}\\right) = \\ln\\left(\\frac{x^2}{y^2}\\right) = t^0 k(x,y)$ : elle est homogène de degré $0$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Que stipule le théorème de Schwarz pour une fonction $f(x,y)$ de classe $\\mathcal{C}^2$ ?",
+    options: ["$f_{xy}(x,y) = f_{yx}(x,y)$", "$f_{xx}(x,y) = f_{yy}(x,y)$", "$f_x(x,y) = f_y(x,y)$", "$\\det(H_f) = 0$"],
+    correct: 0,
+    explication: "Le théorème de Schwarz garantit l'égalité des dérivées partielles secondes croisées : $f_{xy} = f_{yx}$."
+  },
+  {
+    chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
+    question: "Soit $g(x,y) = x e^{2y} + y\\ln(x)$. Que vaut la dérivée partielle croisée $g_{xy}(x,y)$ ?",
+    options: ["$2e^{2y} + \\frac{1}{x}$", "$4x e^{2y}$", "$-\\frac{y}{x^2}$", "$e^{2y} + \\frac{y}{x}$"],
+    correct: 0,
+    explication: "On a $g_x(x,y) = e^{2y} + \\frac{y}{x}$, donc en dérivant par rapport à $y$, $g_{xy}(x,y) = 2e^{2y} + \\frac{1}{x}$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quels sont les quatre points critiques de la fonction $f(x,y) = x^3 + y^3 - 3x - 12y + 20$ ?",
+    options: ["$(1,2)$, $(1,-2)$, $(-1,2)$ et $(-1,-2)$", "$(1,2)$ et $(-1,-2)$ uniquement", "$(3,12)$ et $(-3,-12)$", "$(0,0)$ et $(1,2)$"],
+    correct: 0,
+    explication: "$f_x = 3x^2 - 3 = 0 \\iff x = \\pm 1$ et $f_y = 3y^2 - 12 = 0 \\iff y = \\pm 2$, soit les 4 couples possibles."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,2)$ ?",
+    options: ["Un minimum local strict (valeur $2$)", "Un maximum local strict (valeur $38$)", "Un point selle", "Un minimum global sur $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "En $(1,2)$, $\\Delta = \\det H_f(1,2) = 36(1)(2) = 72 > 0$ et $f_{xx}(1,2) = 6 > 0$ : c'est un minimum local strict."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(-1,-2)$ ?",
+    options: ["Un maximum local strict (valeur $38$)", "Un minimum local strict (valeur $2$)", "Un point selle", "Un maximum global sur $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "En $(-1,-2)$, $\\Delta = 72 > 0$ et $f_{xx}(-1,-2) = -6 < 0$ : c'est un maximum local strict de valeur $38$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,-2)$ ?",
+    options: ["Un point selle", "Un minimum local strict", "Un maximum local strict", "Un point d'inflexion"],
+    correct: 0,
+    explication: "En $(1,-2)$, le déterminant hessien vaut $\\Delta = 36(1)(-2) = -72 < 0$, il s'agit donc d'un point selle."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "En utilisant la méthode de substitution pour $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$, quelle fonction d'une variable $g(y)$ obtient-on ?",
+    options: ["$g(y) = 19y^2 - 304y + 1444$", "$g(y) = 7y^2 - 76y + 361$", "$g(y) = 19y^2 + 304y + 1444$", "$g(y) = 4y^2 - 38y + 19$"],
+    correct: 0,
+    explication: "En remplaçant $x = 19 - 2y$, on a $g(y) = 4(19 - 2y)^2 + 3y^2 = 19y^2 - 304y + 1444$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quel est l'extremum de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
+    options: ["Un minimum global égal à $228$ atteint en $(3,8)$", "Un maximum global égal à $228$ atteint en $(3,8)$", "Un minimum global égal à $1444$ atteint en $(19,0)$", "Un minimum local égal à $19$ atteint en $(8,3)$"],
+    correct: 0,
+    explication: "$g'(y) = 38y - 304 = 0 \\iff y = 8$, d'où $x = 3$. Comme $g''(8) = 38 > 0$, c'est un minimum global de valeur $f(3,8) = 228$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quel est le Lagrangien associé à la maximisation de $f(x,y) = 3x + 4y$ sous la contrainte $x^2 + y^2 = 25$ ?",
+    options: ["$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2)$", "$\\mathcal{L}(x,y,\\lambda) = (3x + 4y)(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = x^2 + y^2 - 25 - \\lambda(3x + 4y)$"],
+    correct: 0,
+    explication: "Le Lagrangien s'écrit $\\mathcal{L}(x,y,\\lambda) = f(x,y) - \\lambda g(x,y) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Dans l'exercice 3 ($f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$), quelles sont les deux valeurs possibles du multiplicateur $\\lambda$ ?",
+    options: ["$\\lambda = \\frac{1}{2}$ et $\\lambda = -\\frac{1}{2}$", "$\\lambda = 2$ et $\\lambda = -2$", "$\\lambda = \\frac{1}{4}$ et $\\lambda = -\\frac{1}{4}$", "$\\lambda = 5$ et $\\lambda = -5$"],
+    correct: 0,
+    explication: "La substitution de $x = \\frac{3}{2\\lambda}$ et $y = \\frac{2}{\\lambda}$ dans $x^2 + y^2 = 25$ donne $\\frac{25}{4\\lambda^2} = 25 \\iff \\lambda^2 = \\frac{1}{4} \\iff \\lambda = \\pm\\frac{1}{2}$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$, que vaut le déterminant de la matrice hessienne bordée $\\det(H_B)$ sur la contrainte ?",
+    options: ["$\\det(H_B) = 200\\lambda$", "$\\det(H_B) = 8\\lambda$", "$\\det(H_B) = -200\\lambda$", "$\\det(H_B) = 25\\lambda$"],
+    correct: 0,
+    explication: "On trouve $\\det(H_B) = 8\\lambda(x^2 + y^2)$ ; comme $x^2 + y^2 = 25$, on obtient $\\det(H_B) = 200\\lambda$."
+  },
+  {
+    chapitre: "Chapitre 4 : Optimisation à plusieurs variables",
+    question: "Quels sont les extrema globaux de $f(x,y) = 3x + 4y$ sur le cercle compact $x^2 + y^2 = 25$ ?",
+    options: ["Maximum $25$ en $(3,4)$ et minimum $-25$ en $(-3,-4)$", "Maximum $25$ en $(4,3)$ et minimum $-25$ en $(-4,-3)$", "Maximum $15$ en $(5,0)$ et minimum $-15$ en $(-5,0)$", "Maximum $20$ en $(0,5)$ et minimum $-20$ en $(0,-5)$"],
+    correct: 0,
+    explication: "Pour $\\lambda = \\frac{1}{2}$, $(x,y) = (3,4)$ donne $\\det(H_B) = 100 > 0$ (maximum $25$) ; pour $\\lambda = -\\frac{1}{2}$, $(-3,-4)$ donne $\\det(H_B) = -100 < 0$ (minimum $-25$)."
+  }
+];
+// 80 questions supplémentaires : à charger APRÈS le fichier qui définit BANQUE_QUESTIONS.
+// Q(question, [BONNE réponse, 3 distracteurs], explication) ; les options sont mélangées à la fin.
+(() => {
+const R = String.raw;
+let chapitre;
+const Q = (question, options, explication) =>
+  BANQUE_QUESTIONS.push({ chapitre, question, options, correct: 0, explication });
+
+chapitre = "Chapitre 1 : Fonction d'une variable réelle";
+Q(R`Quel est le domaine de définition de $f(x) = \ln(4 - x^2)$ ?`, [R`$]-2, 2[$`, R`$[-2, 2]$`, R`$]-\infty, -2[ \cup ]2, +\infty[$`, R`$]-\infty, 2[$`], R`Il faut $4 - x^2 > 0 \iff x^2 < 4 \iff -2 < x < 2$.`);
+Q(R`Soit $f(x)=x^2-4x+1$. Sur quel intervalle $f$ est-elle décroissante ?`, [R`$]-\infty,2]$`, R`$[2,+\infty[$`, R`$\mathbb{R}$`, R`$[0,2]$`], R`$f'(x)=2x-4$ est négative pour $x<2$ et positive pour $x>2$.`);
+Q(R`Que vaut $\lim_{x \to +\infty} \frac{3x^2 - x}{2x^2 + 5}$ ?`, [R`$\frac{3}{2}$`, R`$0$`, R`$+\infty$`, R`$-\frac{1}{5}$`], R`La limite d'une fraction rationnelle à l'infini est celle du quotient des termes de plus haut degré : $\frac{3x^2}{2x^2}$.`);
+Q(R`Que vaut $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$ ?`, [R`$4$`, R`$0$`, R`$2$`, "La limite n'existe pas"], R`Pour $x \neq 2$, le quotient vaut $x + 2$, qui tend vers $4$.`);
+Q(R`Que vaut $\lim_{x \to 0} \frac{e^{3x} - 1}{x}$ ?`, [R`$3$`, R`$1$`, R`$0$`, R`$\frac{1}{3}$`], R`C'est le taux d'accroissement de $e^{3x}$ en $0$, égal à sa dérivée $3e^0 = 3$.`);
+Q(R`Que vaut $\lim_{x\to+\infty}\frac{5x^2-3x+1}{2x^2+7}$ ?`, [R`$\frac{5}{2}$`, R`$0$`, R`$+\infty$`, R`$2$`], R`Les deux polynômes ont le même degré ; la limite est le quotient des coefficients dominants : $5/2$.`);
+Q(R`Pour quelle valeur de $k$ la fonction $f(x) = \frac{x^2 - 9}{x - 3}$ ($x \neq 3$), $f(3) = k$, est-elle continue en $3$ ?`, [R`$k = 6$`, R`$k = 0$`, R`$k = 3$`, R`$k = 9$`], R`$\lim_{x \to 3} f(x) = \lim_{x \to 3} (x + 3) = 6$.`);
+Q(R`Que peut-on dire de $f(x) = |x - 1|$ en $x = 1$ ?`, ["Continue mais non dérivable", "Dérivable mais non continue", "Continue et dérivable", "Ni continue ni dérivable"], R`$f$ est continue, mais $f'_-(1) = -1 \neq f'_+(1) = 1$.`);
+Q(R`Quelle est la dérivée de $f(x) = x e^{-x}$ ?`, [R`$(1 - x)e^{-x}$`, R`$-e^{-x}$`, R`$(1 + x)e^{-x}$`, R`$(x - 1)e^{-x}$`], R`$(uv)' = u'v + uv'$ donne $e^{-x} - xe^{-x}$.`);
+Q(R`Quelle est la dérivée de $f(x) = \sqrt{x^2 + 1}$ ?`, [R`$\frac{x}{\sqrt{x^2+1}}$`, R`$\frac{2x}{\sqrt{x^2+1}}$`, R`$\frac{1}{2\sqrt{x^2+1}}$`, R`$\frac{x}{2\sqrt{x^2+1}}$`], R`$(\sqrt{u})' = \frac{u'}{2\sqrt{u}}$ avec $u' = 2x$.`);
+Q(R`Quelle est l'équation de la tangente à la courbe de $f(x) = \ln x$ au point d'abscisse $1$ ?`, [R`$y = x - 1$`, R`$y = x + 1$`, R`$y = x$`, R`$y = 1 - x$`], R`$y = f(1) + f'(1)(x - 1)$ avec $f(1) = 0$ et $f'(1) = 1$.`);
+Q(R`Pour le coût $C(q) = 0,5q^2 + 3q + 50$, quel est le coût marginal en $q = 10$ ?`, [R`$13$`, R`$130$`, R`$8$`, R`$10$`], R`$C'(q) = q + 3$, donc $C'(10) = 13$.`);
+Q(R`Pour $C(q) = q^2 + 2q + 49$ avec $q > 0$, quelle quantité minimise le coût moyen ?`, [R`$q = 7$`, R`$q = 49$`, R`$q = 1$`, R`$q = 14$`], R`$CM(q) = q + 2 + \frac{49}{q}$ ; $CM'(q) = 1 - \frac{49}{q^2} = 0 \iff q = 7$, et $CM'' > 0$.`);
+Q(R`Pour la demande $D(p) = 100 - 2p$, quelle est l'élasticité-prix en $p = 20$ ?`, [R`$-\frac{2}{3}$`, R`$-2$`, R`$-\frac{3}{2}$`, R`$-40$`], R`$\varepsilon = D'(p)\frac{p}{D(p)} = -2 \times \frac{20}{60} = -\frac{2}{3}$ : la demande est inélastique.`);
+Q(R`Avec la demande inverse $p = 60 - 3q$, quelle quantité maximise la recette totale ?`, [R`$q = 10$`, R`$q = 20$`, R`$q = 30$`, R`$q = 5$`], R`$RT(q) = 60q - 3q^2$ ; $RT'(q) = 60 - 6q = 0 \iff q = 10$.`);
+Q(R`Sur quel intervalle la fonction $f(x) = x^3 - 3x$ est-elle décroissante ?`, [R`$[-1, 1]$`, R`$[1, +\infty[$`, R`$]-\infty, -1]$`, R`$[0, +\infty[$`], R`$f'(x) = 3(x - 1)(x + 1) \le 0$ si et seulement si $x \in [-1, 1]$.`);
+Q(R`Quel est le point d'inflexion de la courbe de $f(x) = x^3 - 6x^2 + 5$ ?`, [R`$(2, -11)$`, R`$(0, 5)$`, R`$(4, -27)$`, R`$(2, 0)$`], R`$f''(x) = 6x - 12$ s'annule en changeant de signe en $2$, et $f(2) = -11$.`);
+Q(R`La fonction $f(x) = \ln x$ sur $]0, +\infty[$ est :`, ["Concave", "Convexe", "Décroissante", "Ni concave ni convexe"], R`$f''(x) = -\frac{1}{x^2} < 0$.`);
+Q(R`Que garantit le TVI pour l'équation $x^3 + x - 1 = 0$ sur $[0, 1]$ ?`, ["Une unique solution", "Aucune solution", "Exactement deux solutions", R`La solution $x = \frac{1}{2}$`], R`$f(0) = -1 < 0 < f(1) = 1$ ($f$ continue) et $f'(x) = 3x^2 + 1 > 0$ : la solution existe et est unique.`);
+Q(R`Soit $f(x)=x^3-3x^2+2$. Quelle est la dérivée seconde $f''(x)$ ?`, [R`$6x-6$`, R`$3x^2-6x$`, R`$6x+6$`, R`$6x-3$`], R`On dérive deux fois : $f'(x)=3x^2-6x$, puis $f''(x)=6x-6$.`);
+
+chapitre = "Chapitre 2 : Intégration";
+Q(R`Quelle est une primitive de $e^{3x}$ ?`, [R`$\frac{1}{3}e^{3x} + C$`, R`$3e^{3x} + C$`, R`$e^{3x} + C$`, R`$\frac{e^{3x+1}}{3x+1} + C$`], R`$\int e^{ax}dx = \frac{1}{a}e^{ax} + C$ pour $a \neq 0$.`);
+Q(R`Quelle est une primitive de $x e^{x^2}$ ?`, [R`$\frac{1}{2}e^{x^2} + C$`, R`$e^{x^2} + C$`, R`$2e^{x^2} + C$`, R`$\frac{x^2}{2}e^{x^2} + C$`], R`$x e^{x^2} = \frac{1}{2}u'e^u$ avec $u = x^2$.`);
+Q(R`Quelle est une primitive de $(2x + 1)^4$ ?`, [R`$\frac{(2x+1)^5}{10} + C$`, R`$\frac{(2x+1)^5}{5} + C$`, R`$8(2x+1)^3 + C$`, R`$\frac{(2x+1)^5}{2} + C$`], R`On écrit $\frac{1}{2}u'u^4$ avec $u = 2x+1$, d'où $\frac{u^5}{10}$.`);
+Q(R`Quelle est une primitive de $\frac{\ln x}{x}$ sur $]0, +\infty[$ ?`, [R`$\frac{(\ln x)^2}{2} + C$`, R`$\ln(\ln x) + C$`, R`$\frac{1 - \ln x}{x^2} + C$`, R`$(\ln x)^2 + C$`], R`Forme $u'u$ avec $u = \ln x$.`);
+Q(R`Que vaut $\int_0^2 (3x^2 - 2x) dx$ ?`, [R`$4$`, R`$8$`, R`$12$`, R`$0$`], R`$[x^3 - x^2]_0^2 = 8 - 4 = 4$.`);
+Q(R`Que vaut $\int_1^4 \frac{1}{\sqrt{x}} dx$ ?`, [R`$2$`, R`$1$`, R`$4$`, R`$\ln 2$`], R`$[2\sqrt{x}]_1^4 = 4 - 2 = 2$.`);
+Q(R`Que vaut $\int_0^2 (2x+1)\,dx$ ?`, [R`$6$`, R`$4$`, R`$5$`, R`$8$`], R`Une primitive est $F(x)=x^2+x$. Ainsi $F(2)-F(0)=6$.`);
+Q(R`Que vaut $\int_0^3 |x - 1| dx$ ?`, [R`$\frac{5}{2}$`, R`$\frac{3}{2}$`, R`$2$`, R`$\frac{1}{2}$`], R`Par la relation de Chasles : $\int_0^1 (1-x)dx + \int_1^3 (x-1)dx = \frac{1}{2} + 2$.`);
+Q(R`Quelle est une primitive de $f(x)=3x^2-4x+1$ ?`, [R`$x^3-2x^2+x+C$`, R`$6x-4+C$`, R`$x^3-4x^2+x+C$`, R`$3x^3-2x^2+x+C$`], R`On intègre terme à terme : $\int(3x^2-4x+1)dx=x^3-2x^2+x+C$.`);
+Q(R`Quelle est l'aire comprise entre les courbes $y = x$ et $y = x^2$ sur $[0, 1]$ ?`, [R`$\frac{1}{6}$`, R`$\frac{1}{2}$`, R`$\frac{1}{3}$`, R`$\frac{5}{6}$`], R`$x \ge x^2$ sur $[0,1]$, donc l'aire vaut $\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$.`);
+Q(R`Si $F(x) = \int_0^x \sqrt{1 + t^2} dt$, que vaut $F'(x)$ ?`, [R`$\sqrt{1 + x^2}$`, R`$\frac{x}{\sqrt{1+x^2}}$`, R`$\sqrt{1+x^2} - 1$`, R`$2x\sqrt{1+x^2}$`], R`Théorème fondamental de l'analyse : l'intégrande étant continue, $F' (x) = \sqrt{1+x^2}$.`);
+Q(R`Quelle est une primitive de $x \ln x$ sur $]0, +\infty[$ ?`, [R`$\frac{x^2}{2}\ln x - \frac{x^2}{4} + C$`, R`$\frac{x^2}{2}\ln x + C$`, R`$\ln x + 1 + C$`, R`$\frac{x^2}{2}\ln x - \frac{x^2}{2} + C$`], R`IPP avec $u = \ln x$ et $v' = x$ : $\frac{x^2}{2}\ln x - \int \frac{x}{2}dx$.`);
+Q(R`Que vaut $\int_0^1 \frac{2x}{x^2 + 1} dx$ ?`, [R`$\ln 2$`, R`$1$`, R`$2\ln 2$`, R`$\frac{1}{2}\ln 2$`], R`$[\ln(x^2+1)]_0^1 = \ln 2$.`);
+Q(R`Avec $t = \sqrt{x}$, que devient $\int_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}} dx$ ?`, [R`$\int_1^2 2e^t dt$`, R`$\int_1^4 2e^t dt$`, R`$\int_1^2 e^t dt$`, R`$\int_1^2 \frac{e^t}{t} dt$`], R`$dt = \frac{dx}{2\sqrt{x}}$, donc $\frac{dx}{\sqrt{x}} = 2dt$, et les bornes deviennent $1$ et $2$.`);
+Q(R`Quelle décomposition de $\frac{1}{x(x+1)}$ est correcte ?`, [R`$\frac{1}{x} - \frac{1}{x+1}$`, R`$\frac{1}{x} + \frac{1}{x+1}$`, R`$\frac{1}{x+1} - \frac{1}{x}$`, R`$\frac{1}{x^2} + \frac{1}{x}$`], R`$\frac{(x+1) - x}{x(x+1)} = \frac{1}{x(x+1)}$.`);
+Q(R`Le coût marginal est $C_m(q) = 4q + 3$ et le coût fixe vaut $20$. Quel est le coût total ?`, [R`$C(q) = 2q^2 + 3q + 20$`, R`$C(q) = 4q^2 + 3q + 20$`, R`$C(q) = 2q^2 + 3q$`, R`$C(q) = 4q + 23$`], R`$C(q) = \int C_m(q)dq = 2q^2 + 3q + K$ avec $K = C(0) = 20$.`);
+Q(R`Que vaut $\int_0^1 (3x^2+2x)\,dx$ ?`, [R`$2$`, R`$3$`, R`$1$`, R`$4$`], R`Une primitive est $F(x)=x^3+x^2$. Ainsi $F(1)-F(0)=2$.`);
+Q(R`Avec le changement de variable $u=x^2+1$, que devient $\int_0^1 2x(x^2+1)^2\,dx$ ?`, [R`$\int_1^2 u^2\,du$`, R`$\int_0^1 u^2\,du$`, R`$\int_1^2 2u\,du$`, R`$\int_0^1 2u^2\,du$`], R`On pose $u=x^2+1$, donc $du=2x\,dx$ et les bornes deviennent $1$ et $2$.`);
+Q(R`Par intégration par parties, que vaut $\int_0^1 x e^x\,dx$ ?`, [R`$1$`, R`$e$`, R`$e-1$`, R`$e-2$`], R`Avec $u=x$ et $v'=e^x$, on obtient $[xe^x]_0^1-\int_0^1e^x dx=e-(e-1)=1$.`);
+Q(R`Que vaut $\int_0^{+\infty} e^{-2t} dt$ ?`, [R`$\frac{1}{2}$`, R`$2$`, R`$1$`, R`$+\infty$`], R`$\int_0^A e^{-2t}dt = \frac{1 - e^{-2A}}{2} \to \frac{1}{2}$.`);
+
+chapitre = "Chapitre 3 : Fonctions de plusieurs variables";
+Q(R`Quel est le domaine de définition de $f(x,y) = \ln(x + y - 1)$ ?`, [R`$\{(x,y) \mid x + y > 1\}$`, R`$\{(x,y) \mid x + y \ge 1\}$`, R`$\{(x,y) \mid x > 1, y > 1\}$`, R`$\{(x,y) \mid x + y \neq 1\}$`], R`L'argument du logarithme doit être strictement positif.`);
+Q(R`Le domaine de $f(x,y) = \sqrt{9 - x^2 - y^2}$ est :`, ["Le disque fermé de centre O et de rayon 3", "Le disque ouvert de rayon 3", "Le disque fermé de rayon 9", "Le cercle de rayon 3"], R`Il faut $x^2 + y^2 \le 9$.`);
+Q(R`Les courbes de niveau $k > 0$ de $f(x,y) = x^2 + y^2$ sont :`, [R`Des cercles de rayon $\sqrt{k}$`, R`Des cercles de rayon $k$`, "Des droites", "Des hyperboles"], R`$x^2 + y^2 = k$ est le cercle de centre O et de rayon $\sqrt{k}$.`);
+Q(R`Que vaut $\lim_{(x,y) \to (1,2)} (x^2 y + 3x)$ ?`, [R`$5$`, R`$7$`, R`$8$`, "La limite n'existe pas"], R`La fonction polynomiale est continue : $1 \times 2 + 3 = 5$.`);
+Q(R`La limite en $(0,0)$ de $\frac{x^2 y}{x^4 + y^2}$ existe-t-elle ?`, [R`Non : elle diffère le long de $y = 0$ et de $y = x^2$`, R`Oui, elle vaut $0$ car toutes les droites donnent $0$`, R`Oui, elle vaut $\frac{1}{2}$`, R`Oui, elle vaut $1$`], R`Le long de $y = 0$ on obtient $0$, le long de $y = x^2$ on obtient $\frac{1}{2}$. Les droites seules ne suffisent pas.`);
+Q(R`Soit $f(x,y) = x^3 y^2$. Que vaut $f_x(x,y)$ ?`, [R`$3x^2 y^2$`, R`$2x^3 y$`, R`$6x^2 y$`, R`$3x^2$`], R`On dérive par rapport à $x$ en traitant $y$ comme une constante.`);
+Q(R`Soit $f(x,y) = e^{xy}$. Que vaut $f_y(x,y)$ ?`, [R`$x e^{xy}$`, R`$y e^{xy}$`, R`$e^{xy}$`, R`$xy e^{xy}$`], R`$(e^u)_y = u_y e^u$ avec $u_y = x$.`);
+Q(R`Quel est le gradient de $f(x,y) = x^2 + 3xy$ au point $(1,2)$ ?`, [R`$(8, 3)$`, R`$(3, 8)$`, R`$(2, 3)$`, R`$(8, 6)$`], R`$\nabla f = (2x + 3y, 3x)$.`);
+Q(R`Quelle est la différentielle de $f(x,y) = x^2 y$ ?`, [R`$df = 2xy\,dx + x^2 dy$`, R`$df = x^2 dx + 2xy\,dy$`, R`$df = 2x\,dx + dy$`, R`$df = 2xy + x^2$`], R`$df = f_x dx + f_y dy$.`);
+Q(R`Quelle approximation linéaire de $f(x,y) = \sqrt{x^2 + y^2}$ obtient-on pour $f(3,02 ; 3,99)$ à partir de $(3,4)$ ?`, [R`$5,004$`, R`$5,020$`, R`$4,996$`, R`$5,010$`], R`$f(3,4) = 5$, $\nabla f(3,4) = (0,6 ; 0,8)$, d'où $5 + 0,6(0,02) + 0,8(-0,01) = 5,004$.`);
+Q(R`Quel est le plan tangent à $z = x^2 + y^2$ au point $(1,1,2)$ ?`, [R`$z = 2x + 2y - 2$`, R`$z = 2x + 2y$`, R`$z = x + y$`, R`$z = 2x + 2y + 2$`], R`$z = 2 + 2(x-1) + 2(y-1)$.`);
+Q(R`Soit $z = xy$ avec $x = t^2$ et $y = 3t$. Que vaut $\frac{dz}{dt}$ ?`, [R`$9t^2$`, R`$6t$`, R`$3t^2$`, R`$6t^2$`], R`Règle de la chaîne : $y \cdot 2t + x \cdot 3 = 6t^2 + 3t^2 = 9t^2$.`);
+Q(R`Pour $f(x,y)=x^2y+3xy^2$, quelle est la dérivée partielle $f_x(x,y)$ ?`, [R`$2xy+3y^2$`, R`$x^2+6xy$`, R`$2x+3y$`, R`$2xy+6y$`], R`On dérive par rapport à $x$ en considérant $y$ comme une constante.`);
+Q(R`Pour $Q(K,L) = 10 K^{0,3} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Constants", "Croissants", "Décroissants", R`Nuls`], R`$Q(tK,tL) = t^{0,3+0,7}Q(K,L) = tQ(K,L)$ pour $t > 0$.`);
+Q(R`Pour $Q(K,L) = K^{0,6} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Croissants", "Constants", "Décroissants", "Indéterminés"], R`Le degré d'homogénéité est $1,3 > 1$.`);
+Q(R`Quel est le degré d'homogénéité de $Q(K,L)=4K^{1/3}L^{1/3}$ ?`, [R`$\frac{2}{3}$`, R`$1$`, R`$\frac{4}{3}$`, R`$2$`], R`La somme des exposants vaut $1/3+1/3=2/3$ ; la fonction est homogène de degré $2/3$.`);
+Q(R`Pour $Q(K,L) = K^{0,5} L^{0,5}$, quelle est la productivité marginale du travail en $(K,L) = (16,4)$ ?`, [R`$1$`, R`$\frac{1}{4}$`, R`$2$`, R`$8$`], R`$Q_L = 0,5 K^{0,5} L^{-0,5} = 0,5 \times 4 \times \frac{1}{2} = 1$.`);
+Q(R`Pour $Q(K,L)=K^{1/2}L^{1/2}$, quelle est la productivité marginale du travail $Q_L$ ?`, [R`$\frac{1}{2}K^{1/2}L^{-1/2}$`, R`$\frac{1}{2}K^{-1/2}L^{1/2}$`, R`$K^{1/2}L^{-1/2}$`, R`$K^{-1/2}L^{-1/2}$`], R`On dérive par rapport à $L$ en considérant $K$ comme une constante.`);
+Q(R`Quelle est la matrice hessienne de $f(x,y) = x^2 + 4xy + y^3$ ?`, [R`$\begin{pmatrix} 2 & 4 \\ 4 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2 & 0 \\ 0 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2x & 4 \\ 4 & 3y^2 \end{pmatrix}$`, R`$\begin{pmatrix} 6y & 4 \\ 4 & 2 \end{pmatrix}$`], R`$f_{xx} = 2$, $f_{xy} = f_{yx} = 4$, $f_{yy} = 6y$.`);
+Q(R`La demande d'un bien $1$ est $D_1 = 100 - 2p_1 + 3p_2$. Les deux biens sont :`, ["Substituables", "Complémentaires", "Indépendants", "Inférieurs"], R`$\frac{\partial D_1}{\partial p_2} = 3 > 0$ : la hausse de $p_2$ augmente la demande du bien $1$.`);
+
+chapitre = "Chapitre 4 : Optimisation à plusieurs variables";
+Q(R`Quel est le point critique de $f(x,y) = x^2 + y^2 - 4x + 6y$ ?`, [R`$(2,-3)$`, R`$(-2,3)$`, R`$(4,-6)$`, R`$(0,0)$`], R`$2x - 4 = 0$ et $2y + 6 = 0$.`);
+Q(R`Quel est le minimum global de $f(x,y) = x^2 + y^2 - 4x + 6y$ ?`, [R`$-13$`, R`$13$`, R`$0$`, R`$-5$`], R`$f = (x-2)^2 + (y+3)^2 - 13 \ge -13$.`);
+Q(R`Quelle est la nature du point $(0,0)$ pour $f(x,y) = x^2 - y^2$ ?`, ["Point selle", "Minimum local", "Maximum local", "Point non critique"], R`$\det H = -4 < 0$.`);
+Q(R`Si en un point critique $\det H > 0$ et $f_{xx} < 0$, il s'agit :`, ["D'un maximum local strict", "D'un minimum local strict", "D'un point selle", "D'un cas indéterminé"], R`La hessienne est alors définie négative.`);
+Q(R`Que conclure du test hessien si $\det H = 0$ en un point critique ?`, ["Le test ne permet pas de conclure", "C'est un point selle", "C'est un minimum local", "Le point n'est pas critique"], R`Il faut étudier directement le signe de $f(x,y) - f(a,b)$ au voisinage.`);
+Q(R`Quelle est la nature de $(0,0)$ pour $f(x,y) = x^4 + y^4$ ?`, ["Minimum global strict", "Point selle", "Maximum local", "Point non critique"], R`La hessienne est nulle en $(0,0)$, mais $f(x,y) > 0 = f(0,0)$ pour tout $(x,y) \neq (0,0)$.`);
+Q(R`Quel est le point critique de $f(x,y) = x^2 + xy + y^2 - 3x$ ?`, [R`$(2,-1)$`, R`$(1,-2)$`, R`$(-2,1)$`, R`$(\frac{3}{2}, 0)$`], R`$2x + y = 3$ et $x + 2y = 0$ donnent $x = 2$, $y = -1$.`);
+Q(R`La fonction $f(x,y) = x^2 + xy + y^2$ est sur $\mathbb{R}^2$ :`, ["Strictement convexe", "Strictement concave", "Ni convexe ni concave", "Linéaire"], R`$H = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ est définie positive ($2 > 0$, $\det H = 3 > 0$).`);
+Q(R`Quels sont les points critiques de $f(x,y) = x^3 + y^3 - 3xy$ ?`, [R`$(0,0)$ et $(1,1)$`, R`$(0,0)$ seulement`, R`$(1,1)$ et $(-1,-1)$`, R`$(0,1)$ et $(1,0)$`], R`$y = x^2$ et $x = y^2$ donnent $x^4 = x$, soit $x = 0$ ou $x = 1$.`);
+Q(R`Pour $f(x,y) = x^3 + y^3 - 3xy$, quelle est la nature de $(1,1)$ ?`, [R`Minimum local strict (valeur $-1$)`, R`Maximum local strict (valeur $-1$)`, "Point selle", R`Minimum global (valeur $-1$)`], R`$\det H = 36 - 9 = 27 > 0$ et $f_{xx} = 6 > 0$ ; non global car $f(x,0) = x^3 \to -\infty$.`);
+Q(R`Le profit est $\Pi(x,y) = -x^2 - y^2 + 10x + 8y$. Quel est le profit maximal ?`, [R`$41$`, R`$82$`, R`$18$`, R`$9$`], R`Maximum en $(5,4)$ ($\Pi$ strictement concave) : $\Pi = -25 - 16 + 50 + 32 = 41$.`);
+Q(R`Quel est le maximum de $f(x,y) = xy$ sous $x + y = 10$ ?`, [R`$25$ en $(5,5)$`, R`$24$ en $(4,6)$`, R`$100$ en $(10,10)$`, R`$50$ en $(5,5)$`], R`$g(x) = x(10 - x)$ est maximale en $x = 5$.`);
+Q(R`Quel est le minimum de $x^2 + y^2$ sous $x + y = 4$ ?`, [R`$8$`, R`$16$`, R`$4$`, R`$10$`], R`Par symétrie et stricte convexité, le minimum est atteint en $(2,2)$.`);
+Q(R`Maximiser $U = xy$ sous $2x + 5y = 100$. Quel est le panier optimal ?`, [R`$(25, 10)$`, R`$(10, 16)$`, R`$(20, 12)$`, R`$(10, 25)$`], R`$\frac{y}{x} = \frac{2}{5}$ et la contrainte donnent $x = 25$, $y = 10$.`);
+Q(R`Dans ce même problème ($\mathcal{L} = xy - \lambda(2x + 5y - 100)$), que vaut $\lambda^*$ ?`, [R`$5$`, R`$2$`, R`$10$`, R`$\frac{1}{5}$`], R`$y - 2\lambda = 0$ avec $y = 10$ donne $\lambda = 5$.`);
+Q(R`Comment interpréter $\lambda^* = 5$ dans ce problème ?`, ["Une unité de revenu en plus augmente l'utilité maximale d'environ 5", "Le prix du bien 2 vaut 5", "L'utilité maximale vaut 5", "Il faut consommer 5 unités de chaque bien"], R`Le multiplicateur mesure la variation marginale de la valeur optimale par rapport au second membre de la contrainte.`);
+Q(R`Pour maximiser $U = x^{1/3} y^{2/3}$ sous $x + 2y = 90$, quel est l'optimum ?`, [R`$(30, 30)$`, R`$(45 ; 22,5)$`, R`$(60, 15)$`, R`$(15 ; 37,5)$`], R`Cobb-Douglas : $p_x x = \frac{1}{3} \times 90 = 30$ et $p_y y = 60$.`);
+Q(R`Minimiser le coût $2K + 8L$ sous $KL = 100$ ($K, L > 0$). Quelle est la solution ?`, [R`$(K,L) = (20, 5)$`, R`$(K,L) = (10, 10)$`, R`$(K,L) = (5, 20)$`, R`$(K,L) = (25, 4)$`], R`$\frac{L}{K} = \frac{2}{8}$, donc $K = 4L$ et $4L^2 = 100$.`);
+Q(R`On veut maximiser $f(x,y)=xy$ sous la contrainte $x+2y=12$. Quel est le point optimal ?`, [R`$(6,3)$`, R`$(3,6)$`, R`$(4,4)$`, R`$(8,2)$`], R`En substituant $x=12-2y$, on obtient $h(y)=12y-2y^2$, maximale pour $h'(y)=12-4y=0$, donc $y=3$ et $x=6$.`);
+Q(R`Si $(a,b)$ est un point intérieur où une fonction différentiable $f$ admet un extremum local, quelle condition nécessaire du premier ordre est vérifiée ?`, [R`$\nabla f(a,b)=(0,0)$`, R`$\det H_f(a,b)=0$`, R`$f(a,b)=0$`, R`$f_x(a,b)=f_y(a,b)=1$`], R`D'après le théorème de Fermat, le gradient s'annule en tout extremum local intérieur.`);
+
+// Mélange des options (anciennes et nouvelles questions) : la bonne réponse n'est plus toujours la première.
+BANQUE_QUESTIONS.forEach(q => {
+  const bonne = q.options[q.correct];
+  for (let i = q.options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+  }
+  q.correct = q.options.indexOf(bonne);
+});
+})();
+
+/* =====================================================
+   VARIABLES DU QCM
+===================================================== */
+
+let questionsActuelles = [];
+let qcmValide = false;
+
+
+/* =====================================================
+   MÉLANGE ALÉATOIRE
+===================================================== */
+
+function melanger(tableau) {
+    const copie = [...tableau];
+
+    for (let i = copie.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copie[i], copie[j]] = [copie[j], copie[i]];
+    }
+
+    return copie;
+}
+
+
+/* =====================================================
+   ACTUALISATION MATHJAX
+===================================================== */
+
+let renduEnCours = Promise.resolve();
+
+function actualiserMathJax() {
+
+    const container = document.getElementById("quiz-container");
+
+    if (!window.MathJax || !MathJax.typesetPromise) {
+        return;
+    }
+
+    renduEnCours = renduEnCours
+        .catch(() => {})
+        .then(async () => {
+
+            await MathJax.startup.promise;
+
+            await MathJax.typesetPromise([container]);
+
+        })
+        .catch(error => {
+            console.error("Erreur MathJax :", error);
+        });
+
+    return renduEnCours;
+}
+
+
+/* =====================================================
+   GÉNÉRATION DU QCM
+===================================================== */
+
+function genererQCM() {
+
+    const CLE_SUIVI = "qcm_economie_versions_v1";
+    const MAX_QCMS = 20;
+    let suivi = { signatures: [], numero: 0 };
+
+    try {
+        const sauvegarde = JSON.parse(localStorage.getItem(CLE_SUIVI) || "null");
+        if (sauvegarde && Array.isArray(sauvegarde.signatures)) {
+            suivi = {
+                signatures: sauvegarde.signatures,
+                numero: Number(sauvegarde.numero) || sauvegarde.signatures.length
+            };
+        }
+    } catch (e) {
+        console.warn("Le suivi local des QCM n'est pas disponible.", e);
+    }
+
+    if (suivi.numero >= MAX_QCMS) {
+        alert("Les 20 QCM prévus ont déjà été générés sur ce navigateur. Réinitialisez la série pour recommencer.");
+        document.getElementById("btn-nouveau").disabled = true;
+        return;
+    }
+
+    qcmValide = false;
+    document.getElementById("resultat-box").style.display = "none";
+    document.getElementById("btn-valider").style.display = "inline-block";
+
+    const container = document.getElementById("quiz-container");
+
+    if (window.MathJax && MathJax.typesetClear) {
+        MathJax.typesetClear([container]);
+    }
+    container.innerHTML = "";
+
+    // Chaque version contient 10 questions. On mémorise la combinaison
+    // afin qu'un même QCM complet ne puisse pas être proposé deux fois.
+    let selection = [];
+    let signature = "";
+    let tentatives = 0;
+
+    do {
+        selection = melanger(BANQUE_QUESTIONS).slice(0, 10);
+        signature = selection.map(q => q.question).sort().join("|||");
+        tentatives++;
+    } while (
+        suivi.signatures.includes(signature) &&
+        tentatives < 500
+    );
+
+    if (suivi.signatures.includes(signature)) {
+        alert("Impossible de créer une nouvelle combinaison. Vérifiez que la banque contient suffisamment de questions.");
+        return;
+    }
+
+    suivi.signatures.push(signature);
+    suivi.numero++;
+
+    try {
+        localStorage.setItem(CLE_SUIVI, JSON.stringify(suivi));
+    } catch (e) {
+        console.warn("Le navigateur n'a pas permis de sauvegarder la progression.", e);
+    }
+
+    // Afficher le numéro de la version courante et le nombre de versions restantes.
+    const indicateur = document.getElementById("progression-qcm");
+    if (indicateur) {
+        indicateur.textContent = "Version " + suivi.numero + " / " + MAX_QCMS
+            + " — " + (MAX_QCMS - suivi.numero) + " nouvelle(s) version(s) disponible(s)";
+    }
+
+    questionsActuelles = selection.map(q => {
+        const texteBonneReponse = q.options[q.correct];
+        const optionsMelangees = melanger(q.options);
+        return {
+            chapitre: q.chapitre,
+            question: q.question,
+            options: optionsMelangees,
+            correct: optionsMelangees.indexOf(texteBonneReponse),
+            explication: q.explication
+        };
+    });
+
+    questionsActuelles.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = "card-" + idx;
+
+        let optionsHTML = "";
+        q.options.forEach((opt, optIdx) => {
+            optionsHTML +=
+                '<label class="option" id="label-' + idx + '-' + optIdx + '">' +
+                '<input type="radio" name="q' + idx + '" value="' + optIdx + '">' +
+                '<span>' + opt + '</span></label>';
+        });
+
+        card.innerHTML =
+            '<span class="badge">' + q.chapitre + '</span>' +
+            '<div class="question-titre">Question ' + (idx + 1) + ' / 10 : ' + q.question + '</div>' +
+            '<div class="options">' + optionsHTML + '</div>' +
+            '<div class="explication" id="exp-' + idx + '"><strong>Explication :</strong> ' + q.explication + '</div>';
+
+        container.appendChild(card);
+    });
+
+    // Désactiver le bouton après la génération du 20e QCM.
+    const boutonNouveau = document.getElementById("btn-nouveau");
+    boutonNouveau.disabled = (suivi.numero >= MAX_QCMS);
+    boutonNouveau.textContent = suivi.numero >= MAX_QCMS
+        ? "Série terminée (20/20)"
+        : "🔄 Générer le QCM suivant (" + (suivi.numero + 1) + "/20)";
+
+    actualiserMathJax();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Réinitialisation volontaire de la série des 20 QCM.
+   À appeler uniquement si l'enseignant souhaite recommencer une nouvelle série. */
+function reinitialiserSerieQCM() {
+    if (!confirm("Voulez-vous vraiment effacer la progression et recommencer les 20 QCM ?")) return;
+    localStorage.removeItem("qcm_economie_versions_v1");
+    document.getElementById("btn-nouveau").disabled = false;
+    genererQCM();
+}
+
+/* =====================================================
+   VALIDATION DU QCM
+===================================================== */
+
+function validerQCM() {
+
+    if (qcmValide) return;
+
+    qcmValide = true;
+
+    let score = 0;
+
+    questionsActuelles.forEach((q, idx) => {
+
+        const choix = document.querySelector(
+            'input[name="q' + idx + '"]:checked'
+        );
+
+        const reponseUtilisateur = choix
+            ? parseInt(choix.value, 10)
+            : -1;
+
+        document.querySelectorAll(
+            'input[name="q' + idx + '"]'
+        ).forEach(inp => {
+            inp.disabled = true;
+        });
+
+        document.getElementById(
+            "label-" + idx + "-" + q.correct
+        ).classList.add("correct");
+
+        if (reponseUtilisateur === q.correct) {
+
+            score += 2;
+
+        } else if (reponseUtilisateur !== -1) {
+
+            document.getElementById(
+                "label-" + idx + "-" + reponseUtilisateur
+            ).classList.add("incorrect");
+
+        }
+
+        document.getElementById(
+            "exp-" + idx
+        ).style.display = "block";
+
+    });
+
+    const resBox = document.getElementById("resultat-box");
+    const scoreEl = document.getElementById("score-affiche");
+    const mentionEl = document.getElementById("mention-affiche");
+
+    scoreEl.textContent = "Votre note : " + score + " / 20";
+
+    if (score >= 16) {
+
+        mentionEl.textContent =
+            "Excellent travail ! Vous maîtrisez très bien le programme d'Économie S1.";
+
+    } else if (score >= 10) {
+
+        mentionEl.textContent =
+            "Résultat satisfaisant. Consultez les explications ci-dessous pour consolider vos acquis.";
+
+    } else {
+
+        mentionEl.textContent =
+            "Note insuffisante. Révisez les corrigés des TD et relancez un nouveau tirage.";
+
+    }
+
+    resBox.style.display = "block";
+
+    document.getElementById("btn-valider").style.display = "none";
+
+    actualiserMathJax();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =====================================================
+   PREMIER TIRAGE AU CHARGEMENT DE LA PAGE
+===================================================== */
+
+window.addEventListener("DOMContentLoaded", genererQCM);
+
+</script>
+
+</body>
+</html>
+
+
+  
