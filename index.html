@@ -614,13 +614,11 @@ footer .top-link:hover {
 <header id="top">
 
     <div class="logo-feg">
-        <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
-         ✦ Espace de ressources pédagogiques ✦
-    </div>
-    
-    </div>
+    <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
+    <span>✦ Espace de ressources pédagogiques ✦</span>
+</div>
 
-    <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
+<h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
 
     <div class="platform-title">
        
@@ -969,6 +967,7 @@ footer .top-link:hover {
 </section>
 
 
+
 <footer>
     <div class="footer-content">
         <img src="Mohamed-Mehdaoui.jpg" alt="Pr. Mohamed MEHDAOUI" class="footer-photo">
@@ -986,7 +985,7 @@ footer .top-link:hover {
 footer {
     background: #193b59;
     color: #fff;
-    padding: 28px 20px;
+    padding: 24px 20px;
     border-top: 5px solid #c9a34e;
 }
 
@@ -994,22 +993,24 @@ footer {
     max-width: 950px;
     margin: auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 30px;
+    gap: 25px;
 }
 
 .footer-photo {
-    width: 125px;
-    height: 125px;
+    width: 115px;
+    height: 115px;
+    box-sizing: border-box;
     border-radius: 50%;
     object-fit: cover;
     object-position: center 25%;
     border: 3px solid #d5b15b;
-    padding: 4px;
+    padding: 3px;
     background: #fff;
     flex-shrink: 0;
     box-shadow: 0 3px 12px rgba(0,0,0,.25);
+    margin: 0;
 }
 
 .footer-info {
@@ -1032,7 +1033,7 @@ footer {
 
 .top-link {
     display: inline-block;
-    margin-top: 12px;
+    margin-top: 10px;
     padding: 7px 18px;
     border: 1px solid #d5b15b;
     border-radius: 25px;
@@ -1050,8 +1051,8 @@ footer {
 @media (max-width: 600px) {
     .footer-content {
         flex-direction: column;
+        align-items: center;
         gap: 15px;
-        text-align: center;
     }
 
     .footer-info {
@@ -1059,22 +1060,9 @@ footer {
     }
 }
 </style>
-
-<style>
-footer {background:#193b59;color:white;padding:18px 15px;}
-.footer-content {display:flex;align-items:center;justify-content:center;gap:20px;max-width:900px;margin:auto;}
-.footer-photo {width:90px;height:110px;object-fit:cover;border-radius:5px;flex-shrink:0;}
-.footer-info {text-align:left;line-height:1.7;font-size:13px;}
-.footer-sub {font-size:12px;margin-top:4px;}
-.top-link {display:inline-block;margin-top:8px;color:#ffc857;text-decoration:none;}
-.top-link:hover {text-decoration:underline;}
-@media(max-width:600px) {
-    .footer-content {flex-direction:column;gap:10px;}
-    .footer-info {text-align:center;}
-}
-</style>
 </body>
 </html>
+
 
 
 
