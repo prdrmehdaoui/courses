@@ -968,6 +968,7 @@ footer .top-link:hover {
 
 </section>
 
+
 <footer>
     <div class="footer-content">
         <img src="Mohamed-Mehdaoui.jpg" alt="Pr. Mohamed MEHDAOUI" class="footer-photo">
@@ -980,6 +981,84 @@ footer .top-link:hover {
         </div>
     </div>
 </footer>
+
+<style>
+footer {
+    background: #193b59;
+    color: #fff;
+    padding: 28px 20px;
+    border-top: 5px solid #c9a34e;
+}
+
+.footer-content {
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.footer-photo {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+    border: 3px solid #d5b15b;
+    padding: 4px;
+    background: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
+
+.footer-info {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-info strong {
+    color: #fff;
+    font-size: 15px;
+}
+
+.footer-sub {
+    color: #c4d3e1;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.top-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 18px;
+    border: 1px solid #d5b15b;
+    border-radius: 25px;
+    color: #f0cf7b;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.top-link:hover {
+    background: #d5b15b;
+    color: #193b59;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .footer-info {
+        text-align: center;
+    }
+}
+</style>
 
 <style>
 footer {background:#193b59;color:white;padding:18px 15px;}
