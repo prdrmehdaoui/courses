@@ -607,6 +607,7 @@ footer .top-link:hover {
     }
 }
 </style>
+
 </head>
 
 <body>
@@ -614,25 +615,78 @@ footer .top-link:hover {
 <header id="top">
 
     <div class="logo-feg">
-    <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
-    <span>✦ Espace de ressources pédagogiques ✦</span>
-</div>
+        <img src="./logo.jpg" alt="Logo Faculté d'Économie et de Gestion d'Errachidia">
+        <span>✦ Espace de ressources pédagogiques ✦</span>
+    </div>
 
-<h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
+    <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
 
     <div class="platform-title">
-       
+        <p>
+            Maître de Conférences à la Faculté d’Économie
+            et de Gestion d’Errachidia
+        </p>
 
-    <p>
-        Maître de Conférences à la Faculté d’Économie
-        et de Gestion d’Errachidia
-    </p>
+        <p>
+            Membre de l’équipe de recherche :
+            Modélisation, Analyse et Contrôle des Systèmes (MAMCS),
+            FST Errachidia
+        </p>
+    </div>
 
-    <p>
-        Membre de l’équipe de recherche :
-        Modélisation, Analyse et Contrôle des Systèmes (MAMCS),
-        FST Errachidia
-    </p>
+</header>
+
+<style>
+.logo-feg {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px;
+    margin: 15px auto 22px;
+    padding: 5px;
+    color: #193b59 !important;
+    font-size: 17px;
+    font-weight: 600;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.logo-feg img {
+    display: block !important;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.logo-feg span {
+    display: inline-block !important;
+    color: #193b59 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.platform-title {
+    display: block;
+    text-align: center;
+}
+
+.platform-title p {
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    .logo-feg {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .logo-feg img {
+        width: 48px;
+        height: 48px;
+    }
+}
+</style>
+
 
     <nav aria-label="Navigation principale">
         <a href="#actualites">📢 Actualités</a>
