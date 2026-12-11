@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – Mathématiques – Gestion S1</title>
+
+<!-- CONFIGURATION MATHJAX CORRIGÉE -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    startup: {
+        typeset: false
+    },
+    options: {
+        skipHtmlTags: [
+            'script', 'noscript', 'style',
+            'textarea', 'pre', 'code'
+        ]
+    }
+};
+</script>
+
+<script
+    id="MathJax-script"
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    color: #17243a;
+    background: #eef2f6;
+}
+
+header {
+    background: #16816d;
+    color: white;
+    padding: 2rem 1.2rem;
+    border-bottom: 6px solid #d4a23a;
+    text-align: center;
+}
+
+header a.retour {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .4rem 1rem;
+    border: 1px solid #d4a23a;
+    border-radius: 2rem;
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: .2s;
+}
+
+header a.retour:hover {
+    background: #d4a23a;
+    color: #153a5b;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: .5rem 0 0;
+    font-size: 1rem;
+    opacity: .95;
+}
+
+main {
+    max-width: 850px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: white;
+    padding: 1.8rem;
+    border-radius: .6rem;
+    border-top: 5px solid #16816d;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    margin-bottom: 1.5rem;
+}
+
+.badge {
+    display: inline-block;
+    background: #edf8f5;
+    color: #16816d;
+    border: 1px solid #16816d;
+    padding: .2rem .7rem;
+    border-radius: 1rem;
+    font-size: .82rem;
+    font-weight: bold;
+    margin-bottom: .6rem;
+}
+
+.question-titre {
+    font-size: 1.12rem;
+    font-weight: bold;
+    margin: .4rem 0 1rem;
+    color: #153a5b;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+}
+
+label.option {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border: 1px solid #cdd8e3;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .15s;
+}
+
+label.option:hover {
+    background: #f4faf8;
+    border-color: #16816d;
+}
+
+label.option.correct {
+    background: #e6f7ed;
+    border-color: #1e8e5a;
+    color: #115737;
+    font-weight: bold;
+}
+
+label.option.incorrect {
+    background: #fdecea;
+    border-color: #d93025;
+    color: #8c1d18;
+}
+
+.explication {
+    display: none;
+    margin-top: 1rem;
+    padding: .9rem 1.1rem;
+    background: #f8fafc;
+    border-left: 4px solid #153a5b;
+    border-radius: .3rem;
+    font-size: .95rem;
+}
+
+.actions {
+    text-align: center;
+    margin: 1.5rem 0 2.5rem;
+}
+
+button.btn {
+    background: #16816d;
+    color: white;
+    border: none;
+    padding: .95rem 2rem;
+    font-size: 1.05rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    border-radius: .45rem;
+    cursor: pointer;
+    transition: .2s;
+    margin: .4rem;
+}
+
+button.btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+button.btn-secondary {
+    background: #153a5b;
+}
+
+#resultat-box {
+    display: none;
+    text-align: center;
+    background: #edf8f5;
+    border: 2px solid #16816d;
+    padding: 1.5rem;
+    border-radius: .6rem;
+    margin-bottom: 1.5rem;
+}
+
+#resultat-box h2 {
+    margin: 0 0 .5rem;
+    color: #153a5b;
+    font-size: 1.6rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .9rem;
+    color: #52657a;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 1.1rem;
+    }
+
+    button.btn {
+        width: 100%;
+        margin: .4rem 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="./index.html" class="retour">← Retour aux cours</a>
+    <h1>QCM — Mathématiques — Gestion S1</h1>
+    <p>20 versions uniques • 10 questions par QCM • 2 points par question • Note sur 20</p>
+</header>
+
+<main>
+
+    <div id="resultat-box">
+        <h2 id="score-affiche">Note : -- / 20</h2>
+        <p id="mention-affiche"></p>
+    </div>
+
+    <p id="progression-qcm" style="text-align:center;font-weight:bold;color:#16816d;">Préparation de la première version...</p>
+    <div id="quiz-container"></div>
+
+    <div class="actions">
+        <button id="btn-valider" class="btn" onclick="validerQCM()">
+            Valider mes réponses
+        </button>
+
+        <button id="btn-nouveau" class="btn btn-secondary" onclick="genererQCM()">
+            🔄 Générer le QCM suivant (2/20)
+        </button>
+        <button class="btn btn-secondary" onclick="reinitialiserSerieQCM()">
+            Recommencer la série des 20 QCM
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    Faculté d’Économie et de Gestion d’Errachidia — Pr. Mohamed MEHDAOUI
+</footer>
+
+<script>
+
+/* =====================================================
+   BANQUE DE QUESTIONS ORIGINALE
+   81 QUESTIONS — 4 CHAPITRES
+   CONTENU CONSERVÉ
+===================================================== */
+
+const BANQUE_QUESTIONS = [
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $v(x) = \\frac{1}{\\sqrt{x+2}}$ ?",
+    options: ["$]-2, +\\infty[$", "$[-2, +\\infty[$", "$\\mathbb{R} \\setminus \\{-2\\}$", "$]2, +\\infty[$"],
+    correct: 0,
+    explication: "La racine carrée est au dénominateur, il faut donc strictement $x + 2 > 0 \\iff x > -2$, soit $D_v = ]-2, +\\infty[$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de la fonction $r(x) = \\ln(4 - x^2)$ ?",
+    options: ["$]-2, 2[$", "$[-2, 2]$", "$]-\\infty, -2[ \\cup ]2, +\\infty[$", "$]0, 4[$"],
+    correct: 0,
+    explication: "Il faut $4 - x^2 > 0 \\iff x^2 < 4 \\iff -2 < x < 2$, donc $D_r = ]-2, 2[$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $s(x) = \\sqrt{\\frac{x-1}{x+2}}$ ?",
+    options: ["$]-\\infty, -2[ \\cup [1, +\\infty[$", "$]-\\infty, -2] \\cup [1, +\\infty[$", "$]-2, 1]$", "$[1, +\\infty[$"],
+    correct: 0,
+    explication: "Il faut $x + 2 \\neq 0$ et $\\frac{x-1}{x+2} \\ge 0$. Le tableau de signes donne $D_s = ]-\\infty, -2[ \\cup [1, +\\infty[$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = x^2 - 4x + 3$. Quels sont les antécédents de $3$ par $f$ ?",
+    options: ["$x = 0$ et $x = 4$", "$x = 1$ et $x = 3$", "$x = 2$ uniquement", "$x = -1$ et $x = 3$"],
+    correct: 0,
+    explication: "$f(x) = 3 \\iff x^2 - 4x + 3 = 3 \\iff x(x - 4) = 0 \\iff x = 0$ ou $x = 4$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de la limite $\\lim_{x \\to +\\infty} \\frac{2x^2 + 3x - 1}{x^2 - 4}$ ?",
+    options: ["$2$", "$0$", "$+\\infty$", "$\\frac{1}{4}$"],
+    correct: 0,
+    explication: "En factorisant par le terme de plus haut degré $x^2$, le quotient des termes dominants vaut $\\frac{2x^2}{x^2} = 2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la valeur de $\\lim_{x \\to 0} \\frac{\\sqrt{1+x} - 1}{x}$ ?",
+    options: ["$\\frac{1}{2}$", "$1$", "$0$", "$+\\infty$"],
+    correct: 0,
+    explication: "En multipliant par la quantité conjuguée, on obtient $\\frac{1}{\\sqrt{1+x}+1}$, qui tend vers $\\frac{1}{2}$ quand $x \\to 0$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x) = x^2 + 1$ si $x < 2$ et $f(x) = ax + 1$ si $x \\ge 2$. Pour quelle valeur de $a$ la fonction $f$ est-elle continue en $2$ ?",
+    options: ["$a = 2$", "$a = 5$", "$a = \\frac{3}{2}$", "$a = 0$"],
+    correct: 0,
+    explication: "$\\lim_{x \\to 2^-} f(x) = 5$ et $f(2) = 2a + 1$. La continuité exige $2a + 1 = 5 \\iff a = 2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la dérivée de la fonction $q(x) = \\frac{\\ln x}{x^2}$ sur $]0, +\\infty[$ ?",
+    options: ["$\\frac{1 - 2\\ln x}{x^3}$", "$\\frac{1 + 2\\ln x}{x^3}$", "$\\frac{1}{2x^2}$", "$\\frac{2\\ln x - 1}{x^4}$"],
+    correct: 0,
+    explication: "$q'(x) = \\frac{\\frac{1}{x} \\cdot x^2 - 2x\\ln x}{x^4} = \\frac{x - 2x\\ln x}{x^4} = \\frac{1 - 2\\ln x}{x^3}$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'équation de l'asymptote oblique à la courbe de $f(x) = \\frac{x^2 - 1}{x - 2}$ en $\\pm\\infty$ ?",
+    options: ["$y = x + 2$", "$y = x - 2$", "$y = 2x + 1$", "$y = x$"],
+    correct: 0,
+    explication: "On a $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x} = 1$ et $b = \\lim_{x \\to \\pm\\infty} (f(x) - x) = 2$, d'où l'asymptote $y = x + 2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit la fonction de profit $\\Pi(q) = -2q^2 + 80q - 300$. Quelle est la quantité optimale $q^*$ et le profit maximal ?",
+    options: ["$q^* = 20$ et $\\Pi(20) = 500$", "$q^* = 40$ et $\\Pi(40) = 500$", "$q^* = 20$ et $\\Pi(20) = 1300$", "$q^* = 10$ et $\\Pi(10) = 300$"],
+    correct: 0,
+    explication: "$\\Pi'(q) = -4q + 80 = 0 \\iff q^* = 20$. Le profit maximal vaut $\\Pi(20) = -2(400) + 1600 - 300 = 500$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $h(x) = \\frac{2x + 1}{x^2 + x + 3}$ sur $\\mathbb{R}$ ?",
+    options: ["$\\ln(x^2 + x + 3) + C$", "$\\frac{1}{2}\\ln(x^2 + x + 3) + C$", "$\\frac{(2x+1)^2}{2} + C$", "$-\\frac{1}{(x^2+x+3)^2} + C$"],
+    correct: 0,
+    explication: "$h(x)$ est de la forme $\\frac{u'(x)}{u(x)}$ avec $u(x) = x^2 + x + 3 > 0$, donc $H(x) = \\ln(x^2 + x + 3) + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $v(x) = \\frac{1}{2x + 5}$ ?",
+    options: ["$\\frac{1}{2}\\ln|2x + 5| + C$", "$\\ln|2x + 5| + C$", "$2\\ln|2x + 5| + C$", "$-\\frac{2}{(2x+5)^2} + C$"],
+    correct: 0,
+    explication: "On écrit $v(x) = \\frac{1}{2} \\cdot \\frac{2}{2x+5} = \\frac{1}{2}\\frac{u'(x)}{u(x)}$, d'où $V(x) = \\frac{1}{2}\\ln|2x+5| + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $g(x) = \\frac{3}{x^2} + 4\\sqrt{x}$ sur $]0, +\\infty[$ ?",
+    options: ["$-\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$", "$\\frac{3}{x} + 2x\\sqrt{x} + C$", "$-\\frac{6}{x^3} + \\frac{2}{\\sqrt{x}} + C$", "$3\\ln(x^2) + \\frac{8}{3}\\sqrt{x} + C$"],
+    correct: 0,
+    explication: "$g(x) = 3x^{-2} + 4x^{1/2}$, donc $G(x) = 3\\frac{x^{-1}}{-1} + 4\\frac{x^{3/2}}{3/2} + C = -\\frac{3}{x} + \\frac{8}{3}x\\sqrt{x} + C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Dans la règle ALPES pour l'intégration par parties de $\\int x e^x dx$, quel choix doit-on faire pour $u(x)$ ?",
+    options: ["$u(x) = x$", "$u(x) = e^x$", "$u(x) = xe^x$", "$u(x) = 1$"],
+    correct: 0,
+    explication: "Selon la règle ALPES, le Polynôme (P : $x$) apparaît avant l'Exponentielle (E : $e^x$), on pose donc $u(x) = x$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_1 = \\int_0^1 x e^x dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$e - 2$"],
+    correct: 0,
+    explication: "Par intégration par parties : $I_1 = [xe^x]_0^1 - \\int_0^1 e^x dx = e - (e - 1) = 1$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_2 = \\int_1^e \\ln(x) dx$ ?",
+    options: ["$1$", "$e - 1$", "$e$", "$0$"],
+    correct: 0,
+    explication: "En posant $u(x) = \\ln(x)$ et $v'(x) = 1$, on obtient $I_2 = [x\\ln x]_1^e - \\int_1^e 1 dx = e - (e - 1) = 1$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_3 = \\int_0^{\\pi} x \\cos(x) dx$ ?",
+    options: ["$-2$", "$0$", "$2$", "$\\pi$"],
+    correct: 0,
+    explication: "Par IPP : $I_3 = [x\\sin x]_0^{\\pi} - \\int_0^{\\pi} \\sin x dx = 0 + [\\cos x]_0^{\\pi} = \\cos(\\pi) - \\cos(0) = -1 - 1 = -2$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par changement de variable $\\phi(x) = x^2 + 1$, quelle est la valeur de $\\int_0^1 2x(x^2 + 1)^3 dx$ ?",
+    options: ["$\\frac{15}{4}$", "$4$", "$\\frac{1}{4}$", "$\\frac{16}{3}$"],
+    correct: 0,
+    explication: "Avec $t = x^2 + 1$, les bornes deviennent $1$ et $2$, et $\\int_1^2 t^3 dt = [\\frac{t^4}{4}]_1^2 = 4 - \\frac{1}{4} = \\frac{15}{4}$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_3 = \\int_0^{\\ln 2} e^x(1 + e^x)^{-1} dx$ ?",
+    options: ["$\\ln\\left(\\frac{3}{2}\\right)$", "$\\ln(3)$", "$\\ln(2)$", "$\\frac{1}{2}$"],
+    correct: 0,
+    explication: "En posant $t = 1 + e^x$, on obtient $\\int_2^3 t^{-1} dt = [\\ln|t|]_2^3 = \\ln(3) - \\ln(2) = \\ln(\\frac{3}{2})$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est la valeur de l'intégrale $I_5 = \\int_0^1 (2x + 1)^{-2} dx$ ?",
+    options: ["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$-\\frac{1}{3}$", "$\\frac{1}{6}$"],
+    correct: 0,
+    explication: "Avec $t = 2x + 1$, $I_5 = \\int_1^3 \\frac{1}{2}t^{-2} dt = [-\\frac{1}{2t}]_1^3 = -\\frac{1}{6} + \\frac{1}{2} = \\frac{1}{3}$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\sqrt{4 - x^2 - y^2}$ ?",
+    options: ["Le disque fermé de centre $O(0,0)$ et de rayon $2$", "Le disque ouvert de centre $O(0,0)$ et de rayon $2$", "Le cercle de centre $O(0,0)$ et de rayon $4$", "Tout le plan $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "La condition $4 - x^2 - y^2 \\ge 0 \\iff x^2 + y^2 \\le 4$ définit le disque fermé de centre $(0,0)$ et de rayon $\\sqrt{4} = 2$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le domaine de définition de $f(x,y) = \\ln(xy) + \\sqrt{9 - x^2}$ ?",
+    options: ["$\\{(x,y) \\in \\mathbb{R}^2 \\mid -3 \\le x \\le 3,\\; xy > 0\\}$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid -3 < x < 3,\\; xy > 0\\}$", "$[-3, 3] \\times ]0, +\\infty[$", "$\\{(x,y) \\in \\mathbb{R}^2 \\mid x \\ge 3,\\; y > 0\\}$"],
+    correct: 0,
+    explication: "Il faut simultanément $xy > 0$ (pour $\\ln(xy)$) et $9 - x^2 \\ge 0 \\iff -3 \\le x \\le 3$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Soit $f(x,y) = 3x^4y^2 - 5x^2y^3 + 7y - 2$. Quelle est sa dérivée partielle $f_x(x,y)$ ?",
+    options: ["$12x^3y^2 - 10xy^3$", "$6x^4y - 15x^2y^2 + 7$", "$12x^3y^2 - 10xy^3 + 7$", "$12x^3 - 10x$"],
+    correct: 0,
+    explication: "En dérivant par rapport à $x$ avec $y$ considéré comme constant, le terme $7y - 2$ a une dérivée nulle et on obtient $12x^3y^2 - 10xy^3$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Soit $f(x,y) = \\frac{2x + 3y}{x - y}$. Quelle est sa dérivée partielle $f_x(x,y)$ ?",
+    options: ["$-\\frac{5y}{(x - y)^2}$", "$\\frac{5x}{(x - y)^2}$", "$\\frac{2}{(x - y)^2}$", "$\\frac{5y}{(x - y)^2}$"],
+    correct: 0,
+    explication: "$f_x = \\frac{2(x-y) - (2x+3y)(1)}{(x-y)^2} = \\frac{2x - 2y - 2x - 3y}{(x-y)^2} = -\\frac{5y}{(x-y)^2}$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le degré d'homogénéité de la fonction $f(x,y) = \\frac{x^3 + 2xy^2}{x + y}$ ?",
+    options: ["Homogène de degré $2$", "Homogène de degré $3$", "Homogène de degré $1$", "Non homogène"],
+    correct: 0,
+    explication: "$f(tx, ty) = \\frac{t^3(x^3 + 2xy^2)}{t(x+y)} = t^2 f(x,y)$. Elle est donc homogène de degré $2$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La fonction $g(x,y) = \\sqrt{x^2 + y^2 + 4}$ est-elle homogène ?",
+    options: ["Non, en raison du terme constant $4$", "Oui, de degré $1$", "Oui, de degré $2$", "Oui, de degré $0$"],
+    correct: 0,
+    explication: "$g(tx, ty) = \\sqrt{t^2(x^2 + y^2) + 4}$ ne peut pas s'écrire sous la forme $t^k g(x,y)$ à cause de la constante $4$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La fonction de production $F(K,L) = 4K^2 + 6KL + 2L^2$ est homogène de degré $2$. Quelle est la nature de ses rendements d'échelle ?",
+    options: ["Rendements d'échelle croissants", "Rendements d'échelle constants", "Rendements d'échelle décroissants", "Rendements nuls"],
+    correct: 0,
+    explication: "Comme le degré d'homogénéité $k = 2 > 1$, multiplier les facteurs par $t > 1$ multiplie la production par $t^2 > t$ : les rendements sont croissants."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1, -2)$ sachant que $\\Delta = \\det H_f(1, -2) = -72$ ?",
+    options: ["Un point selle", "Un minimum local strict", "Un maximum local strict", "On ne peut pas conclure"],
+    correct: 0,
+    explication: "Lorsque le déterminant de la matrice hessienne est strictement négatif ($\\Delta = -72 < 0$), le point critique est un point selle."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le minimum global de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
+    options: ["$228$ atteint en $(3, 8)$", "$19$ atteint en $(3, 8)$", "$228$ atteint en $(8, 3)$", "$1444$ atteint en $(19, 0)$"],
+    correct: 0,
+    explication: "Par substitution $x = 19 - 2y$, on trouve $y = 8$ et $x = 3$. La valeur minimale est $f(3,8) = 4(9) + 3(64) = 228$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Dans la méthode des multiplicateurs de Lagrange appliquée à $f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$, quel point correspond au maximum global ?",
+    options: ["$(3, 4)$ avec $f(3,4) = 25$", "$(-3, -4)$ avec $f(-3,-4) = -25$", "$(4, 3)$ avec $f(4,3) = 24$", "$(5, 0)$ avec $f(5,0) = 15$"],
+    correct: 0,
+    explication: "Pour $\\lambda = \\frac{1}{2}$, on obtient $(x,y) = (3,4)$ avec $\\det(H_B) = 100 > 0$, ce qui donne le maximum $f(3,4) = 25$."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est une matrice de dimension $2 \\times 3$, quelle est la dimension de sa transposée $A^T$ ?",
+    options: ["$3 \\times 2$", "$2 \\times 3$", "$2 \\times 2$", "$3 \\times 3$"],
+    correct: 0,
+    explication: "La transposition échange les lignes et les colonnes : une matrice $2 \\times 3$ devient une matrice $3 \\times 2$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Soit $A$ de dimension $2 \\times 3$ et $B$ de dimension $3 \\times 2$. Quelle est la dimension du produit $AB$ ?",
+    options: ["$2 \\times 2$", "$3 \\times 3$", "$2 \\times 3$", "Le produit n'est pas défini"],
+    correct: 0,
+    explication: "Le nombre de colonnes de $A$ ($3$) égale le nombre de lignes de $B$ ($3$). Le résultat $AB$ a donc $2$ lignes et $2$ colonnes ($2 \\times 2$)."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le produit matriciel est-il commutatif en général (c'est-à-dire $AB = BA$) ?",
+    options: ["Non, en général $AB \\neq BA$", "Oui, toujours", "Oui, dès que $A$ et $B$ sont définies", "Oui, si $A$ et $B$ sont de dimension $2 \\times 3$"],
+    correct: 0,
+    explication: "Le produit matriciel n'est pas commutatif : en général $AB \\neq BA$ (ils peuvent même avoir des dimensions différentes)."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "À quelle condition une matrice carrée $M$ est-elle dite symétrique ?",
+    options: ["$M^T = M$", "$M^T = -M$", "$\\det(M) = 0$", "$M^2 = I$"],
+    correct: 0,
+    explication: "Par définition, une matrice carrée $M$ est symétrique si et seulement si elle est égale à sa transposée ($M^T = M$)."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel est le déterminant de la matrice $A = \\begin{pmatrix} 3 & 2 \\\\ 5 & 4 \\end{pmatrix}$ ?",
+    options: ["$2$", "$22$", "$-2$", "$12$"],
+    correct: 0,
+    explication: "$\\det(A) = 3 \\times 4 - 2 \\times 5 = 12 - 10 = 2$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel est le déterminant de la matrice triangulaire inférieure $B = \\begin{pmatrix} 2 & 0 & 0 \\\\ 1 & 3 & 0 \\\\ 4 & -2 & 5 \\end{pmatrix}$ ?",
+    options: ["$30$", "$10$", "$0$", "$-30$"],
+    correct: 0,
+    explication: "Le déterminant d'une matrice triangulaire est le produit des éléments de sa diagonale principale : $2 \\times 3 \\times 5 = 30$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "À quelles matrices la règle de Sarrus s'applique-t-elle ?",
+    options: ["Uniquement aux matrices carrées d'ordre $3$", "À toutes les matrices carrées", "Aux matrices d'ordre $2$ et $3$", "Aux matrices rectangulaires $3 \\times 2$"],
+    correct: 0,
+    explication: "La règle de Sarrus (prolongement par les deux premières colonnes) s'applique exclusivement aux matrices carrées d'ordre $3$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la condition nécessaire et suffisante pour qu'une matrice carrée $A$ soit inversible ?",
+    options: ["$\\det(A) \\neq 0$", "$\\det(A) = 0$", "$A^T = A$", "$\\det(A) = 1$"],
+    correct: 0,
+    explication: "Une matrice carrée $A$ admet une matrice inverse $A^{-1}$ si et seulement si son déterminant est non nul ($\\det(A) \\neq 0$)."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la matrice inverse de $A = \\begin{pmatrix} 1 & 1 \\\\ 2 & 3 \\end{pmatrix}$ ?",
+    options: ["$\\begin{pmatrix} 3 & -1 \\\\ -2 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 3 & 1 \\\\ 2 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -1 \\\\ -2 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} -3 & 1 \\\\ 2 & -1 \\end{pmatrix}$"],
+    correct: 0,
+    explication: "On a $\\det(A) = 3 - 2 = 1$, donc $A^{-1} = \\frac{1}{1}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} 3 & -1 \\\\ -2 & 1 \\end{pmatrix}$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Dans la méthode de Cramer, si le déterminant principal vaut $\\Delta = 7$ et $\\Delta_y = 14$, quelle est la valeur de l'inconnue $y$ ?",
+    options: ["$y = 2$", "$y = \\frac{1}{2}$", "$y = 98$", "$y = 7$"],
+    correct: 0,
+    explication: "D'après les formules de Cramer, $y = \\frac{\\Delta_y}{\\Delta} = \\frac{14}{7} = 2$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soient $f(x)=2x+1$ et $g(x)=x^2$. Quelle est $(f+g)(x)$ ?",
+    options: ["$x^2+2x+1$", "$2x^3+1$", "$x^2-2x+1$", "$2x^2+1$"],
+    correct: 0,
+    explication: "Par définition, $(f+g)(x)=f(x)+g(x)=2x+1+x^2=x^2+2x+1."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soient $f(x)=x^2$ et $g(x)=3x-2$. Quelle est $(f\\circ g)(x)$ ?",
+    options: ["$(3x-2)^2$", "$3x^2-2$", "$x^2(3x-2)$", "$x^2+3x-2$"],
+    correct: 0,
+    explication: "On applique d'abord $g$, puis $f$ : $f(g(x))=(3x-2)^2$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $f(x)=\\sqrt{5-2x}$ ?",
+    options: ["$]-\\infty,5/2]$", "$[5/2,+\\infty[$", "$\\mathbb R$", "$]-\\infty,5[$"],
+    correct: 0,
+    explication: "Il faut $5-2x\\geq0$, soit $x\\leq5/2$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Calculer $\\lim_{x\\to+\\infty}\\frac{3x^2-2x+1}{x^2+4}$. ",
+    options: ["$3$", "$0$", "$+\\infty$", "$1/3$"],
+    correct: 0,
+    explication: "Les degrés sont égaux ; la limite est le quotient des coefficients dominants, soit $3$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(x)=x^2-1$. Quelle est $f'(x)$ ?",
+    options: ["$2x$", "$x$", "$2x-1$", "$x^2$"],
+    correct: 0,
+    explication: "La dérivée de $x^2$ est $2x$ et celle de la constante $-1$ est nulle."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "La fonction $f(x)=x^3-3x$ a pour dérivée :",
+    options: ["$3x^2-3$", "$3x^2-1$", "$x^2-3$", "$3x-3$"],
+    correct: 0,
+    explication: "On dérive terme à terme : $(x^3)'=3x^2$ et $(-3x)'=-3$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Si $f'(x)>0$ sur un intervalle $I$, alors $f$ est :",
+    options: ["Strictement croissante sur $I$", "Strictement décroissante sur $I$", "Constante sur $I$", "Nécessairement bornée sur $I$"],
+    correct: 0,
+    explication: "Un signe strictement positif de la dérivée implique que la fonction est strictement croissante."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Pour $f(x)=x^2-4x+1$, l'abscisse du sommet de la parabole est :",
+    options: ["$2$", "$-2$", "$4$", "$1$"],
+    correct: 0,
+    explication: "Le sommet est atteint lorsque $f'(x)=2x-4=0$, donc $x=2$."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Si $f''(x)>0$ sur un intervalle, la fonction y est :",
+    options: ["Strictement convexe", "Strictement concave", "Constante", "Nécessairement décroissante"],
+    correct: 0,
+    explication: "Une dérivée seconde strictement positive caractérise la convexité stricte."
+  },
+
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Pour $f(x)=x^3$, le point d'abscisse $0$ est :",
+    options: ["Un point d'inflexion", "Un maximum local", "Un minimum local", "Une asymptote verticale"],
+    correct: 0,
+    explication: "La dérivée seconde $f''(x)=6x$ change de signe en $0$ : la courbe change de convexité."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Une primitive de $f(x)=4x^3$ est :",
+    options: ["$x^4+C$", "$4x^4+C$", "$12x^2+C$", "$x^3+C$"],
+    correct: 0,
+    explication: "Comme $(x^4)'=4x^3$, les primitives sont $x^4+C$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Une primitive de $f(x)=\\cos x$ est :",
+    options: ["$\\sin x+C$", "$-\\sin x+C$", "$\\tan x+C$", "$-\\cos x+C$"],
+    correct: 0,
+    explication: "La dérivée de $\\sin x$ est $\\cos x$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Une primitive de $f(x)=e^{3x}$ est :",
+    options: ["$\\frac13e^{3x}+C$", "$3e^{3x}+C$", "$e^{3x}+C$", "$e^{x/3}+C$"],
+    correct: 0,
+    explication: "Par dérivation de la composée, $(e^{3x}/3)'=e^{3x}$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Si $F'=f$, alors $\\int_a^b f(x)\\,dx$ vaut :",
+    options: ["$F(b)-F(a)$", "$F(a)-F(b)$", "$F(a)+F(b)$", "$f(b)-f(a)$"],
+    correct: 0,
+    explication: "C'est la formule de Newton-Leibniz."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^2 3x^2\\,dx$ ?",
+    options: ["$8$", "$6$", "$4$", "$12$"],
+    correct: 0,
+    explication: "Une primitive est $x^3$ ; $[x^3]_0^2=8$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle propriété est correcte ?",
+    options: ["$\\int_a^b( f+g)=\\int_a^b f+\\int_a^b g$", "$\\int_a^b(f+g)=\\int_a^b f\\int_a^b g$", "$\\int_a^b(f+g)=0$ toujours", "$\\int_a^b(f+g)=\\int_b^a f+\\int_a^b g$"],
+    correct: 0,
+    explication: "L'intégrale est linéaire par rapport à la somme."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par intégration par parties, $\\int u(x)v'(x)\\,dx$ est égal à :",
+    options: ["$u(x)v(x)-\\int u'(x)v(x)\\,dx$", "$u'(x)v'(x)+C$", "$u(x)v'(x)+C$", "$\\int u'(x)v'(x)\\,dx$"],
+    correct: 0,
+    explication: "La formule est $\\int uv'=uv-\\int u'v$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Avec $t=2x+1$, quelle différentielle obtient-on ?",
+    options: ["$dt=2\\,dx$", "$dt=\\frac12dx$", "$dt=2x\\,dx$", "$dt=dx$"],
+    correct: 0,
+    explication: "En dérivant $t=2x+1$, on obtient $dt=2dx$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Une primitive de $f(x)=\\frac{2x}{x^2+1}$ est :",
+    options: ["$\\ln(x^2+1)+C$", "$\\frac1{x^2+1}+C$", "$2\\ln(x)+C$", "$\\arctan(x^2)+C$"],
+    correct: 0,
+    explication: "La fonction est de la forme $u'/u$ avec $u=x^2+1>0$."
+  },
+
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_1^3 2\\,dx$ ?",
+    options: ["$4$", "$2$", "$6$", "$1$"],
+    correct: 0,
+    explication: "Une primitive de $2$ est $2x$ ; $2(3)-2(1)=4$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=x^2y+3y$, la dérivée partielle $f_x$ est :",
+    options: ["$2xy$", "$x^2+3$", "$2x+3$", "$y+3$"],
+    correct: 0,
+    explication: "On dérive par rapport à $x$ en considérant $y$ comme constant."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=x^2+xy+y^2$, le gradient est :",
+    options: ["$(2x+y,\\ x+2y)$", "$(2x,\\ 2y)$", "$(x+y,\\ x+y)$", "$(2x+y,\\ 2y)$"],
+    correct: 0,
+    explication: "Le gradient est $(f_x,f_y)$ ; ici $f_x=2x+y$ et $f_y=x+2y$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=x^2y+y^3$, la dérivée seconde $f_{xx}$ vaut :",
+    options: ["$2y$", "$2x$", "$6y$", "$0$"],
+    correct: 0,
+    explication: "On a $f_x=2xy$, puis $f_{xx}=2y$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Sous les hypothèses du théorème de Schwarz, on a :",
+    options: ["$f_{xy}=f_{yx}$", "$f_{xx}=f_{yy}$", "$f_x=f_y$", "$f_{xy}=0$"],
+    correct: 0,
+    explication: "La continuité des dérivées partielles secondes croisées assure l'égalité des dérivées mixtes."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La matrice hessienne d'une fonction de deux variables contient :",
+    options: ["Les dérivées partielles secondes", "Uniquement les dérivées premières", "Les valeurs de la fonction", "Les variables $x$ et $y$ uniquement"],
+    correct: 0,
+    explication: "La hessienne est la matrice des dérivées partielles d'ordre deux."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Si $(a,b)$ est un extremum local intérieur d'une fonction différentiable, alors :",
+    options: ["$f_x(a,b)=f_y(a,b)=0$", "$f(a,b)=0$", "$f_{xx}(a,b)=f_{yy}(a,b)=0$", "$a=b$"],
+    correct: 0,
+    explication: "La condition nécessaire du premier ordre est l'annulation du gradient (théorème de Fermat)."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Au point critique d'une fonction de deux variables, si $\\det H_f<0$, on conclut à :",
+    options: ["Un point selle", "Un minimum local", "Un maximum local", "Une impossibilité de conclure"],
+    correct: 0,
+    explication: "Un déterminant hessien strictement négatif caractérise un point selle."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Une fonction homogène de degré $r$ vérifie :",
+    options: ["$f(\\lambda x,\\lambda y)=\\lambda^r f(x,y)$", "$f(\\lambda x,\\lambda y)=f(x,y)+r$", "$f(x,y)=r$", "$f(\\lambda x,\\lambda y)=\\lambda f(x,y)$ pour tout $r$"],
+    correct: 0,
+    explication: "C'est la définition d'une fonction homogène de degré $r$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Si une fonction de production est homogène de degré $r=1$, les rendements d'échelle sont :",
+    options: ["Constants", "Croissants", "Décroissants", "Nuls"],
+    correct: 0,
+    explication: "Pour $r=1$, multiplier tous les facteurs par $\\lambda$ multiplie la production par $\\lambda$."
+  },
+
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Dans la méthode de Lagrange avec contrainte $g(x,y)=b$, le système du premier ordre comprend :",
+    options: ["$\\nabla f=\\lambda\\nabla g$ et $g(x,y)=b$", "$\\nabla f=0$ uniquement", "$f(x,y)=b$ uniquement", "$\\nabla g=0$ uniquement"],
+    correct: 0,
+    explication: "Les conditions de Lagrange associent l'égalité des gradients à la satisfaction de la contrainte."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est de dimension $3\\times2$, alors $A^T$ est de dimension :",
+    options: ["$2\\times3$", "$3\\times2$", "$3\\times3$", "$2\\times2$"],
+    correct: 0,
+    explication: "La transposition échange le nombre de lignes et de colonnes."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est $2\\times3$ et $B$ est $3\\times4$, la dimension de $AB$ est :",
+    options: ["$2\\times4$", "$3\\times3$", "$2\\times3$", "$3\\times4$"],
+    correct: 0,
+    explication: "Le produit est défini car les dimensions intérieures sont égales ; le résultat est $2\\times4$."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Pour deux matrices de même dimension, la somme $A+B$ s'obtient :",
+    options: ["En additionnant les éléments de même position", "En multipliant les éléments diagonaux", "En échangeant lignes et colonnes", "En multipliant les déterminants"],
+    correct: 0,
+    explication: "L'addition matricielle est définie terme à terme pour des matrices de même dimension."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le déterminant de $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ est :",
+    options: ["$ad-bc$", "$ab-cd$", "$ac-bd$", "$a+d-b-c$"],
+    correct: 0,
+    explication: "Pour une matrice d'ordre 2, le déterminant est le produit de la diagonale principale moins celui de l'autre diagonale."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le déterminant d'une matrice triangulaire est :",
+    options: ["Le produit des éléments diagonaux", "La somme des éléments diagonaux", "Toujours nul", "Toujours égal à 1"],
+    correct: 0,
+    explication: "Le déterminant d'une matrice triangulaire est le produit de sa diagonale principale."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Pour calculer un déterminant par développement suivant une ligne, on utilise :",
+    options: ["Les éléments de la ligne et leurs cofacteurs", "Uniquement la diagonale principale", "La somme de tous les coefficients", "La matrice transposée seulement"],
+    correct: 0,
+    explication: "Le développement suivant une ligne est la somme des produits des coefficients par leurs cofacteurs."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le cofacteur $C_{ij}$ est défini par :",
+    options: ["$(-1)^{i+j}\\det(M_{ij})$", "$(-1)^i\\det(A)$", "$a_{ij}\\det(A)$", "$\\det(A)-a_{ij}$"],
+    correct: 0,
+    explication: "On supprime la ligne $i$ et la colonne $j$ pour obtenir le mineur $M_{ij}$, puis on applique le signe $(-1)^{i+j}$."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "La formule de l'inverse d'une matrice inversible est :",
+    options: ["$A^{-1}=\\frac{1}{\\det(A)}\\,\\operatorname{com}(A)^T$", "$A^{-1}=\\det(A)A$", "$A^{-1}=A^T$", "$A^{-1}=\\det(A)I$"],
+    correct: 0,
+    explication: "L'inverse est l'inverse du déterminant multiplié par la transposée de la comatrice."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Un système carré $AX=B$ admet une solution unique si :",
+    options: ["$\\det(A)\\ne0$", "$\\det(A)=0$", "$A$ est rectangulaire", "$B=0$ nécessairement"],
+    correct: 0,
+    explication: "Si $A$ est inversible, alors la solution unique est $X=A^{-1}B$."
+  },
+
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est inversible, la solution du système matriciel $AX=B$ est :",
+    options: ["$x_i=\\frac{\\Delta_i}{\\Delta}$", "$x_i=\\Delta_i+\\Delta$", "$x_i=\\frac{\\Delta}{\\Delta_i}$", "$x_i=\\Delta-\\Delta_i$"],
+    correct: 0,
+    explication: "La règle de Cramer donne chaque inconnue comme le quotient du déterminant obtenu en remplaçant la colonne correspondante par $B$ par le déterminant principal non nul."
+  }
+
+];
+
+
+/* =====================================================
+   VARIABLES DU QCM
+===================================================== */
+
+let questionsActuelles = [];
+let qcmValide = false;
+
+
+/* =====================================================
+   MÉLANGE ALÉATOIRE
+===================================================== */
+
+function melanger(tableau) {
+
+    const copie = [...tableau];
+
+    for (let i = copie.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copie[i], copie[j]] = [copie[j], copie[i]];
+    }
+
+    return copie;
+}
+
+
+/* =====================================================
+   ACTUALISATION DES FORMULES MATHJAX
+===================================================== */
+
+let renduEnCours = Promise.resolve();
+
+function actualiserMathJax() {
+
+    const container = document.getElementById("quiz-container");
+
+    if (!window.MathJax || !MathJax.typesetPromise) {
+        console.warn("MathJax n'est pas encore chargé.");
+        return Promise.resolve();
+    }
+
+    renduEnCours = renduEnCours
+        .catch(() => {})
+        .then(async () => {
+
+            await MathJax.startup.promise;
+
+            await MathJax.typesetPromise([container]);
+
+        })
+        .catch(error => {
+
+            console.error("Erreur MathJax :", error);
+
+        });
+
+    return renduEnCours;
+}
+
+
+/* =====================================================
+   GÉNÉRATION DU QCM
+===================================================== */
+
+function genererQCM() {
+
+    const CLE_SUIVI = "qcm_gestion_versions_v1";
+    const MAX_QCMS = 20;
+    let suivi = { signatures: [], numero: 0 };
+
+    try {
+        const sauvegarde = JSON.parse(localStorage.getItem(CLE_SUIVI) || "null");
+        if (sauvegarde && Array.isArray(sauvegarde.signatures)) {
+            suivi = {
+                signatures: sauvegarde.signatures,
+                numero: Number(sauvegarde.numero) || sauvegarde.signatures.length
+            };
+        }
+    } catch (e) {
+        console.warn("Le suivi local des QCM n'est pas disponible.", e);
+    }
+
+    if (suivi.numero >= MAX_QCMS) {
+        alert("Les 20 QCM uniques ont déjà été générés sur ce navigateur. Réinitialisez la série pour recommencer.");
+        document.getElementById("btn-nouveau").disabled = true;
+        return;
+    }
+
+    let selection = null;
+    let signature = "";
+    for (let essai = 0; essai < 1000; essai++) {
+        const candidate = melanger(BANQUE_QUESTIONS).slice(0, 10);
+        const candidateSignature = candidate.map(q => q.question).sort().join("||");
+        if (!suivi.signatures.includes(candidateSignature)) {
+            selection = candidate;
+            signature = candidateSignature;
+            break;
+        }
+    }
+
+    if (!selection) {
+        alert("Impossible de créer une nouvelle combinaison. La banque de questions doit être enrichie.");
+        document.getElementById("btn-nouveau").disabled = true;
+        return;
+    }
+
+    suivi.signatures.push(signature);
+    suivi.numero += 1;
+    try {
+        localStorage.setItem(CLE_SUIVI, JSON.stringify(suivi));
+    } catch (e) {
+        console.warn("Impossible de sauvegarder la progression locale.", e);
+    }
+
+    const progression = document.getElementById("progression-qcm");
+    progression.textContent = "Version " + suivi.numero + " / " + MAX_QCMS;
+    const boutonNouveau = document.getElementById("btn-nouveau");
+    if (suivi.numero >= MAX_QCMS) {
+        boutonNouveau.textContent = "Série terminée (20/20)";
+        boutonNouveau.disabled = true;
+    } else {
+        boutonNouveau.textContent = "🔄 Générer le QCM suivant (" + (suivi.numero + 1) + "/20)";
+        boutonNouveau.disabled = false;
+    }
+
+    qcmValide = false;
+    document.getElementById("resultat-box").style.display = "none";
+    document.getElementById("btn-valider").style.display = "inline-block";
+
+    const container = document.getElementById("quiz-container");
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([container]);
+    container.innerHTML = "";
+
+    questionsActuelles = selection.map(q => {
+        const texteBonneReponse = q.options[q.correct];
+        const optionsMelangees = melanger(q.options);
+        return {
+            chapitre: q.chapitre,
+            question: q.question,
+            options: optionsMelangees,
+            correct: optionsMelangees.indexOf(texteBonneReponse),
+            explication: q.explication
+        };
+    });
+
+    questionsActuelles.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = "card-" + idx;
+        let optionsHTML = "";
+        q.options.forEach((opt, optIdx) => {
+            optionsHTML += '<label class="option" id="label-' + idx + '-' + optIdx + '">' +
+                '<input type="radio" name="q' + idx + '" value="' + optIdx + '">' +
+                '<span>' + opt + '</span></label>';
+        });
+        card.innerHTML = '<span class="badge">' + q.chapitre + '</span>' +
+            '<div class="question-titre">Question ' + (idx + 1) + ' / 10 : ' + q.question + '</div>' +
+            '<div class="options">' + optionsHTML + '</div>' +
+            '<div class="explication" id="exp-' + idx + '"><strong>Explication :</strong> ' + q.explication + '</div>';
+        container.appendChild(card);
+    });
+
+    actualiserMathJax();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function reinitialiserSerieQCM() {
+    if (!confirm("Voulez-vous vraiment recommencer la série ? Les 20 versions déjà générées seront oubliées sur ce navigateur.")) return;
+    try { localStorage.removeItem("qcm_gestion_versions_v1"); } catch (e) {}
+    document.getElementById("btn-nouveau").disabled = false;
+    genererQCM();
+}
+
+
+/* =====================================================
+   VALIDATION ET CORRECTION DU QCM
+===================================================== */
+
+function validerQCM() {
+
+    if (qcmValide) return;
+
+    qcmValide = true;
+
+    let score = 0;
+
+    questionsActuelles.forEach((q, idx) => {
+
+        const choix = document.querySelector(
+            'input[name="q' + idx + '"]:checked'
+        );
+
+        const reponseUtilisateur = choix
+            ? parseInt(choix.value, 10)
+            : -1;
+
+        // Désactiver les réponses
+        document.querySelectorAll(
+            'input[name="q' + idx + '"]'
+        ).forEach(inp => {
+
+            inp.disabled = true;
+
+        });
+
+        // Afficher la bonne réponse
+        document.getElementById(
+            "label-" + idx + "-" + q.correct
+        ).classList.add("correct");
+
+        // Calcul du score
+        if (reponseUtilisateur === q.correct) {
+
+            score += 2;
+
+        } else if (reponseUtilisateur !== -1) {
+
+            document.getElementById(
+                "label-" + idx + "-" + reponseUtilisateur
+            ).classList.add("incorrect");
+
+        }
+
+        // Afficher l'explication
+        document.getElementById(
+            "exp-" + idx
+        ).style.display = "block";
+
+    });
+
+    const resBox = document.getElementById("resultat-box");
+
+    const scoreEl = document.getElementById("score-affiche");
+
+    const mentionEl = document.getElementById("mention-affiche");
+
+    scoreEl.textContent = "Votre note : " + score + " / 20";
+
+    if (score >= 16) {
+
+        mentionEl.textContent =
+            "Excellent travail ! Vous maîtrisez très bien le programme de Gestion S1.";
+
+    } else if (score >= 10) {
+
+        mentionEl.textContent =
+            "Résultat satisfaisant. Consultez les explications ci-dessous pour consolider vos acquis.";
+
+    } else {
+
+        mentionEl.textContent =
+            "Note insuffisante. Révisez les corrigés des TD et relancez un nouveau tirage.";
+
+    }
+
+    resBox.style.display = "block";
+
+    document.getElementById("btn-valider").style.display = "none";
+
+    // Actualiser les formules dans les explications
+    actualiserMathJax();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =====================================================
+   PREMIER TIRAGE AU CHARGEMENT DE LA PAGE
+===================================================== */
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    genererQCM();
+
+});
+
+</script>
+
+</body>
+</html>
+
+
