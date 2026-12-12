@@ -794,15 +794,15 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
-    question: "Quel est le minimum global de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
-    options: ["$228$ atteint en $(3, 8)$", "$19$ atteint en $(3, 8)$", "$228$ atteint en $(8, 3)$", "$1444$ atteint en $(19, 0)$"],
+    question: "Le minimum global de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ est atteint en :",
+    options: ["$(3, 8)$", "$(3, 8)$", "$(8, 3)$", "$(19, 0)$"],
     correct: 0,
     explication: "Par substitution $x = 19 - 2y$, on trouve $y = 8$ et $x = 3$. La valeur minimale est $f(3,8) = 4(9) + 3(64) = 228$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Dans la méthode des multiplicateurs de Lagrange appliquée à $f(x,y) = 3x + 4y$ sous $x^2 + y^2 = 25$, quel point correspond au maximum global ?",
-    options: ["$(3, 4)$ avec $f(3,4) = 25$", "$(-3, -4)$ avec $f(-3,-4) = -25$", "$(4, 3)$ avec $f(4,3) = 24$", "$(5, 0)$ avec $f(5,0) = 15$"],
+    options: ["$(3, 4)$", "$(-3, -4)$", "$(4, 3)$", "$(5, 0)$"],
     correct: 0,
     explication: "Pour $\\lambda = \\frac{1}{2}$, on obtient $(x,y) = (3,4)$ avec $\\det(H_B) = 100 > 0$, ce qui donne le maximum $f(3,4) = 25$."
   },
@@ -878,8 +878,8 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
-    question: "Quel est le maximum global de $f(x,y)=-x^2-2y^2+4x+8y$ sur $\\mathbb{R}^2$ ?",
-    options: ["$12$, atteint en $(2,2)$", "$-12$, atteint en $(2,2)$", "$10$, atteint en $(4,4)$", "Il n'existe pas de maximum"],
+    question: "Le maximum global de $f(x,y)=-x^2-2y^2+4x+8y$ sur $\\mathbb{R}^2$ est atteint en :",
+    options: ["$(2,2)$", "$(2,2)$", "$(4,4)$", "Il n'existe pas de maximum"],
     correct: 0,
     explication: "Le gradient s'annule en $(2,2)$ et la hessienne diagonale $\\mathrm{diag}(-2,-4)$ est définie négative. La fonction est strictement concave et $f(2,2)=12$."
   },
@@ -920,8 +920,8 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
-    question: "Quel est le maximum de $3x+4y$ sous $x^2+y^2=25$ par la méthode de Lagrange ?",
-    options: ["$25$, atteint en $(3,4)$", "$-25$, atteint en $(-3,-4)$", "$24$, atteint en $(4,3)$", "$15$, atteint en $(5,0)$"],
+    question: "Le maximum de $3x+4y$ sous $x^2+y^2=25$ par la méthode de Lagrange est atteint en :",
+    options: ["$(3,4)$", "$(-3,-4)$", "$(4,3)$", "$(5,0)$"],
     correct: 0,
     explication: "Les conditions de Lagrange donnent $(3,4)=2\\lambda(x,y)$ ; avec la contrainte, le point maximal est $(3,4)$ et la valeur $3\\cdot3+4\\cdot4=25$."
   },
@@ -963,7 +963,7 @@ const BANQUE_QUESTIONS = [
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Quel point donne le même maximum de $xy$ sous $x+y=12$, par substitution ou par Lagrange ?",
-    options: ["$(6,6)$, avec valeur $36$", "$(4,8)$, avec valeur $32$", "$(12,0)$, avec valeur $0$", "$(3,9)$, avec valeur $27$"],
+    options: ["$(6,6)$", "$(4,8)$", "$(12,0)$", "$(3,9)$"],
     correct: 0,
     explication: "La substitution réduit le problème à $x(12-x)$, dont le maximum est en $x=6$. Lagrange donne $x=y$ ; avec la contrainte, on obtient aussi $(6,6)$ et la valeur $36$."
   },
