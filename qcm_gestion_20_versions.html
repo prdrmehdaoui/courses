@@ -813,6 +813,74 @@ const BANQUE_QUESTIONS = [
     correct: 0,
     explication: "En dérivant par rapport à $y$ et en considérant $x$ comme une constante, on obtient $f_y=x^2+6xy$."
   },
+
+    ////////////////////////////////////////////////////////////:
+
+{
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quels sont les points critiques de la fonction $f(x,y) = x^3 + y^3 - 3x - 12y + 20$ ?",
+    options: ["$(1,2)$, $(1,-2)$, $(-1,2)$ et $(-1,-2)$", "$(1,2)$ et $(-1,-2)$ uniquement", "$(3,12)$ et $(-3,-12)$", "$(0,0)$ et $(1,2)$"],
+    correct: 0,
+    explication: "$f_x = 3x^2 - 3 = 0 \\iff x = \\pm 1$ et $f_y = 3y^2 - 12 = 0 \\iff y = \\pm 2$, soit les 4 couples possibles."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,2)$ ?",
+    options: ["Un minimum local strict (valeur $2$)", "Un maximum local strict (valeur $38$)", "Un point selle", "Un minimum global sur $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "En $(1,2)$, $\\Delta = \\det H_f(1,2) = 36(1)(2) = 72 > 0$ et $f_{xx}(1,2) = 6 > 0$ : c'est un minimum local strict."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(-1,-2)$ ?",
+    options: ["Un maximum local strict (valeur $38$)", "Un minimum local strict (valeur $2$)", "Un point selle", "Un maximum global sur $\\mathbb{R}^2$"],
+    correct: 0,
+    explication: "En $(-1,-2)$, $\\Delta = 72 > 0$ et $f_{xx}(-1,-2) = -6 < 0$ : c'est un maximum local strict de valeur $38$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y) = x^3 + y^3 - 3x - 12y + 20$, quelle est la nature du point critique $(1,-2)$ ?",
+    options: ["Un point selle", "Un minimum local strict", "Un maximum local strict", "Un point d'inflexion"],
+    correct: 0,
+    explication: "En $(1,-2)$, le déterminant hessien vaut $\\Delta = 36(1)(-2) = -72 < 0$, il s'agit donc d'un point selle."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "En utilisant la méthode de substitution pour $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$, quelle fonction d'une variable $g(y)$ obtient-on ?",
+    options: ["$g(y) = 19y^2 - 304y + 1444$", "$g(y) = 7y^2 - 76y + 361$", "$g(y) = 19y^2 + 304y + 1444$", "$g(y) = 4y^2 - 38y + 19$"],
+    correct: 0,
+    explication: "En remplaçant $x = 19 - 2y$, on a $g(y) = 4(19 - 2y)^2 + 3y^2 = 19y^2 - 304y + 1444$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est l'extremum de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ ?",
+    options: ["Un minimum global égal à $228$ atteint en $(3,8)$", "Un maximum global égal à $228$ atteint en $(3,8)$", "Un minimum global égal à $1444$ atteint en $(19,0)$", "Un minimum local égal à $19$ atteint en $(8,3)$"],
+    correct: 0,
+    explication: "$g'(y) = 38y - 304 = 0 \\iff y = 8$, d'où $x = 3$. Comme $g''(8) = 38 > 0$, c'est un minimum global de valeur $f(3,8) = 228$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le Lagrangien associé à la maximisation de $f(x,y) = 3x + 4y$ sous la contrainte $x^2 + y^2 = 25$ ?",
+    options: ["$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = 3x + 4y - \\lambda(x^2 + y^2)$", "$\\mathcal{L}(x,y,\\lambda) = (3x + 4y)(x^2 + y^2 - 25)$", "$\\mathcal{L}(x,y,\\lambda) = x^2 + y^2 - 25 - \\lambda(3x + 4y)$"],
+    correct: 0,
+    explication: "Le Lagrangien s'écrit $\\mathcal{L}(x,y,\\lambda) = f(x,y) - \\lambda g(x,y) = 3x + 4y - \\lambda(x^2 + y^2 - 25)$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour Optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, quelles sont les deux valeurs possibles du multiplicateur $\\lambda$ ?",
+    options: ["$\\lambda = \\frac{1}{2}$ et $\\lambda = -\\frac{1}{2}$", "$\\lambda = 2$ et $\\lambda = -2$", "$\\lambda = \\frac{1}{4}$ et $\\lambda = -\\frac{1}{4}$", "$\\lambda = 5$ et $\\lambda = -5$"],
+    correct: 0,
+    explication: "La substitution de $x = \\frac{3}{2\\lambda}$ et $y = \\frac{2}{\\lambda}$ dans $x^2 + y^2 = 25$ donne $\\frac{25}{4\\lambda^2} = 25 \\iff \\lambda^2 = \\frac{1}{4} \\iff \\lambda = \\pm\\frac{1}{2}$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour Optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, que vaut le déterminant de la matrice hessienne bordée $\\det(H_B)$ sur la contrainte ?",
+    options: ["$\\det(H_B) = 200\\lambda$", "$\\det(H_B) = 8\\lambda$", "$\\det(H_B) = -200\\lambda$", "$\\det(H_B) = 25\\lambda$"],
+    correct: 0,
+    explication: "On trouve $\\det(H_B) = 8\\lambda(x^2 + y^2)$ ; comme $x^2 + y^2 = 25$, on obtient $\\det(H_B) = 200\\lambda$."
+  },
+
+    ////////////////////////////////////////////////////////////
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Quel est le gradient de $f(x,y)=x^2+xy+2y^2$ au point $(1,2)$ ?",
