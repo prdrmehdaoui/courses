@@ -1149,7 +1149,7 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
-    question: "Quelle est la définition d'une matrice antisymétrique (ou skew-symmetric) ?",
+    question: "Quelle est la définition d'une matrice antisymétrique ?",
     options: ["$M^T=-M$", "$M^T=M$", "$M^2=I$", "$\\det(M)=-1$"],
     correct: 0,
     explication: "Par définition, une matrice carrée $M$ est antisymétrique si sa transposée est l'opposée de la matrice : $M^T=-M$."
@@ -1160,13 +1160,6 @@ const BANQUE_QUESTIONS = [
     options: ["Ils sont tous nuls", "Ils sont tous égaux à $1$", "Ils sont tous positifs", "Ils peuvent être quelconques"],
     correct: 0,
     explication: "Sur la diagonale, la condition $M^T=-M$ impose $m_{ii}=-m_{ii}$, donc $m_{ii}=0$."
-  },
-  {
-    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
-    question: "Comment décomposer une matrice carrée réelle $M$ en une partie symétrique et une partie antisymétrique ?",
-    options: ["$M=\\frac{M+M^T}{2}+\\frac{M-M^T}{2}$", "$M=\\frac{M+M^T}{2}-M^T$", "$M=M^T+(M-M^T)$", "$M=\\frac{M^T-M}{2}$"],
-    correct: 0,
-    explication: "$S=(M+M^T)/2$ est symétrique et $K=(M-M^T)/2$ est antisymétrique ; leur somme vaut $M$."
   },
   {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
@@ -1181,13 +1174,6 @@ const BANQUE_QUESTIONS = [
     options: ["$4$", "$6$", "$0$", "$8$"],
     correct: 0,
     explication: "En développant selon la première ligne, $\\det(A)=2(4-1)-1(2)=6-2=4$."
-  },
-  {
-    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
-    question: "Quel effet l'échange de deux lignes d'une matrice carrée a-t-il sur son déterminant ?",
-    options: ["Il change de signe", "Il ne change pas", "Il devient toujours nul", "Il est multiplié par $2$"],
-    correct: 0,
-    explication: "L'échange de deux lignes (ou de deux colonnes) multiplie le déterminant par $-1$."
   },
   {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
@@ -1327,7 +1313,7 @@ const BANQUE_QUESTIONS = [
 
   {
     chapitre: "Chapitre 1 : Fonction d'une variable réelle",
-    question: "Si $f''(x)>0$ sur un intervalle, la fonction y est :",
+    question: "Si $f''(x)>0$ sur un intervalle, la fonction f est :",
     options: ["Strictement convexe", "Strictement concave", "Constante", "Nécessairement décroissante"],
     correct: 0,
     explication: "Une dérivée seconde strictement positive caractérise la convexité stricte."
@@ -1569,10 +1555,10 @@ const BANQUE_QUESTIONS = [
 
   {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
-    question: "Si $A$ est inversible, la solution du système matriciel $AX=B$ est :",
-    options: ["$x_i=\\frac{\\Delta_i}{\\Delta}$", "$x_i=\\Delta_i+\\Delta$", "$x_i=\\frac{\\Delta}{\\Delta_i}$", "$x_i=\\Delta-\\Delta_i$"],
+    question: "Si $A$ est inversible, la première composante de la solution X du système matriciel $AX=B$ par la méthode de Cramer est :",
+    options: ["$X_1=\\frac{\\Delta_1}{\\Delta}$", "$X_1=\\Delta_1+\\Delta$", "$X_1=\\frac{\\Delta}{\\Delta_1}$", "$X_1=\\Delta-\\Delta_1$"],
     correct: 0,
-    explication: "La règle de Cramer donne chaque inconnue comme le quotient du déterminant obtenu en remplaçant la colonne correspondante par $B$ par le déterminant principal non nul."
+    explication: "La méthode de Cramer donne chaque inconnue comme le quotient du déterminant obtenu en remplaçant la colonne correspondante par $B$ par le déterminant principal non nul."
   }
 
 ];
