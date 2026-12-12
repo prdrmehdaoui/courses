@@ -564,7 +564,6 @@ Q(R`Quelle est l'équation de la tangente à la courbe de $f(x) = \ln x$ au poin
 Q(R`Pour le coût $C(q) = 0,5q^2 + 3q + 50$, quel est le coût marginal en $q = 10$ ?`, [R`$13$`, R`$130$`, R`$8$`, R`$10$`], R`$C'(q) = q + 3$, donc $C'(10) = 13$.`);
 Q(R`Pour $C(q) = q^2 + 2q + 49$ avec $q > 0$, quelle quantité minimise le coût moyen ?`, [R`$q = 7$`, R`$q = 49$`, R`$q = 1$`, R`$q = 14$`], R`$CM(q) = q + 2 + \frac{49}{q}$ ; $CM'(q) = 1 - \frac{49}{q^2} = 0 \iff q = 7$, et $CM'' > 0$.`);
 Q(R`Pour la demande $D(p) = 100 - 2p$, quelle est l'élasticité-prix en $p = 20$ ?`, [R`$-\frac{2}{3}$`, R`$-2$`, R`$-\frac{3}{2}$`, R`$-40$`], R`$\varepsilon = D'(p)\frac{p}{D(p)} = -2 \times \frac{20}{60} = -\frac{2}{3}$ : la demande est inélastique.`);
-Q(R`Avec la demande inverse $p = 60 - 3q$, quelle quantité maximise la recette totale ?`, [R`$q = 10$`, R`$q = 20$`, R`$q = 30$`, R`$q = 5$`], R`$RT(q) = 60q - 3q^2$ ; $RT'(q) = 60 - 6q = 0 \iff q = 10$.`);
 Q(R`Sur quel intervalle la fonction $f(x) = x^3 - 3x$ est-elle décroissante ?`, [R`$[-1, 1]$`, R`$[1, +\infty[$`, R`$]-\infty, -1]$`, R`$[0, +\infty[$`], R`$f'(x) = 3(x - 1)(x + 1) \le 0$ si et seulement si $x \in [-1, 1]$.`);
 Q(R`Quel est le point d'inflexion de la courbe de $f(x) = x^3 - 6x^2 + 5$ ?`, [R`$(2, -11)$`, R`$(0, 5)$`, R`$(4, -27)$`, R`$(2, 0)$`], R`$f''(x) = 6x - 12$ s'annule en changeant de signe en $2$, et $f(2) = -11$.`);
 Q(R`La fonction $f(x) = \ln x$ sur $]0, +\infty[$ est :`, ["Concave", "Convexe", "Décroissante", "Ni concave ni convexe"], R`$f''(x) = -\frac{1}{x^2} < 0$.`);
@@ -622,16 +621,13 @@ Q(R`Que vaut $\int_1^4 \frac{1}{\sqrt{x}} dx$ ?`, [R`$2$`, R`$1$`, R`$4$`, R`$\l
 Q(R`Que vaut $\int_0^2 (2x+1)\,dx$ ?`, [R`$6$`, R`$4$`, R`$5$`, R`$8$`], R`Une primitive est $F(x)=x^2+x$. Ainsi $F(2)-F(0)=6$.`);
 Q(R`Que vaut $\int_0^3 |x - 1| dx$ ?`, [R`$\frac{5}{2}$`, R`$\frac{3}{2}$`, R`$2$`, R`$\frac{1}{2}$`], R`Par la relation de Chasles : $\int_0^1 (1-x)dx + \int_1^3 (x-1)dx = \frac{1}{2} + 2$.`);
 Q(R`Quelle est une primitive de $f(x)=3x^2-4x+1$ ?`, [R`$x^3-2x^2+x+C$`, R`$6x-4+C$`, R`$x^3-4x^2+x+C$`, R`$3x^3-2x^2+x+C$`], R`On intègre terme à terme : $\int(3x^2-4x+1)dx=x^3-2x^2+x+C$.`);
-Q(R`Quelle est l'aire comprise entre les courbes $y = x$ et $y = x^2$ sur $[0, 1]$ ?`, [R`$\frac{1}{6}$`, R`$\frac{1}{2}$`, R`$\frac{1}{3}$`, R`$\frac{5}{6}$`], R`$x \ge x^2$ sur $[0,1]$, donc l'aire vaut $\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$.`);
 Q(R`Si $F(x) = \int_0^x \sqrt{1 + t^2} dt$, que vaut $F'(x)$ ?`, [R`$\sqrt{1 + x^2}$`, R`$\frac{x}{\sqrt{1+x^2}}$`, R`$\sqrt{1+x^2} - 1$`, R`$2x\sqrt{1+x^2}$`], R`Théorème fondamental de l'analyse : l'intégrande étant continue, $F' (x) = \sqrt{1+x^2}$.`);
 Q(R`Quelle est une primitive de $x \ln x$ sur $]0, +\infty[$ ?`, [R`$\frac{x^2}{2}\ln x - \frac{x^2}{4} + C$`, R`$\frac{x^2}{2}\ln x + C$`, R`$\ln x + 1 + C$`, R`$\frac{x^2}{2}\ln x - \frac{x^2}{2} + C$`], R`IPP avec $u = \ln x$ et $v' = x$ : $\frac{x^2}{2}\ln x - \int \frac{x}{2}dx$.`);
 Q(R`Que vaut $\int_0^1 \frac{2x}{x^2 + 1} dx$ ?`, [R`$\ln 2$`, R`$1$`, R`$2\ln 2$`, R`$\frac{1}{2}\ln 2$`], R`$[\ln(x^2+1)]_0^1 = \ln 2$.`);
 Q(R`Avec $t = \sqrt{x}$, que devient $\int_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}} dx$ ?`, [R`$\int_1^2 2e^t dt$`, R`$\int_1^4 2e^t dt$`, R`$\int_1^2 e^t dt$`, R`$\int_1^2 \frac{e^t}{t} dt$`], R`$dt = \frac{dx}{2\sqrt{x}}$, donc $\frac{dx}{\sqrt{x}} = 2dt$, et les bornes deviennent $1$ et $2$.`);
-Q(R`Quelle décomposition de $\frac{1}{x(x+1)}$ est correcte ?`, [R`$\frac{1}{x} - \frac{1}{x+1}$`, R`$\frac{1}{x} + \frac{1}{x+1}$`, R`$\frac{1}{x+1} - \frac{1}{x}$`, R`$\frac{1}{x^2} + \frac{1}{x}$`], R`$\frac{(x+1) - x}{x(x+1)} = \frac{1}{x(x+1)}$.`);
 Q(R`Que vaut $\int_0^1 (3x^2+2x)\,dx$ ?`, [R`$2$`, R`$3$`, R`$1$`, R`$4$`], R`Une primitive est $F(x)=x^3+x^2$. Ainsi $F(1)-F(0)=2$.`);
 Q(R`Avec le changement de variable $u=x^2+1$, que devient $\int_0^1 2x(x^2+1)^2\,dx$ ?`, [R`$\int_1^2 u^2\,du$`, R`$\int_0^1 u^2\,du$`, R`$\int_1^2 2u\,du$`, R`$\int_0^1 2u^2\,du$`], R`On pose $u=x^2+1$, donc $du=2x\,dx$ et les bornes deviennent $1$ et $2$.`);
 Q(R`Par intégration par parties, que vaut $\int_0^1 x e^x\,dx$ ?`, [R`$1$`, R`$e$`, R`$e-1$`, R`$e-2$`], R`Avec $u=x$ et $v'=e^x$, on obtient $[xe^x]_0^1-\int_0^1e^x dx=e-(e-1)=1$.`);
-Q(R`Que vaut $\int_0^{+\infty} e^{-2t} dt$ ?`, [R`$\frac{1}{2}$`, R`$2$`, R`$1$`, R`$+\infty$`], R`$\int_0^A e^{-2t}dt = \frac{1 - e^{-2A}}{2} \to \frac{1}{2}$.`);
 // Intégration par parties
 Q(R`Quelle est une primitive de $x e^{2x}$ ?`, [R`$e^{2x}(\frac{x}{2}-\frac{1}{4})+C$`, R`$\frac{x^2}{2}e^{2x}+C$`, R`$xe^{2x}+C$`, R`$e^{2x}(2x-1)+C$`], R`IPP avec $u=x$ et $v'=e^{2x}$ : $\int xe^{2x}dx=\frac{x e^{2x}}{2}-\frac12\int e^{2x}dx=e^{2x}(x/2-1/4)+C$.`);
 Q(R`Quelle est une primitive de $\ln x$ sur $]0,+\infty[$ ?`, [R`$x\ln x-x+C$`, R`$\frac{(\ln x)^2}{2}+C$`, R`$\frac{1}{x}+C$`, R`$x\ln x+C$`], R`IPP avec $u=\ln x$ et $v'=1$ : $\int\ln x\,dx=x\ln x-\int1\,dx=x\ln x-x+C$.`);
@@ -698,8 +694,6 @@ Q(R`Pour $Q(K,L)=2K^{0,4}L^{0,8}$, quel est le degré d'homogénéité et le typ
 Q(R`Si $f$ est différentiable et homogène de degré $k$, quelle identité d'Euler vérifie-t-elle ?`, [R`$xf_x+yf_y=kf$`, R`$f_x+f_y=k$`, R`$xf_y+yf_x=f$`, R`$f_xf_y=kf$`], R`Le théorème d'Euler pour les fonctions homogènes donne $x\,f_x(x,y)+y\,f_y(x,y)=k f(x,y)$.`);
 // Antécédents et images réciproques
 Q(R`Pour $f:\mathbb{R}^2\to\mathbb{R}$ définie par $f(x,y)=x^2+y^2$, quelle est l'image réciproque du nombre $4$ ?`, [R`Le cercle $x^2+y^2=4$`, R`Le disque $x^2+y^2\leq4$`, R`Les points $(2,0)$ et $(0,2)$ seulement`, R`Le cercle $x^2+y^2=16$`], R`L'image réciproque de $4$ est l'ensemble des couples tels que $f(x,y)=4$, donc $x^2+y^2=4$, le cercle de rayon $2$.`);
-Q(R`Soit $F(x,y)=(2x+y,x-y)$. Quel est l'antécédent du point $(5,1)$ ?`, [R`$(2,1)$`, R`$(1,2)$`, R`$(3,-1)$`, R`$(5,1)$`], R`Il faut résoudre $2x+y=5$ et $x-y=1$. En additionnant, $3x=6$, donc $x=2$ et $y=1$.`);
-Q(R`Soit $F(x,y)=(x^2+y^2,xy)$. Quels sont les antécédents du point $(4,0)$ ?`, [R`$(2,0),(-2,0),(0,2),(0,-2)$`, R`$(2,2),(-2,-2)$`, R`$(1,0),(-1,0),(0,1),(0,-1)$`, R`$(4,0)$ seulement`], R`On résout $x^2+y^2=4$ et $xy=0$. L'un des deux nombres est nul et l'autre vaut $2$ ou $-2$, ce qui donne les quatre antécédents proposés.`);
 
 chapitre = "Chapitre 4 : Optimisation à plusieurs variables";
 Q(R`Quel est le point critique de $f(x,y) = x^2 + y^2 - 4x + 6y$ ?`, [R`$(2,-3)$`, R`$(-2,3)$`, R`$(4,-6)$`, R`$(0,0)$`], R`$2x - 4 = 0$ et $2y + 6 = 0$.`);
