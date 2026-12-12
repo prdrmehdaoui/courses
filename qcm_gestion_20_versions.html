@@ -341,6 +341,209 @@ const BANQUE_QUESTIONS = [
     correct: 0,
     explication: "$\\Pi'(q) = -4q + 80 = 0 \\iff q^* = 20$. Le profit maximal vaut $\\Pi(20) = -2(400) + 1600 - 300 = 500$."
   },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $f(x)=\\sqrt{\\ln x}$ ?",
+    options: ["$[1,+\\infty[$", "$]0,+\\infty[$", "$]1,+\\infty[$", "$[0,+\\infty[$"],
+    correct: 0,
+    explication: "Il faut $x>0$ pour le logarithme et $\\ln x\\geq0$ pour la racine. Cela équivaut à $x\\geq1$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $f(x)=\\ln\\left(\\frac{x-1}{x+2}\\right)$ ?",
+    options: ["$]-\\infty,-2[\\,\\cup\\,]1,+\\infty[$", "$[-2,1]$", "$]-2,1[$", "$\\mathbb{R}\\setminus\\{-2,1\\}$"],
+    correct: 0,
+    explication: "L'argument du logarithme doit être strictement positif : $(x-1)/(x+2)>0$. Le tableau de signes donne $x<-2$ ou $x>1$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le domaine de définition de $f(x)=\\frac{1}{\\sqrt{9-x^2}}$ ?",
+    options: ["$]-3,3[$", "$[-3,3]$", "$]-\\infty,-3[\\cup]3,+\\infty[$", "$[-3,3]$ privé de $0$"],
+    correct: 0,
+    explication: "La racine est au dénominateur, donc $9-x^2$ doit être strictement positif : $-3<x<3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Soit $f(u)=\\ln u$ et $g(x)=x^2-4$. Quelle est la fonction composée $(f\\circ g)(x)$ et son domaine ?",
+    options: ["$\\ln(x^2-4)$, définie pour $x<-2$ ou $x>2$", "$\\ln(x^2)-4$, définie pour $x>0$", "$\\ln(x^2-4)$, définie sur $[-2,2]$", "$\\sqrt{x^2-4}$, définie sur $\\mathbb{R}$"],
+    correct: 0,
+    explication: "$(f\\circ g)(x)=f(g(x))=\\ln(x^2-4)$. Il faut $x^2-4>0$, soit $x<-2$ ou $x>2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la dérivée de la fonction composée $h(x)=\\sqrt{1+3x^2}$ ?",
+    options: ["$\\frac{3x}{\\sqrt{1+3x^2}}$", "$\\frac{6x}{\\sqrt{1+3x^2}}$", "$\\frac{3}{2\\sqrt{1+3x^2}}$", "$\\frac{x}{\\sqrt{1+3x^2}}$"],
+    correct: 0,
+    explication: "Avec $u=1+3x^2$, la règle de chaîne donne $h'=u'/(2\\sqrt u)=6x/(2\\sqrt{1+3x^2})$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quels sont les antécédents de $0$ par $f(x)=x^2-5x+6$ ?",
+    options: ["$2$ et $3$", "$-2$ et $-3$", "$1$ et $6$", "$-1$ et $-6$"],
+    correct: 0,
+    explication: "$x^2-5x+6=(x-2)(x-3)$. L'équation $f(x)=0$ donne donc $x=2$ ou $x=3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est l'antécédent de $3$ par la fonction $f(x)=e^{2x}-1$ ?",
+    options: ["$\\ln 2$", "$\\ln 3$", "$2\\ln 3$", "$\\frac{\\ln 2}{2}$"],
+    correct: 0,
+    explication: "$e^{2x}-1=3$ équivaut à $e^{2x}=4$, donc $2x=\\ln4=2\\ln2$ et $x=\\ln2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quels sont les antécédents de $6$ par $f(x)=(x-1)^2+2$ ?",
+    options: ["$-1$ et $3$", "$1$ et $5$", "$-3$ et $1$", "$2$ uniquement"],
+    correct: 0,
+    explication: "$(x-1)^2+2=6$ équivaut à $(x-1)^2=4$, donc $x-1=\\pm2$ et $x=-1$ ou $x=3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Par la règle de l'Hôpital, que vaut $\\lim_{x\\to0}\\frac{e^{3x}-1}{x}$ ?",
+    options: ["$3$", "$1$", "$0$", "$\\frac13$"],
+    correct: 0,
+    explication: "La forme est $0/0$. Le quotient des dérivées vaut $3e^{3x}$, qui tend vers $3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to0}\\frac{1-\\cos(2x)}{x^2}$ ?",
+    options: ["$2$", "$1$", "$4$", "$0$"],
+    correct: 0,
+    explication: "Deux applications de l'Hôpital donnent d'abord $2\\sin(2x)/(2x)$, puis $4\\cos(2x)/2$, dont la limite vaut $2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to0}\\frac{\\ln(1+x)}{x}$ ?",
+    options: ["$1$", "$0$", "$-1$", "$+\\infty$"],
+    correct: 0,
+    explication: "C'est une forme $0/0$. Par l'Hôpital, le quotient des dérivées est $1/(1+x)$, qui tend vers $1$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to3}\\frac{x^2-9}{x-3}$ ?",
+    options: ["$6$", "$3$", "$0$", "$9$"],
+    correct: 0,
+    explication: "$x^2-9=(x-3)(x+3)$. Pour $x\\ne3$, le quotient vaut $x+3$, dont la limite en $3$ vaut $6$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to2}\\frac{x^3-8}{x-2}$ ?",
+    options: ["$12$", "$4$", "$8$", "$6$"],
+    correct: 0,
+    explication: "$x^3-8=(x-2)(x^2+2x+4)$. Le quotient tend vers $4+4+4=12$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to+\\infty}\\frac{4x^3-2x+1}{2x^3+5x^2-1}$ ?",
+    options: ["$2$", "$0$", "$+\\infty$", "$\\frac12$"],
+    correct: 0,
+    explication: "Les polynômes ont le même degré. La limite est le quotient des coefficients dominants, soit $4/2=2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que vaut $\\lim_{x\\to+\\infty}\\frac{3x+1}{x^2+1}$ ?",
+    options: ["$0$", "$3$", "$+\\infty$", "$1$"],
+    correct: 0,
+    explication: "Le degré du dénominateur est supérieur à celui du numérateur ; la fraction tend donc vers $0$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est la limite de $P(x)=2x^5-3x^2+1$ lorsque $x\\to-\\infty$ ?",
+    options: ["$-\\infty$", "$+\\infty$", "$2$", "$0$"],
+    correct: 0,
+    explication: "Le terme dominant est $2x^5$. Le degré est impair et le coefficient dominant positif, donc $P(x)\\to-\\infty$ quand $x\\to-\\infty$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'image de l'intervalle $[-1,2]$ par la fonction continue $f(x)=x^2$ ?",
+    options: ["$[0,4]$", "$[-1,2]$", "$[0,2]$", "$[1,4]$"],
+    correct: 0,
+    explication: "Sur $[-1,2]$, le minimum de $x^2$ est $0$ en $0$ et le maximum est $4$ en $2$. Par continuité, l'image est $[0,4]$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'image de $[-2,2]$ par $f(x)=x^3-3x$ ?",
+    options: ["$[-2,2]$", "$[-4,4]$", "$[-2,4]$", "$[-1,1]$"],
+    correct: 0,
+    explication: "Les valeurs aux bornes sont $f(-2)=-2$ et $f(2)=2$. Les points critiques $x=\\pm1$ donnent aussi $2$ et $-2$. L'image est donc $[-2,2]$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Que permet de conclure le théorème des valeurs intermédiaires pour $f(x)=x^3+x-1$ sur $[0,1]$ ?",
+    options: ["L'équation $f(x)=0$ possède au moins une solution dans $]0,1[$", "Elle n'a aucune solution", "Elle possède exactement deux solutions", "La solution est nécessairement $x=1/2$"],
+    correct: 0,
+    explication: "$f$ est continue, $f(0)=-1$ et $f(1)=1$. Le TVI garantit au moins un zéro entre $0$ et $1$ ; de plus $f'(x)=3x^2+1>0$, donc ce zéro est unique."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'asymptote verticale de $f(x)=\\frac{2x+1}{x-3}$ ?",
+    options: ["$x=3$", "$y=3$", "$x=-\\frac12$", "$y=2$"],
+    correct: 0,
+    explication: "Le dénominateur s'annule en $x=3$ tandis que le numérateur vaut $7$, non nul. La courbe admet donc l'asymptote verticale $x=3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'asymptote horizontale de $f(x)=\\frac{5x^2-x+1}{2x^2+3}$ à l'infini ?",
+    options: ["$y=\\frac52$", "$y=0$", "$y=2$", "$x=\\frac52$"],
+    correct: 0,
+    explication: "Les degrés du numérateur et du dénominateur sont égaux. La limite à l'infini est le quotient des coefficients dominants, $5/2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle est l'asymptote oblique à l'infini de $f(x)=\\frac{x^2+1}{x-1}$ ?",
+    options: ["$y=x+1$", "$y=x-1$", "$y=x$", "$y=2x+1$"],
+    correct: 0,
+    explication: "La division donne $f(x)=x+1+\\frac{2}{x-1}$. Le dernier terme tend vers $0$, donc l'asymptote est $y=x+1$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Sur quels intervalles $f(x)=x^3-3x^2$ est-elle décroissante ?",
+    options: ["$[0,2]$", "$]-\\infty,0]$", "$[2,+\\infty[$", "$]-\\infty,2]$"],
+    correct: 0,
+    explication: "$f'(x)=3x(x-2)$. Cette dérivée est négative pour $0<x<2$, donc la fonction décroît sur $[0,2]$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Sur quel intervalle la fonction $f(x)=\\ln x$ est-elle croissante ?",
+    options: ["$]0,+\\infty[$", "$]-\\infty,0[$", "$]0,1[$ seulement", "$\\mathbb{R}$"],
+    correct: 0,
+    explication: "$f'(x)=1/x>0$ pour tout $x>0$. La fonction logarithme est donc strictement croissante sur son domaine."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Où la fonction $f(x)=x^4-2x^2$ est-elle concave ?",
+    options: ["$]-\\frac1{\\sqrt3},\\frac1{\\sqrt3}[$", "$]-\\infty,-\\frac1{\\sqrt3}[$ et $]\\frac1{\\sqrt3},+\\infty[$", "$\\mathbb{R}$", "$]0,+\\infty[$"],
+    correct: 0,
+    explication: "$f''(x)=12x^2-4$. Cette dérivée seconde est négative lorsque $x^2<1/3$, donc pour $-1/\\sqrt3<x<1/\\sqrt3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quelle affirmation décrit la convexité de $f(x)=x^2-4x+1$ ?",
+    options: ["$f$ est strictement convexe sur $\\mathbb{R}$", "$f$ est strictement concave sur $\\mathbb{R}$", "$f$ change de convexité en $x=2$", "$f$ n'est ni convexe ni concave"],
+    correct: 0,
+    explication: "$f''(x)=2>0$ pour tout réel, donc $f$ est strictement convexe sur $\\mathbb{R}$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le maximum local de $f(x)=x^3-3x$ ?",
+    options: ["$2$, atteint en $x=-1$", "$-2$, atteint en $x=1$", "$0$, atteint en $x=0$", "$3$, atteint en $x=-1$"],
+    correct: 0,
+    explication: "$f'(x)=3(x^2-1)$ passe de positif à négatif en $x=-1$, donc il y a un maximum local. $f(-1)=2$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le minimum global de $f(x)=x^2-6x+10$ sur $\\mathbb{R}$ ?",
+    options: ["$1$, atteint en $x=3$", "$-1$, atteint en $x=3$", "$10$, atteint en $x=0$", "$0$, atteint en $x=6$"],
+    correct: 0,
+    explication: "$f(x)=(x-3)^2+1$. Le carré étant positif ou nul, le minimum global vaut $1$ en $x=3$."
+  },
+  {
+    chapitre: "Chapitre 1 : Fonction d'une variable réelle",
+    question: "Quel est le maximum global de $f(x)=x^2-2x$ sur $[-1,2]$ ?",
+    options: ["$3$, atteint en $x=-1$", "$-1$, atteint en $x=1$", "$0$, atteint en $x=2$", "$4$, atteint en $x=-1$"],
+    correct: 0,
+    explication: "$f'(x)=2x-2$ s'annule en $1$ ; on compare $f(-1)=3$, $f(1)=-1$ et $f(2)=0$. Le maximum global est $3$."
+  },
 
   {
     chapitre: "Chapitre 2 : Intégration",
@@ -412,8 +615,128 @@ const BANQUE_QUESTIONS = [
     correct: 0,
     explication: "Avec $t = 2x + 1$, $I_5 = \\int_1^3 \\frac{1}{2}t^{-2} dt = [-\\frac{1}{2t}]_1^3 = -\\frac{1}{6} + \\frac{1}{2} = \\frac{1}{3}$."
   },
-
   {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $3x^2-4x+2$ ?",
+    options: ["$x^3-2x^2+2x+C$", "$6x-4+C$", "$x^3-4x^2+2x+C$", "$3x^3-2x^2+2x+C$"],
+    correct: 0,
+    explication: "On intègre terme à terme : $\\int3x^2dx=x^3$, $\\int-4x dx=-2x^2$ et $\\int2dx=2x$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $e^{4x}$ ?",
+    options: ["$\\frac14e^{4x}+C$", "$4e^{4x}+C$", "$e^{4x}+C$", "$\\frac14e^{x}+C$"],
+    correct: 0,
+    explication: "Comme $(e^{4x})'=4e^{4x}$, une primitive est $e^{4x}/4+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $\\cos(5x)$ ?",
+    options: ["$\\frac15\\sin(5x)+C$", "$5\\sin(5x)+C$", "$-\\frac15\\sin(5x)+C$", "$\\sin(5x)+C$"],
+    correct: 0,
+    explication: "La dérivée de $\\sin(5x)$ est $5\\cos(5x)$ ; il faut donc multiplier par $1/5$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $\\frac{1}{x^2+1}$ sur $\\mathbb{R}$ ?",
+    options: ["$\\arctan x+C$", "$\\ln(x^2+1)+C$", "$\\frac{1}{x}+C$", "$\\arcsin x+C$"],
+    correct: 0,
+    explication: "On utilise la primitive usuelle $\\int\\frac{1}{1+x^2}dx=\\arctan x+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $\\frac{x}{x^2+4}$ ?",
+    options: ["$\\frac12\\ln(x^2+4)+C$", "$\\ln(x^2+4)+C$", "$\\frac{1}{x^2+4}+C$", "$2\\ln(x^2+4)+C$"],
+    correct: 0,
+    explication: "Le dénominateur $u=x^2+4$ a pour dérivée $u'=2x$. Ainsi l'intégrande vaut $\\frac12u'/u$, d'où la primitive indiquée."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par intégration par parties, quelle est une primitive de $xe^{2x}$ ?",
+    options: ["$e^{2x}(\\frac{x}{2}-\\frac14)+C$", "$\\frac{x^2}{2}e^{2x}+C$", "$xe^{2x}+C$", "$e^{2x}(2x-1)+C$"],
+    correct: 0,
+    explication: "Avec $u=x$ et $v'=e^{2x}$, $v=e^{2x}/2$. Alors $\\int xe^{2x}dx=xe^{2x}/2-\\int e^{2x}/2dx=e^{2x}(x/2-1/4)+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Par intégration par parties, quelle est une primitive de $x\\ln x$ sur $]0,+\\infty[$ ?",
+    options: ["$\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}+C$", "$\\frac{x^2}{2}\\ln x+C$", "$x\\ln x-x+C$", "$\\frac{x^2}{2}\\ln x-\\frac{x^2}{2}+C$"],
+    correct: 0,
+    explication: "Posons $u=\\ln x$ et $v'=x$. Alors $\\int x\\ln x dx=\\frac{x^2}{2}\\ln x-\\int\\frac{x}{2}dx=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^1 x\\ln(1+x)\\,dx$ par intégration par parties ?",
+    options: ["$\\frac14$", "$\\frac12$", "$\\ln2$", "$\\frac12\\ln2$"],
+    correct: 0,
+    explication: "IPP avec $u=\\ln(1+x)$ et $v'=x$ : $I=\\frac12\\ln2-\\frac12\\int_0^1\\frac{x^2}{1+x}dx$. Or $x^2/(1+x)=x-1+1/(1+x)$ ; on obtient $I=1/4$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^{\\pi}x\\sin x\\,dx$ ?",
+    options: ["$\\pi$", "$-\\pi$", "$2$", "$0$"],
+    correct: 0,
+    explication: "Avec $u=x$ et $v' =\\sin x$, une primitive par IPP est $-x\\cos x+\\sin x$. Aux bornes $0$ et $\\pi$, la différence vaut $\\pi$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $x^2e^x$ ?",
+    options: ["$e^x(x^2-2x+2)+C$", "$e^x(x^2+2x+2)+C$", "$x^2e^x+C$", "$e^x(x^2-2)+C$"],
+    correct: 0,
+    explication: "Deux IPP successives donnent $\\int x^2e^x dx=x^2e^x-2\\int xe^x dx=e^x(x^2-2x+2)+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $(3x+1)^4$ ?",
+    options: ["$\\frac{(3x+1)^5}{15}+C$", "$\\frac{(3x+1)^5}{5}+C$", "$\\frac{(3x+1)^5}{3}+C$", "$4(3x+1)^3+C$"],
+    correct: 0,
+    explication: "Avec $t=3x+1$, $dt=3dx$. Donc $\\int(3x+1)^4dx=\\frac13\\int t^4dt=t^5/15+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $x\\sqrt{x^2+1}$ ?",
+    options: ["$\\frac13(x^2+1)^{3/2}+C$", "$\\frac23(x^2+1)^{3/2}+C$", "$\\frac12\\sqrt{x^2+1}+C$", "$x^2\\sqrt{x^2+1}+C$"],
+    correct: 0,
+    explication: "Posons $t=x^2+1$, donc $dt=2x dx$. L'intégrale devient $\\frac12\\int t^{1/2}dt=\\frac13t^{3/2}+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^1 4x(x^2+1)^2dx$ par changement de variable ?",
+    options: ["$\\frac{14}{3}$", "$7$", "$\\frac{8}{3}$", "$5$"],
+    correct: 0,
+    explication: "Avec $t=x^2+1$, $dt=2x dx$ et $4x dx=2dt$. Les bornes deviennent $1$ et $2$, donc l'intégrale vaut $2[t^3/3]_1^2=14/3$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^{\\pi/2}e^{\\sin x}\\cos x\\,dx$ ?",
+    options: ["$e-1$", "$e$", "$1$", "$e+1$"],
+    correct: 0,
+    explication: "Posons $t=\\sin x$, $dt=\\cos xdx$. Les bornes deviennent $0$ et $1$, donc l'intégrale est $\\int_0^1e^t dt=e-1$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Quelle est une primitive de $\\frac{e^{\\sqrt{x}}}{\\sqrt{x}}$ pour $x>0$ ?",
+    options: ["$2e^{\\sqrt{x}}+C$", "$e^{\\sqrt{x}}+C$", "$\\frac12e^{\\sqrt{x}}+C$", "$\\sqrt{x}e^{\\sqrt{x}}+C$"],
+    correct: 0,
+    explication: "Avec $t=\\sqrt{x}$, $dx=2t dt$. L'intégrale devient $2\\int e^t dt=2e^t+C=2e^{\\sqrt{x}}+C$."
+  },
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^2\\frac{2x}{x^2+1}dx$ ?",
+    options: ["$\\ln5$", "$\\ln2$", "$2\\ln5$", "$5$"],
+    correct: 0,
+    explication: "Avec $t=x^2+1$, $dt=2x dx$ et les bornes deviennent $1$ et $5$. L'intégrale vaut $[\\ln t]_1^5=\\ln5$."
+  },
+  
+  {
+    chapitre: "Chapitre 2 : Intégration",
+    question: "Que vaut $\\int_0^1\\frac{x}{x^2+1}dx$ ?",
+    options: ["$\\frac12\\ln2$", "$\\ln2$", "$2\\ln2$", "$\\frac12$"],
+    correct: 0,
+    explication: "En posant $t=x^2+1$, $dt=2x dx$. L'intégrale devient $\\frac12[\\ln t]_1^2=\\frac12\\ln2$."
+  },
+
+ {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Quel est le domaine de définition de $f(x,y) = \\sqrt{4 - x^2 - y^2}$ ?",
     options: ["Le disque fermé de centre $O(0,0)$ et de rayon $2$", "Le disque ouvert de centre $O(0,0)$ et de rayon $2$", "Le cercle de centre $O(0,0)$ et de rayon $4$", "Tout le plan $\\mathbb{R}^2$"],
@@ -483,8 +806,169 @@ const BANQUE_QUESTIONS = [
     correct: 0,
     explication: "Pour $\\lambda = \\frac{1}{2}$, on obtient $(x,y) = (3,4)$ avec $\\det(H_B) = 100 > 0$, ce qui donne le maximum $f(3,4) = 25$."
   },
-
   {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=x^2y+3xy^2$, quelle est la dérivée partielle $f_y(x,y)$ ?",
+    options: ["$x^2+6xy$", "$2xy+3y^2$", "$2x+6y$", "$x^2+3xy$"],
+    correct: 0,
+    explication: "En dérivant par rapport à $y$ et en considérant $x$ comme une constante, on obtient $f_y=x^2+6xy$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le gradient de $f(x,y)=x^2+xy+2y^2$ au point $(1,2)$ ?",
+    options: ["$(4,9)$", "$(9,4)$", "$(2,4)$", "$(3,8)$"],
+    correct: 0,
+    explication: "$f_x=2x+y$ et $f_y=x+4y$. En $(1,2)$, le gradient vaut $(4,9)$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=e^{xy}$, quelles sont les dérivées partielles ?",
+    options: ["$f_x=ye^{xy}$ et $f_y=xe^{xy}$", "$f_x=xe^{xy}$ et $f_y=ye^{xy}$", "$f_x=f_y=e^{xy}$", "$f_x=ye^x$ et $f_y=xe^y$"],
+    correct: 0,
+    explication: "La règle de chaîne donne $f_x=e^{xy}\cdot y$ et $f_y=e^{xy}\cdot x$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quelle est la matrice hessienne de $f(x,y)=x^3+xy^2+y^3$ ?",
+    options: ["$\\begin{pmatrix}6x&2y\\2y&2x+6y\\end{pmatrix}$", "$\\begin{pmatrix}3x^2&2xy\\2xy&3y^2\\end{pmatrix}$", "$\\begin{pmatrix}6x&0\\0&6y\\end{pmatrix}$", "$\\begin{pmatrix}3x&2y\\2y&3y\\end{pmatrix}$"],
+    correct: 0,
+    explication: "$f_{xx}=6x$, $f_{xy}=f_{yx}=2y$ et $f_{yy}=2x+6y$. Ces dérivées secondes forment la matrice indiquée."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour $f(x,y)=x^2y+xy^2$, quelle est la matrice hessienne au point $(1,2)$ ?",
+    options: ["$\\begin{pmatrix}4&6\\6&2\\end{pmatrix}$", "$\\begin{pmatrix}4&2\\6&6\\end{pmatrix}$", "$\\begin{pmatrix}2&6\\6&4\\end{pmatrix}$", "$\\begin{pmatrix}4&3\\3&2\\end{pmatrix}$"],
+    correct: 0,
+    explication: "$f_{xx}=2y$, $f_{xy}=f_{yx}=2x+2y$ et $f_{yy}=2x$. En $(1,2)$, cela donne $\\begin{pmatrix}4&6\\6&2\\end{pmatrix}$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le degré d'homogénéité de $f(x,y)=2x^3y^2-x^2y^3$ ?",
+    options: ["$5$", "$6$", "$3$", "La fonction n'est pas homogène"],
+    correct: 0,
+    explication: "Les deux monômes sont de degré total $5$ : $3+2=5$ et $2+3=5$. La fonction est homogène de degré $5$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "La fonction $f(x,y)=\\frac{x^2}{x^2+y^2}$, définie hors de l'origine, est homogène de quel degré ?",
+    options: ["$0$", "$1$", "$2$", "Elle n'est pas homogène"],
+    correct: 0,
+    explication: "Pour $t\\ne0$, $f(tx,ty)=t^2x^2/[t^2(x^2+y^2)]=f(x,y)$. Le degré d'homogénéité est $0$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Si $f$ est différentiable et homogène de degré $k$, quelle relation d'Euler vérifie-t-elle ?",
+    options: ["$xf_x+yf_y=kf$", "$f_x+f_y=k$", "$xf_y+yf_x=f$", "$f_xf_y=kf$"],
+    correct: 0,
+    explication: "Le théorème d'Euler pour une fonction homogène donne $x f_x(x,y)+y f_y(x,y)=k f(x,y)$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le point critique de $f(x,y)=x^2+y^2-4x+6y$ ?",
+    options: ["$(2,-3)$", "$(-2,3)$", "$(4,-6)$", "$(0,0)$"],
+    correct: 0,
+    explication: "$f_x=2x-4=0$ donne $x=2$ et $f_y=2y+6=0$ donne $y=-3$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quelle est la nature du point critique $(1,1)$ de $f(x,y)=x^2+xy+y^2-3x-3y$ ?",
+    options: ["Minimum global strict", "Maximum global strict", "Point selle", "Le point n'est pas critique"],
+    correct: 0,
+    explication: "Le gradient s'annule en $(1,1)$. La hessienne $\\begin{pmatrix}2&1\\1&2\\end{pmatrix}$ est définie positive, donc il s'agit d'un minimum strict, global pour cette fonction quadratique."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le maximum global de $f(x,y)=-x^2-2y^2+4x+8y$ sur $\\mathbb{R}^2$ ?",
+    options: ["$12$, atteint en $(2,2)$", "$-12$, atteint en $(2,2)$", "$10$, atteint en $(4,4)$", "Il n'existe pas de maximum"],
+    correct: 0,
+    explication: "Le gradient s'annule en $(2,2)$ et la hessienne diagonale $\\mathrm{diag}(-2,-4)$ est définie négative. La fonction est strictement concave et $f(2,2)=12$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quelle est la nature du point critique $(0,0)$ de $f(x,y)=x^2-y^2$ ?",
+    options: ["Point selle", "Minimum local strict", "Maximum local strict", "Le point n'est pas critique"],
+    correct: 0,
+    explication: "Le gradient s'annule à l'origine et la hessienne $\\begin{pmatrix}2&0\\0&-2\\end{pmatrix}$ est indéfinie ; l'origine est un point selle."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Au point critique d'une fonction de deux variables, si $\\det H_f<0$, quelle est la nature du point ?",
+    options: ["Point selle", "Minimum local strict", "Maximum local strict", "Le test est nécessairement indécis"],
+    correct: 0,
+    explication: "Un déterminant hessien négatif signifie que la hessienne est indéfinie ; la fonction varie dans les deux sens près du point critique, qui est donc un point selle."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Par substitution, quel est le maximum de $xy$ sous $x+y=12$, avec $x,y\\ge0$ ?",
+    options: ["$36$, atteint en $(6,6)$", "$24$, atteint en $(4,8)$", "$72$, atteint en $(6,6)$", "$12$, atteint en $(0,12)$"],
+    correct: 0,
+    explication: "En posant $y=12-x$, on maximise $h(x)=x(12-x)=12x-x^2$. Son sommet est en $x=6$, donc $y=6$ et le produit maximal vaut $36$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Par substitution, quel est le minimum de $x^2+y^2$ sous $x+2y=6$ ?",
+    options: ["$\\frac{36}{5}$, atteint en $(\\frac65,\\frac{12}{5})$", "$6$, atteint en $(2,2)$", "$12$, atteint en $(0,3)$", "$36$, atteint en $(6,0)$"],
+    correct: 0,
+    explication: "On remplace $x$ par $6-2y$. La fonction réduite $(6-2y)^2+y^2=5y^2-24y+36$ est minimale en $y=12/5$, donc $x=6/5$ ; la valeur est $36/5$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "En maximisant $xy$ sous $2x+y=10$ par Lagrange, quel est le point optimal ?",
+    options: ["$(\\frac52,5)$", "$(5,0)$", "$(2,6)$", "$(0,10)$"],
+    correct: 0,
+    explication: "Avec $\\mathcal{L}=xy-\\lambda(2x+y-10)$, les conditions donnent $y=2\\lambda$ et $x=\\lambda$, donc $y=2x$. La contrainte donne $4x=10$, d'où $(x,y)=(5/2,5)$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel est le maximum de $3x+4y$ sous $x^2+y^2=25$ par la méthode de Lagrange ?",
+    options: ["$25$, atteint en $(3,4)$", "$-25$, atteint en $(-3,-4)$", "$24$, atteint en $(4,3)$", "$15$, atteint en $(5,0)$"],
+    correct: 0,
+    explication: "Les conditions de Lagrange donnent $(3,4)=2\\lambda(x,y)$ ; avec la contrainte, le point maximal est $(3,4)$ et la valeur $3\\cdot3+4\\cdot4=25$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour optimiser $f(x,y)$ sous $g(x,y)=0$ par la méthode de Lagrange, quel système faut-il résoudre ?",
+    options: ["$\\nabla f=\\lambda\\nabla g$ et $g(x,y)=0$", "$\\nabla f=(0,0)$ et $f(x,y)=0$", "$f_x=f_y=\\lambda$ sans la contrainte", "$\\nabla g=(0,0)$ et $f=\\lambda$"],
+    correct: 0,
+    explication: "On introduit $\\mathcal{L}=f-\\lambda g$ puis on résout $f_x=\\lambda g_x$, $f_y=\\lambda g_y$ et l'équation de contrainte $g=0$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quelle est la forme de la hessienne bordée pour une contrainte $g(x,y)=0$ et $\\mathcal{L}=f-\\lambda g$ ?",
+    options: ["$\\begin{pmatrix}0&g_x&g_y\\\\g_x&\\mathcal{L}_{xx}&\\mathcal{L}_{xy}\\\\g_y&\\mathcal{L}_{yx}&\\mathcal{L}_{yy}\\end{pmatrix}$", "$\\begin{pmatrix}\\mathcal{L}_{xx}&\\mathcal{L}_{xy}\\\\\\mathcal{L}_{yx}&\\mathcal{L}_{yy}\\end{pmatrix}$", "$\\begin{pmatrix}0&f_x&f_y\\\\f_x&0&0\\\\f_y&0&0\\end{pmatrix}$", "$\\begin{pmatrix}g_x&g_y\\\\\\mathcal{L}_{xx}&\\mathcal{L}_{yy}\\end{pmatrix}$"],
+    correct: 0,
+    explication: "La première ligne et la première colonne contiennent les dérivées de la contrainte ; le bloc inférieur droit est la hessienne de la lagrangienne."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour minimiser $x^2+y^2$ sous $x+y=4$, que vaut le déterminant de la hessienne bordée au point $(2,2)$ ?",
+    options: ["$-4$", "$4$", "$2$", "$0$"],
+    correct: 0,
+    explication: "La hessienne de $\\mathcal{L}$ est $\\begin{pmatrix}2&0\\0&2\\end{pmatrix}$ et $\\nabla g=(1,1)$. Le déterminant de $\\begin{pmatrix}0&1&1\\1&2&0\\1&0&2\\end{pmatrix}$ vaut $-4$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Pour maximiser $xy$ sous $x+y=10$, que vaut le déterminant de la hessienne bordée au point $(5,5)$ ?",
+    options: ["$2$", "$-2$", "$0$", "$-4$"],
+    correct: 0,
+    explication: "La hessienne de $\\mathcal{L}=xy-\\lambda(x+y-10)$ est $\\begin{pmatrix}0&1\\1&0\\end{pmatrix}$. Avec $\\nabla g=(1,1)$, le déterminant bordé vaut $2$."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Avec une contrainte régulière unique en deux variables et $\\mathcal{L}=f-\\lambda g$, comment interpréter le signe du déterminant bordé ?",
+    options: ["Négatif : minimum contraint ; positif : maximum contraint", "Négatif : maximum contraint ; positif : minimum contraint", "Négatif : point selle ; positif : aucun optimum", "Le signe ne permet jamais de conclure"],
+    correct: 0,
+    explication: "Dans ce cadre, le déterminant bordé est l'opposé de la courbure de la lagrangienne dans la direction tangente à la contrainte : il est négatif au minimum strict et positif au maximum strict."
+  },
+  {
+    chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
+    question: "Quel point donne le même maximum de $xy$ sous $x+y=12$, par substitution ou par Lagrange ?",
+    options: ["$(6,6)$, avec valeur $36$", "$(4,8)$, avec valeur $32$", "$(12,0)$, avec valeur $0$", "$(3,9)$, avec valeur $27$"],
+    correct: 0,
+    explication: "La substitution réduit le problème à $x(12-x)$, dont le maximum est en $x=6$. Lagrange donne $x=y$ ; avec la contrainte, on obtient aussi $(6,6)$ et la valeur $36$."
+  },
+
+ {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
     question: "Si $A$ est une matrice de dimension $2 \\times 3$, quelle est la dimension de sa transposée $A^T$ ?",
     options: ["$3 \\times 2$", "$2 \\times 3$", "$2 \\times 2$", "$3 \\times 3$"],
@@ -546,7 +1030,161 @@ const BANQUE_QUESTIONS = [
     options: ["$\\begin{pmatrix} 3 & -1 \\\\ -2 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 3 & 1 \\\\ 2 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -1 \\\\ -2 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} -3 & 1 \\\\ 2 & -1 \\end{pmatrix}$"],
     correct: 0,
     explication: "On a $\\det(A) = 3 - 2 = 1$, donc $A^{-1} = \\frac{1}{1}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} 3 & -1 \\\\ -2 & 1 \\end{pmatrix}$."
+  },  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Soient $A=\\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix}$ et $B=\\begin{pmatrix}2&0\\\\1&4\\end{pmatrix}$. Quel est le produit $AB$ ?",
+    options: ["$\\begin{pmatrix}4&8\\\\1&12\\end{pmatrix}$", "$\\begin{pmatrix}4&8\\\\-1&12\\end{pmatrix}$", "$\\begin{pmatrix}2&8\\\\1&12\\end{pmatrix}$", "$\\begin{pmatrix}4&4\\\\1&12\\end{pmatrix}$"],
+    correct: 0,
+    explication: "On calcule chaque entrée par produit ligne-colonne : $AB=\\begin{pmatrix}1\\cdot2+2\\cdot1&1\\cdot0+2\\cdot4\\\\-1\\cdot2+3\\cdot1&-1\\cdot0+3\\cdot4\\end{pmatrix}=\\begin{pmatrix}4&8\\\\1&12\\end{pmatrix}$."
   },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ est de dimension $2\\times3$ et $B$ de dimension $2\\times2$, lequel des produits est défini ?",
+    options: ["$BA$ seulement", "$AB$ seulement", "$AB$ et $BA$", "Aucun des deux"],
+    correct: 0,
+    explication: "$AB$ n'est pas défini car les $3$ colonnes de $A$ ne correspondent pas aux $2$ lignes de $B$. En revanche, $BA$ est défini et est de dimension $2\\times3$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la transposée de $A=\\begin{pmatrix}1&2&3\\\\4&5&6\\end{pmatrix}$ ?",
+    options: ["$\\begin{pmatrix}1&4\\\\2&5\\\\3&6\\end{pmatrix}$", "$\\begin{pmatrix}1&2\\\\4&5\\\\3&6\\end{pmatrix}$", "$\\begin{pmatrix}1&2&3\\\\4&5&6\\end{pmatrix}$", "$\\begin{pmatrix}6&5&4\\\\3&2&1\\end{pmatrix}$"],
+    correct: 0,
+    explication: "La transposition échange lignes et colonnes : la première ligne $(1,2,3)$ devient la première colonne, et la seconde ligne $(4,5,6)$ devient la seconde colonne."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle propriété vérifie la transposée d'une somme de matrices de même dimension ?",
+    options: ["$(A+B)^T=A^T+B^T$", "$(A+B)^T=A^T-B^T$", "$(A+B)^T=B^TA^T$", "$(A+B)^T=AB$"],
+    correct: 0,
+    explication: "La transposition est linéaire : elle transforme la somme en somme des transposées, sans changer l'ordre des termes."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la transposée d'un produit matriciel $AB$ ?",
+    options: ["$(AB)^T=B^TA^T$", "$(AB)^T=A^TB^T$", "$(AB)^T=AB$", "$(AB)^T=A^T+B^T$"],
+    correct: 0,
+    explication: "La transposée d'un produit inverse l'ordre des facteurs : on transpose d'abord le second facteur, puis le premier."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Que vaut $(A^T)^T$ pour toute matrice $A$ ?",
+    options: ["$A$", "$A^T$", "$-A$", "$I$"],
+    correct: 0,
+    explication: "Transposer deux fois rétablit la disposition initiale des lignes et des colonnes ; ainsi $(A^T)^T=A$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "La matrice $M=\\begin{pmatrix}2&-1\\\\-1&3\\end{pmatrix}$ est :",
+    options: ["Symétrique", "Antisymétrique", "Ni symétrique ni antisymétrique", "Non carrée"],
+    correct: 0,
+    explication: "$M^T=M$ car les éléments hors diagonale sont égaux. C'est donc une matrice symétrique."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la définition d'une matrice antisymétrique (ou skew-symmetric) ?",
+    options: ["$M^T=-M$", "$M^T=M$", "$M^2=I$", "$\\det(M)=-1$"],
+    correct: 0,
+    explication: "Par définition, une matrice carrée $M$ est antisymétrique si sa transposée est l'opposée de la matrice : $M^T=-M$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle propriété doivent vérifier les éléments diagonaux d'une matrice antisymétrique réelle ?",
+    options: ["Ils sont tous nuls", "Ils sont tous égaux à $1$", "Ils sont tous positifs", "Ils peuvent être quelconques"],
+    correct: 0,
+    explication: "Sur la diagonale, la condition $M^T=-M$ impose $m_{ii}=-m_{ii}$, donc $m_{ii}=0$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Comment décomposer une matrice carrée réelle $M$ en une partie symétrique et une partie antisymétrique ?",
+    options: ["$M=\\frac{M+M^T}{2}+\\frac{M-M^T}{2}$", "$M=\\frac{M+M^T}{2}-M^T$", "$M=M^T+(M-M^T)$", "$M=\\frac{M^T-M}{2}$"],
+    correct: 0,
+    explication: "$S=(M+M^T)/2$ est symétrique et $K=(M-M^T)/2$ est antisymétrique ; leur somme vaut $M$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel est le déterminant de $A=\\begin{pmatrix}1&2&0\\\\0&3&1\\\\2&1&1\\end{pmatrix}$ ?",
+    options: ["$6$", "$-6$", "$4$", "$0$"],
+    correct: 0,
+    explication: "Par développement sur la première ligne : $\\det(A)=1(3\\cdot1-1\\cdot1)-2(0\\cdot1-1\\cdot2)=2+4=6$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel est le déterminant de $A=\\begin{pmatrix}2&1&0\\\\1&2&1\\\\0&1&2\\end{pmatrix}$ ?",
+    options: ["$4$", "$6$", "$0$", "$8$"],
+    correct: 0,
+    explication: "En développant selon la première ligne, $\\det(A)=2(4-1)-1(2)=6-2=4$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel effet l'échange de deux lignes d'une matrice carrée a-t-il sur son déterminant ?",
+    options: ["Il change de signe", "Il ne change pas", "Il devient toujours nul", "Il est multiplié par $2$"],
+    correct: 0,
+    explication: "L'échange de deux lignes (ou de deux colonnes) multiplie le déterminant par $-1$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle est la condition pour que la méthode de Cramer donne une solution unique à $AX=b$ ?",
+    options: ["$\\det(A)\\ne0$", "$\\det(A)=0$", "$A^T=A$", "$b=0$"],
+    correct: 0,
+    explication: "Pour une matrice carrée, le système possède une solution unique si et seulement si $A$ est inversible, c'est-à-dire $\\det(A)\\ne0$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Par la règle de Cramer, quelle est la solution du système $\\begin{cases}x+y+z=6\\\\2x-y+z=3\\\\x+2y-z=2\\end{cases}$ ?",
+    options: ["$(x,y,z)=(1,2,3)$", "$(x,y,z)=(2,1,3)$", "$(x,y,z)=(1,3,2)$", "$(x,y,z)=(3,2,1)$"],
+    correct: 0,
+    explication: "Le déterminant de la matrice des coefficients vaut $7$. Les déterminants de Cramer sont $D_x=7$, $D_y=14$ et $D_z=21$, donc $x=D_x/D=1$, $y=2$ et $z=3$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quel principe permet de résoudre $AX=b$ par la méthode de la matrice inverse ?",
+    options: ["Si $A$ est inversible, $X=A^{-1}b$", "$X=Ab$", "$X=b^{-1}A$", "$X=A^Tb$"],
+    correct: 0,
+    explication: "En multipliant $AX=b$ à gauche par $A^{-1}$, on obtient $X=A^{-1}b$, à condition que $A$ soit carrée et inversible."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Résoudre par la méthode de l'inverse $\\begin{cases}x+y=3\\\\y+z=5\\\\x+z=4\\end{cases}$. Quelle est la solution ?",
+    options: ["$(1,2,3)$", "$(2,1,3)$", "$(1,3,2)$", "$(3,2,1)$"],
+    correct: 0,
+    explication: "Ici $A=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{pmatrix}$ et $A^{-1}=\\frac12\\begin{pmatrix}1&-1&1\\\\1&1&-1\\\\-1&1&1\\end{pmatrix}$. Ainsi $X=A^{-1}(3,5,4)^T=(1,2,3)^T$."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle propriété vérifie la somme de matrices de même dimension ?",
+    options: ["$A+B=B+A$ et $(A+B)+C=A+(B+C)$", "$AB=BA$ toujours", "$A+B=AB$", "$A+B$ n'est jamais définie"],
+    correct: 0,
+    explication: "L'addition matricielle est commutative et associative, sous réserve que les matrices aient les mêmes dimensions."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Le produit matriciel est associatif lorsque les dimensions permettent les produits. Quelle égalité est correcte ?",
+    options: ["$(AB)C=A(BC)$", "$AB=BA$", "$A(BC)=(AB)C^T$", "$A+B=AB$"],
+    correct: 0,
+    explication: "Le produit matriciel est associatif : on peut changer le groupement des facteurs sans modifier leur ordre. Il n'est pas commutatif en général."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle propriété de distributivité est vérifiée par le produit matriciel ?",
+    options: ["$A(B+C)=AB+AC$", "$A(B+C)=AB+C$", "$A(B+C)=BA+CA$", "$A(B+C)=A+B+C$"],
+    correct: 0,
+    explication: "Le produit matriciel est distributif par rapport à l'addition, à gauche comme à droite, lorsque les dimensions sont compatibles."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Si $A$ et $B$ sont symétriques, leur produit $AB$ est-il nécessairement symétrique ?",
+    options: ["Non, pas nécessairement ; $AB$ est symétrique si $A$ et $B$ commutent", "Oui, le produit de deux matrices symétriques est toujours symétrique", "Non, $AB$ n'est jamais symétrique", "Oui, si $A$ et $B$ sont inversibles"],
+    correct: 0,
+    explication: "$(AB)^T=B^TA^T=BA$. Si $A$ et $B$ sont symétriques, alors $(AB)^T=BA$, qui égale $AB$ seulement si elles commutent."
+  },
+  {
+    chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
+    question: "Quelle propriété relie le déterminant d'une matrice carrée à celui de sa transposée ?",
+    options: ["$\\det(A^T)=\\det(A)$", "$\\det(A^T)=-\\det(A)$", "$\\det(A^T)=\\det(A)^2$", "$\\det(A^T)=0$"],
+    correct: 0,
+    explication: "La transposition ne modifie pas le déterminant : $\\det(A^T)=\\det(A)$."
+  },
+
   {
     chapitre: "Chapitre 4 : Calcul matriciel et systèmes linéaires",
     question: "Dans la méthode de Cramer, si le déterminant principal vaut $\\Delta = 7$ et $\\Delta_y = 14$, quelle est la valeur de l'inconnue $y$ ?",
@@ -1120,7 +1758,7 @@ function validerQCM() {
     if (score >= 16) {
 
         mentionEl.textContent =
-            "Excellent travail ! Vous maîtrisez très bien le programme de Gestion S1.";
+            "Excellent travail ! Vous maîtrisez très bien le programme du module.";
 
     } else if (score >= 10) {
 
@@ -1130,7 +1768,7 @@ function validerQCM() {
     } else {
 
         mentionEl.textContent =
-            "Note insuffisante. Révisez les corrigés des TD et relancez un nouveau tirage.";
+            "Note insuffisante. Révisez le cours et les corrigés des TD et relancez un nouveau tirage.";
 
     }
 
