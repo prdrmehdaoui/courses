@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Espace de ressources pédagogiques - Pr. Mohamed MEHDAOUI  </title>
+<title>Pr. Mohamed MEHDAOUI – Espace de ressources pédagogiques</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -780,6 +780,137 @@ footer .top-link:hover {
 }
 
 </style>
+
+<style>
+/* Barre supérieure : n'altère pas l'en-tête académique existant */
+.utility-bar {
+  position: relative;
+  z-index: 20;
+  background: #102b43;
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(201,156,69,.45);
+  font-family: 'DM Sans', sans-serif;
+}
+.utility-inner {
+  max-width: 1100px;
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.utility-label {
+  color: #e8d3a4;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.utility-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; }
+.utility-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:7px 12px; border:1px solid rgba(255,255,255,.2);
+  border-radius:20px; background:rgba(255,255,255,.08); color:#fff;
+  font:600 .78rem 'DM Sans',sans-serif; cursor:pointer; transition:.2s;
+}
+.utility-button:hover, .utility-button:focus-visible {
+  background:#c99c45; color:#102b43; border-color:#c99c45; outline:none;
+}
+.utility-button:focus-visible { box-shadow:0 0 0 3px rgba(201,156,69,.35); }
+
+/* Fenêtres À propos et Confidentialité */
+.site-modal { display:none; position:fixed; inset:0; z-index:1000; padding:22px; align-items:center; justify-content:center; }
+.site-modal.is-open { display:flex; }
+.modal-backdrop { position:absolute; inset:0; background:rgba(8,20,34,.72); backdrop-filter:blur(3px); }
+.modal-panel {
+  position:relative; z-index:1; width:min(100%,620px); max-height:min(86vh,850px);
+  overflow:auto; padding:30px; border-radius:17px; background:#fff; color:#34465a;
+  border:1px solid #e1e8ef; box-shadow:0 22px 70px rgba(0,0,0,.28);
+}
+.modal-panel-wide { width:min(100%,760px); }
+.modal-panel h2 { margin:5px 38px 15px 0; color:#173653; font-family:'Playfair Display',serif; font-size:1.55rem; }
+.modal-panel h3 { margin:20px 0 6px; color:#173653; font-size:1rem; }
+.modal-panel p { margin:9px 0; font-size:.91rem; line-height:1.75; }
+.modal-eyebrow { color:#a17a32; font-size:.7rem; font-weight:800; letter-spacing:.13em; }
+.modal-close {
+  position:absolute; top:13px; right:15px; width:36px; height:36px;
+  border:0; border-radius:50%; background:#edf2f7; color:#173653;
+  font-size:1.5rem; line-height:1; cursor:pointer;
+}
+.modal-close:hover { background:#c99c45; color:#102b43; }
+.modal-signature { margin-top:18px; padding:14px 16px; border-left:4px solid #c99c45; background:#f3f6fa; font-size:.86rem; line-height:1.7; }
+.privacy-updated, .privacy-note { color:#718096; font-size:.8rem !important; }
+body.modal-open { overflow:hidden; }
+
+/* Thème sombre : seules les couleurs changent, la structure reste identique */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --background:#111b28;
+  --text:#dce5ef;
+  --muted:#a8b6c7;
+  --border:#344457;
+  --navy:#d9e7f5;
+  --blue:#76b9e3;
+  --green:#65c6ad;
+  --gold:#d8b66b;
+}
+html[data-theme="dark"] body { background:var(--background); color:var(--text); }
+html[data-theme="dark"] .navigation-filieres,
+html[data-theme="dark"] .actualites,
+html[data-theme="dark"] section.cours,
+html[data-theme="dark"] .projet-card {
+  background:#1b2939; border-color:#344457; color:var(--text);
+}
+html[data-theme="dark"] .navigation-filieres h2,
+html[data-theme="dark"] .actualites h2,
+html[data-theme="dark"] .section-title h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .projets-heading h2,
+html[data-theme="dark"] .projet-card h3 { color:#e5edf6; }
+html[data-theme="dark"] .filieres-links a,
+html[data-theme="dark"] li a {
+  background:#24364a; border-color:#40546a; color:#b9dcf4;
+}
+html[data-theme="dark"] .filieres-links a:hover,
+html[data-theme="dark"] li a:hover { background:#315a78; color:#fff; }
+html[data-theme="dark"] .annonce { background:#302b20; border-color:#655334; }
+html[data-theme="dark"] .annonce:hover { background:#3b3324; }
+html[data-theme="dark"] .annonce h3 { color:#f0d18b; }
+html[data-theme="dark"] .annonce p { color:#d1d9e2; }
+html[data-theme="dark"] .pedagogie-note {
+  background:linear-gradient(115deg,#1c2c3d,#202d3a); border-color:#40546a;
+}
+html[data-theme="dark"] .pedagogie-note p { color:#d0dce8; }
+html[data-theme="dark"] .pedagogie-note .message-final { background:#29394b; color:#edf4fa; }
+html[data-theme="dark"] .conseils { background:#282a2a; border-color:#5a513c; color:#e1e7ed; }
+html[data-theme="dark"] .qcm { background:#24384a; }
+html[data-theme="dark"] .gestion .qcm { background:#203b38; }
+html[data-theme="dark"] .filiere-icon { background:#263e52; }
+html[data-theme="dark"] .gestion .filiere-icon { background:#23443e; }
+html[data-theme="dark"] .projet-icon { background:#293b4e; }
+html[data-theme="dark"] .projet-card { border-color:#3a4c60; }
+html[data-theme="dark"] .utility-bar { background:#0b1420; }
+html[data-theme="dark"] .modal-panel { background:#1b2939; color:#dce5ef; border-color:#40546a; }
+html[data-theme="dark"] .modal-panel h2,
+html[data-theme="dark"] .modal-panel h3 { color:#e5edf6; }
+html[data-theme="dark"] .modal-close { background:#304257; color:#f2f6fa; }
+html[data-theme="dark"] .modal-signature { background:#26384b; color:#e1eaf3; }
+html[data-theme="dark"] .privacy-updated,
+html[data-theme="dark"] .privacy-note { color:#a8b6c7; }
+html[data-theme="dark"] .daily-visitor-card { border-color:rgba(216,182,107,.65); }
+html[data-theme="dark"] footer { background:#0d1b2a; }
+
+@media(max-width:650px) {
+  .utility-inner { flex-direction:column; align-items:center; padding:8px 10px; gap:7px; }
+  .utility-actions { justify-content:center; gap:5px; }
+  .utility-button { padding:7px 10px; font-size:.75rem; }
+  .utility-label { display:none; }
+  .site-modal { padding:12px; }
+  .modal-panel { padding:24px 19px; max-height:90vh; }
+}
+</style>
+
 </head>
 
 <style>
@@ -1022,6 +1153,27 @@ footer .top-link:hover {
     transform: translateY(-1px);
   }
 </style>
+
+
+<!-- BARRE D'OUTILS : indépendante de l'en-tête académique existant -->
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span class="utility-label">Espace pédagogique</span>
+    <div class="utility-actions">
+      <button type="button" class="utility-button" id="theme-toggle"
+              aria-label="Activer le mode sombre" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">Mode sombre</span>
+      </button>
+      <button type="button" class="utility-button" data-open-modal="about-modal">
+        <span aria-hidden="true">ⓘ</span> À propos
+      </button>
+      <button type="button" class="utility-button" data-open-modal="privacy-modal">
+        <span aria-hidden="true">🔒</span> Confidentialité
+      </button>
+    </div>
+  </div>
+</div>
 
 <header id="top">
   <div class="header-container">
@@ -1442,6 +1594,68 @@ footer .top-link:hover {
     </div>
 </footer>
 
+
+<!-- Fenêtre À propos -->
+<div class="site-modal" id="about-modal" role="dialog" aria-modal="true"
+     aria-labelledby="about-title" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <button type="button" class="modal-close" aria-label="Fermer" data-close-modal>×</button>
+    <div class="modal-eyebrow">PRÉSENTATION</div>
+    <h2 id="about-title">À propos de la plateforme</h2>
+    <p>Bienvenue sur l'espace de ressources pédagogiques de Pr. Mohamed MEHDAOUI.</p>
+    <p>Cette plateforme accompagne les étudiants de la Faculté d'Économie et de Gestion d'Errachidia dans leur parcours universitaire. Elle met à leur disposition des cours, travaux dirigés, solutions détaillées et QCM d'autoévaluation.</p>
+    <p>Son objectif est de faciliter l'accès aux ressources pédagogiques et de favoriser le travail personnel et l'autonomie des étudiants.</p>
+    <div class="modal-signature">
+      <strong>Pr. Mohamed MEHDAOUI</strong><br>
+      Maître de Conférences en Mathématiques<br>
+      Faculté d'Économie et de Gestion d'Errachidia (FEGE)<br>
+      Université Moulay Ismaïl
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre Confidentialité -->
+<div class="site-modal" id="privacy-modal" role="dialog" aria-modal="true"
+     aria-labelledby="privacy-title" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel modal-panel-wide">
+    <button type="button" class="modal-close" aria-label="Fermer" data-close-modal>×</button>
+    <div class="modal-eyebrow">INFORMATIONS AUX VISITEURS</div>
+    <h2 id="privacy-title">Confidentialité et données</h2>
+    <p class="privacy-updated">Dernière mise à jour : décembre 2026</p>
+
+    <h3>1. Accès à la plateforme</h3>
+    <p>La consultation des ressources ne nécessite aucune inscription ni création de compte. Aucun nom, prénom, adresse électronique ou mot de passe n'est demandé par cette plateforme.</p>
+
+    <h3>2. QCM d'autoévaluation</h3>
+    <p>Les QCM sont proposés à des fins d'entraînement et d'autoévaluation. Cette page d'accueil ne comporte aucun compte étudiant ni formulaire de transmission des résultats à l'enseignant. Le fonctionnement propre de chaque fichier QCM doit toutefois être considéré séparément.</p>
+
+    <h3>3. Compteur quotidien des visites</h3>
+    <p>Un compteur quotidien est intégré à cette page. Il utilise le service tiers Abacus (abacus.jasoncameron.dev) pour enregistrer et afficher le nombre de visites du jour. Une requête est envoyée à ce service lors de la consultation du compteur.</p>
+    <p>Le navigateur utilise également le stockage local (<code>localStorage</code>) pour conserver un marqueur indiquant qu'une visite a déjà été comptabilisée pour la journée. Ce marqueur est daté et ne contient pas le nom ou l'adresse électronique du visiteur. Il peut être supprimé en effaçant les données du site dans le navigateur.</p>
+    <p>Le service externe peut recevoir des informations techniques liées à la requête, telles que l'adresse IP et des informations transmises automatiquement par le navigateur. Le responsable pédagogique ne dispose pas, par le seul affichage du compteur, d'une liste nominative des visiteurs. Le traitement technique effectué par Abacus relève de son propre service ; il convient de consulter ses conditions et sa politique de confidentialité avant de considérer ce compteur comme totalement anonyme.</p>
+
+    <h3>4. Hébergement GitHub Pages</h3>
+    <p>Le site est hébergé par GitHub Pages. Comme tout service d'hébergement web, GitHub peut traiter certaines données techniques et journaux de connexion, notamment à des fins de sécurité et de fonctionnement. Ces traitements relèvent des politiques de GitHub.</p>
+
+    <h3>5. Publicité et suivi</h3>
+    <p>Aucune publicité n'est intégrée volontairement par le responsable pédagogique sur cette plateforme. Aucun outil personnel de publicité ciblée ou de profilage des étudiants n'est installé à sa connaissance. Cette déclaration ne couvre pas les traitements techniques pouvant être réalisés par les prestataires d'hébergement ou le service externe du compteur.</p>
+
+    <h3>6. Ressources externes</h3>
+    <p>Certains liens peuvent conduire vers des sites ou services tiers. Leur consultation est soumise à leurs propres conditions d'utilisation et politiques de confidentialité.</p>
+
+    <h3>7. Contact</h3>
+    <p>Pour toute question concernant le contenu pédagogique ou cette plateforme, vous pouvez vous adresser à l'enseignant responsable.</p>
+    <div class="modal-signature">
+      <strong>Pr. Mohamed MEHDAOUI</strong><br>
+      Faculté d'Économie et de Gestion d'Errachidia<br>
+      Université Moulay Ismaïl
+    </div>
+    <p class="privacy-note"><strong>À noter :</strong> cette notice décrit les fonctionnalités visibles dans cette version du site. Elle devra être actualisée si le compteur, les QCM ou les services externes sont modifiés.</p>
+  </div>
+</div>
+
 <style>
 footer {
     background: #193b59;
@@ -1597,8 +1811,94 @@ footer {
     updateDailyCounter();
 })();
 </script>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const themeLabel = document.getElementById('theme-label');
+  const themeKey = 'fege-theme-preference';
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+    }
+    if (themeIcon) themeIcon.textContent = dark ? '☀️' : '🌙';
+    if (themeLabel) themeLabel.textContent = dark ? 'Mode clair' : 'Mode sombre';
+  }
+
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem(themeKey) || 'light'; } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(themeKey, next); } catch (e) {}
+    });
+  }
+
+  let previouslyFocused = null;
+  function openModal(modal) {
+    if (!modal) return;
+    previouslyFocused = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    const close = modal.querySelector('.modal-close');
+    if (close) close.focus();
+  }
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.site-modal.is-open')) document.body.classList.remove('modal-open');
+    if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+  }
+
+  document.querySelectorAll('[data-open-modal]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      openModal(document.getElementById(button.getAttribute('data-open-modal')));
+    });
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(function (element) {
+    element.addEventListener('click', function () {
+      closeModal(element.closest('.site-modal'));
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      const modal = document.querySelector('.site-modal.is-open');
+      if (modal) closeModal(modal);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
