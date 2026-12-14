@@ -1615,48 +1615,130 @@ html[data-theme="dark"] footer { background:#0d1b2a; }
   </div>
 </div>
 
+
 <!-- Fenêtre Confidentialité -->
 <div class="site-modal" id="privacy-modal" role="dialog" aria-modal="true"
      aria-labelledby="privacy-title" aria-hidden="true">
+
   <div class="modal-backdrop" data-close-modal></div>
+
   <div class="modal-panel modal-panel-wide">
-    <button type="button" class="modal-close" aria-label="Fermer" data-close-modal>×</button>
+    <button type="button" class="modal-close"
+            aria-label="Fermer" data-close-modal>×</button>
+
     <div class="modal-eyebrow">INFORMATIONS AUX VISITEURS</div>
+
     <h2 id="privacy-title">Confidentialité et données</h2>
+
     <p class="privacy-updated">Dernière mise à jour : décembre 2026</p>
 
     <h3>1. Accès à la plateforme</h3>
-    <p>La consultation des ressources ne nécessite aucune inscription ni création de compte. Aucun nom, prénom, adresse électronique ou mot de passe n'est demandé par cette plateforme.</p>
+
+    <p>
+      La consultation des ressources ne nécessite aucune inscription ni création
+      de compte. Aucun nom, prénom, adresse électronique ou mot de passe n'est
+      demandé par cette plateforme.
+    </p>
 
     <h3>2. QCM d'autoévaluation</h3>
-    <p>Les QCM sont proposés à des fins d'entraînement et d'autoévaluation. Cette page d'accueil ne comporte aucun compte étudiant ni formulaire de transmission des résultats à l'enseignant. Le fonctionnement propre de chaque fichier QCM doit toutefois être considéré séparément.</p>
+
+    <p>
+      Les QCM sont proposés à des fins d'entraînement et d'autoévaluation.
+      Cette page d'accueil ne comporte aucun compte étudiant ni formulaire
+      de transmission des résultats à l'enseignant.
+    </p>
 
     <h3>3. Compteur quotidien des visites</h3>
-    <p>Un compteur quotidien est intégré à cette page. Il utilise le service tiers Abacus (abacus.jasoncameron.dev) pour enregistrer et afficher le nombre de visites du jour. Une requête est envoyée à ce service lors de la consultation du compteur.</p>
-    <p>Le navigateur utilise également le stockage local (<code>localStorage</code>) pour conserver un marqueur indiquant qu'une visite a déjà été comptabilisée pour la journée. Ce marqueur est daté et ne contient pas le nom ou l'adresse électronique du visiteur. Il peut être supprimé en effaçant les données du site dans le navigateur.</p>
-    <p>Le service externe peut recevoir des informations techniques liées à la requête, telles que l'adresse IP et des informations transmises automatiquement par le navigateur. Le responsable pédagogique ne dispose pas, par le seul affichage du compteur, d'une liste nominative des visiteurs. Le traitement technique effectué par Abacus relève de son propre service ; il convient de consulter ses conditions et sa politique de confidentialité avant de considérer ce compteur comme totalement anonyme.</p>
+
+    <p>
+      Un compteur quotidien est intégré à cette page. Il utilise le service tiers
+      <a href="https://abacus.jasoncameron.dev/"
+         target="_blank" rel="noopener noreferrer">Abacus</a>
+      pour enregistrer et afficher le nombre de visites du jour.
+      Une requête est envoyée à ce service lors de la consultation du compteur.
+    </p>
+
+    <p>
+      Le navigateur utilise également le stockage local
+      (<code>localStorage</code>) pour conserver un marqueur indiquant qu'une
+      visite a déjà été comptabilisée pour la journée. Ce marqueur est daté
+      et ne contient pas le nom ou l'adresse électronique du visiteur.
+      Il peut être supprimé en effaçant les données du site dans le navigateur.
+    </p>
+
+    <p>
+      Le service externe peut recevoir des informations techniques liées à la
+      requête, telles que l'adresse IP et des informations transmises
+      automatiquement par le navigateur. Le responsable pédagogique ne dispose
+      pas, par le seul affichage du compteur, d'une liste nominative des visiteurs.
+      Le traitement technique effectué par Abacus relève de son propre service.
+    </p>
 
     <h3>4. Hébergement GitHub Pages</h3>
-    <p>Le site est hébergé par GitHub Pages. Comme tout service d'hébergement web, GitHub peut traiter certaines données techniques et journaux de connexion, notamment à des fins de sécurité et de fonctionnement. Ces traitements relèvent des politiques de GitHub.</p>
+
+    <p>
+      Le site est hébergé par
+      <a href="https://pages.github.com/"
+         target="_blank" rel="noopener noreferrer">GitHub Pages</a>,
+      un service d'hébergement web proposé par
+      <a href="https://github.com/"
+         target="_blank" rel="noopener noreferrer">GitHub</a>.
+      Comme tout service d'hébergement web, GitHub peut traiter certaines
+      données techniques et journaux de connexion, notamment à des fins
+      de sécurité et de fonctionnement. Ces traitements relèvent des
+      politiques de GitHub.
+    </p>
+
+    <p>
+      Pour plus d'informations, vous pouvez consulter la
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
+         target="_blank" rel="noopener noreferrer">
+        politique de confidentialité de GitHub
+      </a>.
+    </p>
 
     <h3>5. Publicité et suivi</h3>
-    <p>Aucune publicité n'est intégrée volontairement par le responsable pédagogique sur cette plateforme. Aucun outil personnel de publicité ciblée ou de profilage des étudiants n'est installé à sa connaissance. Cette déclaration ne couvre pas les traitements techniques pouvant être réalisés par les prestataires d'hébergement ou le service externe du compteur.</p>
+
+    <p>
+      Aucune publicité n'est intégrée volontairement par le responsable
+      pédagogique sur cette plateforme. Aucun outil personnel de publicité
+      ciblée ou de profilage des étudiants n'est installé à sa connaissance.
+      Cette déclaration ne couvre pas les traitements techniques pouvant être
+      réalisés par les prestataires d'hébergement ou le service externe
+      du compteur.
+    </p>
 
     <h3>6. Ressources externes</h3>
-    <p>Certains liens peuvent conduire vers des sites ou services tiers. Leur consultation est soumise à leurs propres conditions d'utilisation et politiques de confidentialité.</p>
+
+    <p>
+      Certains liens peuvent conduire vers des sites ou services tiers.
+      Leur consultation est soumise à leurs propres conditions d'utilisation
+      et politiques de confidentialité.
+    </p>
 
     <h3>7. Contact</h3>
-    <p>Pour toute question concernant le contenu pédagogique ou cette plateforme, vous pouvez vous adresser à l'enseignant responsable.</p>
+
+    <p>
+      Pour toute question concernant le contenu pédagogique ou cette plateforme,
+      vous pouvez vous adresser à l'enseignant responsable.
+    </p>
+
     <div class="modal-signature">
       <strong>Pr. Mohamed MEHDAOUI</strong><br>
+      Département de Sciences Économiques et Gestion<br>
       Faculté d'Économie et de Gestion d'Errachidia<br>
       Université Moulay Ismaïl
     </div>
-    <p class="privacy-note"><strong>À noter :</strong> cette notice décrit les fonctionnalités visibles dans cette version du site. Elle devra être actualisée si le compteur, les QCM ou les services externes sont modifiés.</p>
+
   </div>
 </div>
 
+
 <style>
+/* ================================
+   PIED DE PAGE
+================================ */
+
 footer {
     background: #193b59;
     color: #fff;
@@ -1723,7 +1805,40 @@ footer {
     color: #193b59;
 }
 
+
+/* ================================
+   LIENS DANS LA FENÊTRE CONFIDENTIALITÉ
+================================ */
+
+.site-modal a {
+    color: #1d5f91;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #c9a34e;
+    text-underline-offset: 3px;
+    transition: color .25s ease;
+}
+
+.site-modal a:hover {
+    color: #c09232;
+}
+
+/* Liens en mode sombre */
+[data-theme="dark"] .site-modal a {
+    color: #83c5f4;
+}
+
+[data-theme="dark"] .site-modal a:hover {
+    color: #e5bd62;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
 @media (max-width: 600px) {
+
     .footer-content {
         flex-direction: column;
         align-items: center;
@@ -1736,7 +1851,6 @@ footer {
 }
 </style>
 
-<script>
 /*
  * Compteur collectif quotidien (service Abacus).
  * Une visite comptée par navigateur et par jour.
