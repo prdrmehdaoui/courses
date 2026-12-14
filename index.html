@@ -1533,7 +1533,8 @@ footer {
 
 <script>
 /*
- * Compteur collectif quotidien.
+ * Compteur collectif quotidien (service Abacus).
+ * Une visite comptée par navigateur et par jour.
  */
 (function () {
     const countElement = document.getElementById('daily-visitor-count');
@@ -1542,65 +1543,62 @@ footer {
 
     if (!countElement || !messageElement || !titleElement) return;
 
-    // Date locale du navigateur : le compteur change de clé à chaque nouveau jour.
     const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const dateKey = `${year}-${month}-${day}`;
+    const dateKey = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+    ].join('-');
 
-    const namespace = 'prdrmehdaoui-github-io-courses';
-    const counterKey = `visiteurs-${dateKey}`;
-    const apiBase = 'https://countapi.mileshilliard.com/api/v1';
-    const localMarker = `visitor-counted-${dateKey}`;
+    const base = 'https://abacus.jasoncameron.dev';
+    const path = `prdrmehdaoui-courses/visiteurs-${dateKey}`;
+    const localMarker = `visite-abacus-${dateKey}`;
+
+    // Requête abandonnée après 8 secondes : l'affichage ne reste jamais bloqué.
+    async function request(action) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+            return await fetch(`${base}/${action}/${path}`, {
+                cache: 'no-store',
+                signal: controller.signal
+            });
+        } finally {
+            clearTimeout(timer);
+        }
+    }
 
     async function updateDailyCounter() {
+        messageElement.textContent = 'Chargement du compteur…';
         try {
-            let endpoint;
-
-            // Une seule incrémentation par navigateur et par jour.
             let alreadyCounted = false;
             try {
                 alreadyCounted = localStorage.getItem(localMarker) === '1';
-            } catch (storageError) {
-                // Si le stockage est bloqué, le compteur reste utilisable.
-            }
+            } catch (e) { /* stockage bloqué */ }
 
-            if (alreadyCounted) {
-                endpoint = `${apiBase}/get/${namespace}_${counterKey}`;
-            } else {
-                endpoint = `${apiBase}/hit/${namespace}_${counterKey}`;
-            }
+            let response = await request(alreadyCounted ? 'get' : 'hit');
+            // Compteur du jour introuvable : on le crée.
+            if (alreadyCounted && response.status === 404) response = await request('hit');
+            if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
 
-            const response = await fetch(endpoint, { cache: 'no-store' });
-            if (!response.ok) throw new Error('Service de comptage indisponible');
+            const count = Number((await response.json()).value);
+            if (!Number.isFinite(count) || count < 1) throw new Error('Valeur invalide');
 
-            const data = await response.json();
-            const count = Number(data.value);
-
-            if (!Number.isFinite(count) || count < 1) {
-                throw new Error('Valeur du compteur invalide');
-            }
-
-            // Marquer le navigateur après une réponse valide du service.
             try {
                 localStorage.setItem(localMarker, '1');
-            } catch (storageError) {
-                // Le compteur s'affiche même si le navigateur bloque le stockage local.
-            }
+            } catch (e) { /* stockage bloqué */ }
 
-            countElement.textContent = count.toLocaleString('fr-FR');
+            const total = count.toLocaleString('fr-FR');
+            countElement.textContent = total;
             titleElement.textContent = count === 1
                 ? 'Vous inaugurez les visites du jour !'
                 : 'Votre espace pédagogique est visité !';
             messageElement.textContent = count === 1
                 ? 'Vous êtes le premier visiteur enregistré aujourd’hui. Bonne exploration !'
-                : `Vous êtes le ${count.toLocaleString('fr-FR')}ᵉ visiteur enregistré aujourd’hui. Bonne consultation !`;
+                : `${total} visites enregistrées aujourd’hui. Bonne consultation !`;
         } catch (error) {
-            // Le site reste entièrement utilisable même si le service tiers est indisponible.
             countElement.textContent = '—';
-            titleElement.textContent = 'Bienvenue sur votre espace pédagogique';
-            messageElement.textContent = 'Le compteur quotidien est momentanément indisponible. Les ressources restent accessibles normalement.';
+            messageElement.textContent = 'Le compteur est momentanément indisponible (service injoignable ou bloqueur de publicités).';
             console.warn('Compteur quotidien :', error);
         }
     }
@@ -1611,6 +1609,14 @@ footer {
 
 </body>
 </html>
+
+
+
+
+
+
+
+
 
 
 
