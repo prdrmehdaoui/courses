@@ -617,137 +617,175 @@ footer .top-link:hover {
 
 <style>
 
-/* --- COMPTEUR QUOTIDIEN : accueil chaleureux et cohérent avec la charte --- */
+
+/* --- COMPTEUR QUOTIDIEN : carte premium, élégante et responsive --- */
 .daily-visitor-wrap {
-    max-width: 950px;
-    margin: 1.25rem auto .4rem;
+    max-width: 980px;
+    margin: 1.35rem auto .65rem;
     padding: 0 1.2rem;
 }
 .daily-visitor-card {
     position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(205px, 245px);
+    grid-template-columns: 76px minmax(0, 1fr) minmax(220px, 255px);
     align-items: center;
-    gap: 1.15rem;
+    gap: 1.25rem;
     overflow: hidden;
-    padding: 1.15rem 1.35rem;
+    padding: 1.35rem 1.5rem;
     color: #fff;
     background:
-        radial-gradient(circle at 12% 0%, rgba(201,156,69,.22), transparent 34%),
-        linear-gradient(115deg, #142f49 0%, #1d4c6b 62%, #176b70 100%);
-    border: 1px solid rgba(201,156,69,.55);
-    border-radius: 15px;
-    box-shadow: 0 7px 22px rgba(23,54,83,.12);
+        radial-gradient(ellipse at 90% 10%, rgba(103,214,165,.22), transparent 32%),
+        radial-gradient(ellipse at 8% 100%, rgba(240,209,139,.2), transparent 35%),
+        linear-gradient(125deg, #10263e 0%, #17496a 55%, #126b70 100%);
+    border: 1px solid rgba(240,209,139,.65);
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(16,38,62,.2), inset 0 1px 0 rgba(255,255,255,.13);
+}
+.daily-visitor-card::before,
+.daily-visitor-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.daily-visitor-card::before {
+    width: 230px;
+    height: 230px;
+    right: 185px;
+    top: -165px;
+}
+.daily-visitor-card::after {
+    width: 150px;
+    height: 150px;
+    right: 220px;
+    bottom: -118px;
 }
 .visitor-orbit {
     position: relative;
     display: grid;
     place-items: center;
-    width: 62px;
-    height: 62px;
+    width: 70px;
+    height: 70px;
     flex-shrink: 0;
-    border: 1px solid rgba(240,209,139,.65);
+    border: 1px solid rgba(240,209,139,.75);
     border-radius: 50%;
-    background: rgba(255,255,255,.08);
-    box-shadow: 0 0 0 7px rgba(255,255,255,.035);
+    background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.045));
+    box-shadow: 0 0 0 7px rgba(255,255,255,.045), 0 8px 22px rgba(0,0,0,.16);
 }
 .visitor-icon {
-    color: #f0d18b;
-    font-size: 1.85rem;
+    color: #f5d995;
+    font-size: 2rem;
     line-height: 1;
+    text-shadow: 0 0 18px rgba(245,217,149,.45);
 }
 .visitor-orbit-dot {
     position: absolute;
     top: 5px;
-    right: 4px;
-    width: 10px;
-    height: 10px;
+    right: 5px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: #67d6a5;
-    border: 2px solid #173d59;
+    background: #69e0a8;
+    border: 2px solid #17496a;
+    box-shadow: 0 0 0 4px rgba(105,224,168,.16);
 }
 .visitor-copy { min-width: 0; }
-.visitor-eyebrow {
-    display: block;
-    margin-bottom: .25rem;
-    color: #f0d18b;
-    font-size: .66rem;
-    font-weight: 800;
-    letter-spacing: 1.45px;
-}
 .visitor-copy h2 {
-    margin: 0 0 .2rem;
+    margin: 0 0 .35rem;
     color: #fff;
     font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    line-height: 1.35;
+    font-size: clamp(1.08rem, 2vw, 1.32rem);
+    line-height: 1.3;
 }
 .visitor-copy p {
     margin: 0;
-    color: #d6e5ef;
-    font-size: .78rem;
-    line-height: 1.5;
+    color: #dceaf2;
+    font-size: .82rem;
+    line-height: 1.6;
 }
 .visitor-count-panel {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 86px;
-    padding: .55rem .8rem;
+    min-height: 112px;
+    padding: .85rem 1rem;
     text-align: center;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 11px;
-    backdrop-filter: blur(5px);
+    background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.07));
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 17px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 20px rgba(0,0,0,.1);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
 }
 .visitor-count-label {
-    color: #dbe8ef;
-    font-size: .58rem;
+    color: #e8f1f5;
+    font-size: .61rem;
     font-weight: 800;
-    letter-spacing: .75px;
-    line-height: 1.4;
+    letter-spacing: 1.15px;
+    line-height: 1.45;
+    text-transform: uppercase;
 }
 .visitor-count-panel strong {
     display: block;
-    margin: .05rem 0;
-    color: #f4d58f;
+    margin: .08rem 0 .12rem;
+    color: #ffe1a0;
     font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    line-height: 1.15;
+    font-size: clamp(2.2rem, 4vw, 2.7rem);
+    line-height: 1.12;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 3px 16px rgba(255,225,160,.2);
 }
 .visitor-count-foot {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: #d6e5ef;
-    font-size: .65rem;
+    gap: 7px;
+    color: #dceaf2;
+    font-size: .68rem;
+    font-weight: 600;
 }
 .visitor-live-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #67d6a5;
-    box-shadow: 0 0 0 3px rgba(103,214,165,.14);
+    background: #69e0a8;
+    box-shadow: 0 0 0 4px rgba(105,224,168,.14);
 }
 @media (max-width: 650px) {
-    .daily-visitor-wrap { padding: 0 1rem; }
+    .daily-visitor-wrap { padding: 0 1rem; margin-top: 1rem; }
     .daily-visitor-card {
-        grid-template-columns: auto minmax(0,1fr);
-        gap: .85rem;
-        padding: 1rem;
+        grid-template-columns: 58px minmax(0,1fr);
+        gap: .9rem;
+        padding: 1.1rem;
+        border-radius: 18px;
     }
-    .visitor-orbit { width: 50px; height: 50px; }
-    .visitor-icon { font-size: 1.5rem; }
+    .visitor-orbit { width: 54px; height: 54px; }
+    .visitor-icon { font-size: 1.55rem; }
     .visitor-copy h2 { font-size: 1rem; }
-    .visitor-copy p { font-size: .74rem; }
+    .visitor-copy p { font-size: .76rem; }
     .visitor-count-panel {
         grid-column: 1 / -1;
-        min-height: auto;
-        padding: .65rem;
+        min-height: 100px;
+        padding: .75rem;
     }
-    .visitor-count-panel strong { font-size: 1.8rem; }
+    .visitor-count-panel strong { font-size: 2.15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .visitor-orbit { animation: visitor-float 4s ease-in-out infinite; }
+    .visitor-live-dot { animation: visitor-pulse 1.8s ease-out infinite; }
+    @keyframes visitor-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+    @keyframes visitor-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(105,224,168,.35); }
+        70% { box-shadow: 0 0 0 7px rgba(105,224,168,0); }
+        100% { box-shadow: 0 0 0 0 rgba(105,224,168,0); }
+    }
 }
 
 </style>
@@ -1521,7 +1559,14 @@ footer {
             let endpoint;
 
             // Une seule incrémentation par navigateur et par jour.
-            if (localStorage.getItem(localMarker) === '1') {
+            let alreadyCounted = false;
+            try {
+                alreadyCounted = localStorage.getItem(localMarker) === '1';
+            } catch (storageError) {
+                // Si le stockage est bloqué, le compteur reste utilisable.
+            }
+
+            if (alreadyCounted) {
                 endpoint = `${apiBase}/get/${namespace}_${counterKey}`;
             } else {
                 endpoint = `${apiBase}/hit/${namespace}_${counterKey}`;
@@ -1538,11 +1583,16 @@ footer {
             }
 
             // Marquer le navigateur après une réponse valide du service.
-            localStorage.setItem(localMarker, '1');
+            try {
+                localStorage.setItem(localMarker, '1');
+            } catch (storageError) {
+                // Le compteur s'affiche même si le navigateur bloque le stockage local.
+            }
 
             countElement.textContent = count.toLocaleString('fr-FR');
             titleElement.textContent = count === 1
-                ? 'Vous inaugurez les visites du jour !';
+                ? 'Vous inaugurez les visites du jour !'
+                : 'Votre espace pédagogique est visité !';
             messageElement.textContent = count === 1
                 ? 'Vous êtes le premier visiteur enregistré aujourd’hui. Bonne exploration !'
                 : `Vous êtes le ${count.toLocaleString('fr-FR')}ᵉ visiteur enregistré aujourd’hui. Bonne consultation !`;
@@ -1561,6 +1611,10 @@ footer {
 
 </body>
 </html>
+
+
+
+
 
 
 
