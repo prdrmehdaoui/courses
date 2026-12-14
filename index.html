@@ -1592,13 +1592,13 @@ footer {
             countElement.textContent = total;
             titleElement.textContent = count === 1
                 ? 'Vous inaugurez les visites du jour !'
-                : 'Votre espace pédagogique est visité !';
+                : '';
             messageElement.textContent = count === 1
                 ? 'Vous êtes le premier visiteur enregistré aujourd’hui. Bonne exploration !'
                 : `${total} visites enregistrées aujourd’hui. Bonne consultation !`;
         } catch (error) {
             countElement.textContent = '—';
-            messageElement.textContent = 'Le compteur est momentanément indisponible (service injoignable ou bloqueur de publicités).';
+            messageElement.textContent = '---';
             console.warn('Compteur quotidien :', error);
         }
     }
