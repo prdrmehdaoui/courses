@@ -2249,98 +2249,203 @@ footer {
 
 <script>
 (function () {
+  'use strict';
+
   const searchInput = document.getElementById('site-search');
   const resultsBox = document.getElementById('search-results');
   const menuButton = document.getElementById('mobile-nav-toggle');
   const navLinks = document.getElementById('sticky-nav-links');
   const breadcrumb = document.getElementById('breadcrumb-current');
 
-  // Indexe les liens pédagogiques existants : PDF, TD, corrigés, QCM et sections.
-  const searchableLinks = Array.from(document.querySelectorAll('main a[href], .main-nav a[href]'))
-    .filter(a => {
-      const label = (a.innerText || a.textContent || '').trim();
-      return label.length > 1 && !a.closest('.module-shortcuts');
-    })
-    .map(a => {
-      const section = a.closest('section[id], #actualites, .navigation-filieres');
-      let category = 'Ressource pédagogique';
-      if (section && section.id === 'economie') category = 'Économie S1';
-      else if (section && section.id === 'gestion') category = 'Gestion S1';
-      else if (section && section.id === 'autres-formations') category = 'Autres formations';
-      else if (section && section.id === 'actualites') category = 'Actualités';
-      else if (a.href.includes('.pdf')) category = 'Document PDF';
-      else if (a.href.toLowerCase().includes('qcm')) category = 'QCM';
-      return { label: label.replace(/\s+/g, ' '), href: a.getAttribute('href'), category };
-    });
-
-  function closeResults() {
-    if (resultsBox) {
-      resultsBox.hidden = true;
-      resultsBox.innerHTML = '';
-    }
+  // Recherche insensible aux accents, à la casse et aux espaces multiples.
+  function normalize(value) {
+    return (value || '')
+      .toString()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase('fr')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
-  function renderResults(query) {
+  function getSectionLabel(element) {
+    const section = element.closest('#economie, #gestion, #autres-formations, #actualites');
+    if (!section) return 'Ressource pédagogique';
+    if (section.id === 'economie') return 'Économie S1';
+    if (section.id === 'gestion') return 'Gestion S1';
+    if (section.id === 'actualites') return 'Actualités';
+    return 'Autres formations';
+  }
+
+  function ensureTarget(element) {
+    const section = element.closest('section[id], #actualites, .navigation-filieres');
+    if (section && section.id) return '#' + section.id;
+
+    if (!element.id) {
+      element.id = 'recherche-cible-' + Math.random().toString(36).slice(2, 10);
+    }
+    return '#' + element.id;
+  }
+
+  // Indexe les documents cliquables et les textes descriptifs de la page.
+  function buildSearchIndex() {
+    const entries = [];
+    const seen = new Set();
+
+    document.querySelectorAll('main a[href]').forEach(link => {
+      const label = (link.innerText || link.textContent || '').replace(/\s+/g, ' ').trim();
+      if (label.length < 2) return;
+
+      const key = 'link|' + link.getAttribute('href') + '|' + label;
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      const category = link.href.toLowerCase().includes('.pdf')
+        ? 'Document PDF'
+        : link.href.toLowerCase().includes('qcm')
+          ? 'QCM d’autoévaluation'
+          : getSectionLabel(link);
+
+      entries.push({
+        title: label,
+        detail: category,
+        searchable: normalize(label + ' ' + category),
+        href: link.getAttribute('href'),
+        external: link.target === '_blank'
+      });
+    });
+
+    document.querySelectorAll(
+      'main h2, main h3, main h4, main p, main li, main .annonce, main .qcm-info'
+    ).forEach(element => {
+      const label = (element.innerText || element.textContent || '').replace(/\s+/g, ' ').trim();
+      if (label.length < 3) return;
+
+      const href = ensureTarget(element);
+      const category = getSectionLabel(element);
+      const key = 'text|' + href + '|' + label;
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      entries.push({
+        title: label.length > 105 ? label.slice(0, 102) + '…' : label,
+        detail: category + ' · Rubrique',
+        searchable: normalize(label + ' ' + category),
+        href: href,
+        external: false
+      });
+    });
+
+    return entries;
+  }
+
+  const searchIndex = buildSearchIndex();
+
+  function closeResults() {
     if (!resultsBox) return;
-    const q = query.trim().toLocaleLowerCase('fr');
-    if (q.length < 2) { closeResults(); return; }
+    resultsBox.hidden = true;
+    resultsBox.replaceChildren();
+  }
 
-    const matches = searchableLinks
-      .filter(item => (item.label + ' ' + item.category).toLocaleLowerCase('fr').includes(q))
-      .filter((item, index, arr) => arr.findIndex(x => x.href === item.href && x.label === item.label) === index)
-      .slice(0, 12);
+  function renderResults(rawQuery) {
+    if (!resultsBox) return;
 
-    resultsBox.innerHTML = '';
+    const query = normalize(rawQuery);
+    if (query.length < 2) {
+      closeResults();
+      return;
+    }
+
+    const terms = query.split(' ').filter(Boolean);
+    const matches = searchIndex
+      .map(item => {
+        const score = terms.reduce((total, term) => {
+          if (!item.searchable.includes(term)) return total;
+          return total + (normalize(item.title).startsWith(term) ? 3 : 1);
+        }, 0);
+        return { item, score };
+      })
+      .filter(result => result.score === terms.length || (terms.length === 1 && result.score > 0))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 15);
+
+    resultsBox.replaceChildren();
+
     if (!matches.length) {
       const empty = document.createElement('div');
       empty.className = 'search-empty';
-      empty.textContent = 'Aucune ressource trouvée. Essayez un autre mot-clé.';
+      empty.textContent = 'Aucun résultat. Essayez un autre mot-clé : cours, TD, corrigé, QCM, économie…';
       resultsBox.appendChild(empty);
     } else {
-      matches.forEach(item => {
+      matches.forEach(({ item }) => {
         const link = document.createElement('a');
         link.className = 'search-result';
         link.href = item.href;
-        link.setAttribute('role', 'option');
-        link.textContent = item.label;
+        if (item.external) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+
+        const title = document.createElement('span');
+        title.textContent = item.title;
         const small = document.createElement('small');
-        small.textContent = item.category;
-        link.appendChild(small);
-        link.addEventListener('click', closeResults);
+        small.textContent = item.detail;
+        link.append(title, small);
+
+        link.addEventListener('click', () => {
+          closeResults();
+          if (searchInput) searchInput.value = '';
+        });
         resultsBox.appendChild(link);
       });
     }
+
     resultsBox.hidden = false;
   }
 
-  if (searchInput) {
+  if (searchInput && resultsBox) {
     searchInput.addEventListener('input', () => renderResults(searchInput.value));
     searchInput.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { closeResults(); searchInput.blur(); }
-      if (event.key === 'Enter' && resultsBox && !resultsBox.hidden) {
+      if (event.key === 'Escape') {
+        closeResults();
+        searchInput.blur();
+      }
+      if (event.key === 'Enter' && !resultsBox.hidden) {
         const first = resultsBox.querySelector('a');
         if (first) first.click();
       }
+      if (event.key === 'ArrowDown' && !resultsBox.hidden) {
+        event.preventDefault();
+        const first = resultsBox.querySelector('a');
+        if (first) first.focus();
+      }
     });
+
     document.addEventListener('click', event => {
       if (!event.target.closest('.global-search')) closeResults();
     });
   }
 
+  // Menu compact sur téléphone.
   if (menuButton && navLinks) {
     menuButton.addEventListener('click', () => {
       const open = navLinks.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.innerHTML = open ? '<span aria-hidden="true">×</span> Fermer' : '<span aria-hidden="true">☰</span> Navigation';
+      menuButton.innerHTML = open
+        ? '<span aria-hidden="true">×</span> Fermer'
+        : '<span aria-hidden="true">☰</span> Navigation';
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('is-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.innerHTML = '<span aria-hidden="true">☰</span> Navigation';
-    }));
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.innerHTML = '<span aria-hidden="true">☰</span> Navigation';
+      });
+    });
   }
 
-  // Fil d'Ariane dynamique selon la rubrique sélectionnée.
+  // Fil d’Ariane.
   function updateBreadcrumb(hash) {
     if (!breadcrumb) return;
     const labels = {
@@ -2352,17 +2457,21 @@ footer {
     };
     breadcrumb.textContent = labels[hash] || 'Toutes les ressources';
   }
+
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', () => updateBreadcrumb(link.getAttribute('href')));
   });
 
-  // Raccourcis de navigation interne vers les catégories de ressources de chaque module.
+  // Raccourcis internes vers les titres de rubriques dans les modules.
   document.querySelectorAll('section.cours').forEach((section, index) => {
+    if (section.querySelector('.module-shortcuts')) return;
     const headings = Array.from(section.querySelectorAll('h3'));
     if (!headings.length) return;
+
     const shortcuts = document.createElement('nav');
     shortcuts.className = 'module-shortcuts';
     shortcuts.setAttribute('aria-label', 'Navigation dans le module');
+
     headings.forEach((heading, i) => {
       if (!heading.id) heading.id = 'module-' + (index + 1) + '-ressource-' + (i + 1);
       const link = document.createElement('a');
@@ -2370,23 +2479,22 @@ footer {
       link.textContent = heading.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
       shortcuts.appendChild(link);
     });
+
     const firstHeading = section.querySelector('.section-title');
-    if (firstHeading && firstHeading.parentNode) {
-      firstHeading.insertAdjacentElement('afterend', shortcuts);
-    } else {
-      section.insertBefore(shortcuts, section.firstChild);
-    }
+    if (firstHeading) firstHeading.insertAdjacentElement('afterend', shortcuts);
+    else section.insertBefore(shortcuts, section.firstChild);
   });
 
-  // Met à jour le fil d'Ariane lorsque l'utilisateur navigue par défilement.
   if ('IntersectionObserver' in window) {
     const observed = ['actualites', 'economie', 'gestion', 'autres-formations']
       .map(id => document.getElementById(id)).filter(Boolean);
+
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) updateBreadcrumb('#' + visible.target.id);
     }, { rootMargin: '-18% 0px -65% 0px', threshold: [0, .1, .3] });
+
     observed.forEach(section => observer.observe(section));
   }
 })();
@@ -2394,6 +2502,52 @@ footer {
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
