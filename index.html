@@ -911,6 +911,221 @@ html[data-theme="dark"] footer { background:#0d1b2a; }
 }
 </style>
 
+
+<style>
+/* Navigation fixe, recherche globale et fil d'Ariane */
+.sticky-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(16,43,67,.97);
+  border-bottom: 2px solid #c99c45;
+  box-shadow: 0 5px 18px rgba(10,30,48,.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.sticky-navigation-inner {
+  max-width: 1100px;
+  min-height: 58px;
+  margin: 0 auto;
+  padding: 7px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sticky-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sticky-nav-links a {
+  color: #f5f8fb;
+  text-decoration: none;
+  padding: 7px 10px;
+  border-radius: 18px;
+  font-size: .78rem;
+  font-weight: 700;
+  transition: .2s;
+}
+.sticky-nav-links a:hover,
+.sticky-nav-links a:focus-visible,
+.sticky-nav-links a.active {
+  background: #c99c45;
+  color: #102b43;
+  outline: none;
+}
+.global-search {
+  position: relative;
+  flex: 0 1 330px;
+  min-width: 210px;
+}
+.global-search input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 12px 8px 35px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 22px;
+  outline: none;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font: 500 .78rem 'DM Sans', sans-serif;
+}
+.global-search input::placeholder { color: #d2deea; opacity: 1; }
+.global-search input:focus {
+  border-color: #e6c477;
+  box-shadow: 0 0 0 3px rgba(230,196,119,.2);
+}
+.search-symbol {
+  position: absolute;
+  left: 13px;
+  top: 4px;
+  z-index: 1;
+  color: #e6c477;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(430px, 88vw);
+  max-height: 360px;
+  overflow: auto;
+  padding: 7px;
+  background: #fff;
+  color: #26384b;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.2);
+}
+.search-results[hidden] { display: none; }
+.search-result {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #234c6c;
+  text-align: left;
+  text-decoration: none;
+  font: 600 .84rem 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+.search-result:hover, .search-result:focus-visible {
+  background: #edf4fa;
+  outline: 2px solid #c99c45;
+}
+.search-result small {
+  display: block;
+  color: #718096;
+  font-size: .72rem;
+  font-weight: 500;
+}
+.search-empty {
+  padding: 12px;
+  color: #718096;
+  font-size: .82rem;
+}
+.mobile-nav-toggle { display: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.breadcrumb-wrap {
+  max-width: 950px;
+  margin: 10px auto 0;
+  padding: 0 1.2rem;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #718096;
+  font-size: .76rem;
+}
+.breadcrumb a { color: #347ba5; text-decoration: none; font-weight: 700; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* Raccourcis vers les catégories de ressources dans chaque module */
+.module-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 1rem 0 1.1rem;
+  padding: 10px;
+  background: #f4f7fa;
+  border: 1px solid #e1e8ef;
+  border-radius: 9px;
+}
+.module-shortcuts a {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: #e6eff6;
+  color: #244d6b;
+  text-decoration: none;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.module-shortcuts a:hover { background: #173653; color: #fff; }
+html[data-theme="dark"] .module-shortcuts {
+  background: #202f40; border-color: #40546a;
+}
+html[data-theme="dark"] .module-shortcuts a {
+  background: #30465c; color: #d8eafa;
+}
+html[data-theme="dark"] .module-shortcuts a:hover { background: #416b8a; color: #fff; }
+html[data-theme="dark"] .breadcrumb { color: #a8b6c7; }
+html[data-theme="dark"] .breadcrumb a { color: #8cc9ef; }
+html[data-theme="dark"] .search-results {
+  background: #1b2939; color: #dce5ef; border-color: #40546a;
+}
+html[data-theme="dark"] .search-result { color: #c4e1f5; }
+html[data-theme="dark"] .search-result:hover,
+html[data-theme="dark"] .search-result:focus-visible { background: #30465c; }
+html[data-theme="dark"] .search-result small { color: #a8b6c7; }
+
+@media (max-width: 760px) {
+  .sticky-navigation-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 8px 12px;
+  }
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font: 700 .8rem 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .sticky-nav-links {
+    display: none;
+    order: 3;
+    width: 100%;
+    padding: 5px 0 2px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sticky-nav-links.is-open { display: flex; }
+  .sticky-nav-links a { border-radius: 8px; padding: 9px 12px; }
+  .global-search { flex: 1 1 100%; min-width: 0; order: 2; }
+  .search-results { width: 100%; }
+}
+@media (min-width: 761px) {
+  .sticky-nav-links { display: flex !important; }
+}
+</style>
+
 </head>
 
 <style>
@@ -1224,6 +1439,36 @@ html[data-theme="dark"] footer { background:#0d1b2a; }
 </header>
 
 
+<!-- NAVIGATION RAPIDE FIXE : recherche et accès aux principales rubriques -->
+<div class="sticky-navigation" id="navigation-rapide">
+  <div class="sticky-navigation-inner">
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button"
+            aria-expanded="false" aria-controls="sticky-nav-links">
+      <span aria-hidden="true">☰</span> Navigation
+    </button>
+
+    <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Accès rapide">
+      <a href="#top">Accueil</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#economie">Économie S1</a>
+      <a href="#gestion">Gestion S1</a>
+      <a href="#autres-formations">Autres formations</a>
+    </nav>
+
+    <div class="global-search">
+      <label class="sr-only" for="site-search">Rechercher un cours ou une ressource</label>
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="site-search" type="search"
+             placeholder="Rechercher un cours, TD, corrigé, QCM…"
+             autocomplete="off">
+      <div class="search-results" id="search-results" role="listbox"
+           aria-label="Résultats de recherche" hidden></div>
+    </div>
+  </div>
+</div>
+
+
+
 <!-- COMPTEUR QUOTIDIEN DES VISITES -->
 <section class="daily-visitor-wrap" aria-label="Fréquentation quotidienne">
   <div class="daily-visitor-card">
@@ -1243,6 +1488,15 @@ html[data-theme="dark"] footer { background:#0d1b2a; }
     </div>
   </div>
 </section>
+
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="#top">Accueil</a>
+    <span aria-hidden="true">›</span>
+    <span id="breadcrumb-current" aria-current="page">Toutes les ressources</span>
+  </nav>
+</div>
 
 <main>
 
@@ -1992,8 +2246,200 @@ footer {
 })();
 </script>
 
+
+<script>
+(function () {
+  const searchInput = document.getElementById('site-search');
+  const resultsBox = document.getElementById('search-results');
+  const menuButton = document.getElementById('mobile-nav-toggle');
+  const navLinks = document.getElementById('sticky-nav-links');
+  const breadcrumb = document.getElementById('breadcrumb-current');
+
+  // Indexe les liens pédagogiques existants : PDF, TD, corrigés, QCM et sections.
+  const searchableLinks = Array.from(document.querySelectorAll('main a[href], .main-nav a[href]'))
+    .filter(a => {
+      const label = (a.innerText || a.textContent || '').trim();
+      return label.length > 1 && !a.closest('.module-shortcuts');
+    })
+    .map(a => {
+      const section = a.closest('section[id], #actualites, .navigation-filieres');
+      let category = 'Ressource pédagogique';
+      if (section && section.id === 'economie') category = 'Économie S1';
+      else if (section && section.id === 'gestion') category = 'Gestion S1';
+      else if (section && section.id === 'autres-formations') category = 'Autres formations';
+      else if (section && section.id === 'actualites') category = 'Actualités';
+      else if (a.href.includes('.pdf')) category = 'Document PDF';
+      else if (a.href.toLowerCase().includes('qcm')) category = 'QCM';
+      return { label: label.replace(/\s+/g, ' '), href: a.getAttribute('href'), category };
+    });
+
+  function closeResults() {
+    if (resultsBox) {
+      resultsBox.hidden = true;
+      resultsBox.innerHTML = '';
+    }
+  }
+
+  function renderResults(query) {
+    if (!resultsBox) return;
+    const q = query.trim().toLocaleLowerCase('fr');
+    if (q.length < 2) { closeResults(); return; }
+
+    const matches = searchableLinks
+      .filter(item => (item.label + ' ' + item.category).toLocaleLowerCase('fr').includes(q))
+      .filter((item, index, arr) => arr.findIndex(x => x.href === item.href && x.label === item.label) === index)
+      .slice(0, 12);
+
+    resultsBox.innerHTML = '';
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = 'Aucune ressource trouvée. Essayez un autre mot-clé.';
+      resultsBox.appendChild(empty);
+    } else {
+      matches.forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'search-result';
+        link.href = item.href;
+        link.setAttribute('role', 'option');
+        link.textContent = item.label;
+        const small = document.createElement('small');
+        small.textContent = item.category;
+        link.appendChild(small);
+        link.addEventListener('click', closeResults);
+        resultsBox.appendChild(link);
+      });
+    }
+    resultsBox.hidden = false;
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => renderResults(searchInput.value));
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { closeResults(); searchInput.blur(); }
+      if (event.key === 'Enter' && resultsBox && !resultsBox.hidden) {
+        const first = resultsBox.querySelector('a');
+        if (first) first.click();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.global-search')) closeResults();
+    });
+  }
+
+  if (menuButton && navLinks) {
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.innerHTML = open ? '<span aria-hidden="true">×</span> Fermer' : '<span aria-hidden="true">☰</span> Navigation';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.innerHTML = '<span aria-hidden="true">☰</span> Navigation';
+    }));
+  }
+
+  // Fil d'Ariane dynamique selon la rubrique sélectionnée.
+  function updateBreadcrumb(hash) {
+    if (!breadcrumb) return;
+    const labels = {
+      '#top': 'Accueil',
+      '#actualites': 'Actualités',
+      '#economie': 'Économie S1 · Mathématiques 1',
+      '#gestion': 'Gestion S1 · Mathématiques',
+      '#autres-formations': 'Autres espaces pédagogiques'
+    };
+    breadcrumb.textContent = labels[hash] || 'Toutes les ressources';
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => updateBreadcrumb(link.getAttribute('href')));
+  });
+
+  // Raccourcis de navigation interne vers les catégories de ressources de chaque module.
+  document.querySelectorAll('section.cours').forEach((section, index) => {
+    const headings = Array.from(section.querySelectorAll('h3'));
+    if (!headings.length) return;
+    const shortcuts = document.createElement('nav');
+    shortcuts.className = 'module-shortcuts';
+    shortcuts.setAttribute('aria-label', 'Navigation dans le module');
+    headings.forEach((heading, i) => {
+      if (!heading.id) heading.id = 'module-' + (index + 1) + '-ressource-' + (i + 1);
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent.trim().replace(/^[^\p{L}\p{N}]+/u, '');
+      shortcuts.appendChild(link);
+    });
+    const firstHeading = section.querySelector('.section-title');
+    if (firstHeading && firstHeading.parentNode) {
+      firstHeading.insertAdjacentElement('afterend', shortcuts);
+    } else {
+      section.insertBefore(shortcuts, section.firstChild);
+    }
+  });
+
+  // Met à jour le fil d'Ariane lorsque l'utilisateur navigue par défilement.
+  if ('IntersectionObserver' in window) {
+    const observed = ['actualites', 'economie', 'gestion', 'autres-formations']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) updateBreadcrumb('#' + visible.target.id);
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: [0, .1, .3] });
+    observed.forEach(section => observer.observe(section));
+  }
+})();
+</script>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
