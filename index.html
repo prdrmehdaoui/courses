@@ -4,6 +4,9 @@
 
 
 
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -612,6 +615,142 @@ footer .top-link:hover {
 </style>
 
 
+<style>
+
+/* --- COMPTEUR QUOTIDIEN : accueil chaleureux et cohérent avec la charte --- */
+.daily-visitor-wrap {
+    max-width: 950px;
+    margin: 1.25rem auto .4rem;
+    padding: 0 1.2rem;
+}
+.daily-visitor-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(205px, 245px);
+    align-items: center;
+    gap: 1.15rem;
+    overflow: hidden;
+    padding: 1.15rem 1.35rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(201,156,69,.22), transparent 34%),
+        linear-gradient(115deg, #142f49 0%, #1d4c6b 62%, #176b70 100%);
+    border: 1px solid rgba(201,156,69,.55);
+    border-radius: 15px;
+    box-shadow: 0 7px 22px rgba(23,54,83,.12);
+}
+.visitor-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border: 1px solid rgba(240,209,139,.65);
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    box-shadow: 0 0 0 7px rgba(255,255,255,.035);
+}
+.visitor-icon {
+    color: #f0d18b;
+    font-size: 1.85rem;
+    line-height: 1;
+}
+.visitor-orbit-dot {
+    position: absolute;
+    top: 5px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #67d6a5;
+    border: 2px solid #173d59;
+}
+.visitor-copy { min-width: 0; }
+.visitor-eyebrow {
+    display: block;
+    margin-bottom: .25rem;
+    color: #f0d18b;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: 1.45px;
+}
+.visitor-copy h2 {
+    margin: 0 0 .2rem;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+.visitor-copy p {
+    margin: 0;
+    color: #d6e5ef;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+.visitor-count-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 86px;
+    padding: .55rem .8rem;
+    text-align: center;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 11px;
+    backdrop-filter: blur(5px);
+}
+.visitor-count-label {
+    color: #dbe8ef;
+    font-size: .58rem;
+    font-weight: 800;
+    letter-spacing: .75px;
+    line-height: 1.4;
+}
+.visitor-count-panel strong {
+    display: block;
+    margin: .05rem 0;
+    color: #f4d58f;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+.visitor-count-foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #d6e5ef;
+    font-size: .65rem;
+}
+.visitor-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #67d6a5;
+    box-shadow: 0 0 0 3px rgba(103,214,165,.14);
+}
+@media (max-width: 650px) {
+    .daily-visitor-wrap { padding: 0 1rem; }
+    .daily-visitor-card {
+        grid-template-columns: auto minmax(0,1fr);
+        gap: .85rem;
+        padding: 1rem;
+    }
+    .visitor-orbit { width: 50px; height: 50px; }
+    .visitor-icon { font-size: 1.5rem; }
+    .visitor-copy h2 { font-size: 1rem; }
+    .visitor-copy p { font-size: .74rem; }
+    .visitor-count-panel {
+        grid-column: 1 / -1;
+        min-height: auto;
+        padding: .65rem;
+    }
+    .visitor-count-panel strong { font-size: 1.8rem; }
+}
+
+</style>
 </head>
 
 <style>
@@ -902,6 +1041,29 @@ footer .top-link:hover {
 
   </div>
 </header>
+
+
+<!-- COMPTEUR QUOTIDIEN DES VISITES -->
+<section class="daily-visitor-wrap" aria-label="Fréquentation quotidienne">
+  <div class="daily-visitor-card">
+    <div class="visitor-orbit" aria-hidden="true">
+      <span class="visitor-orbit-dot"></span>
+      <span class="visitor-icon">✦</span>
+    </div>
+    <div class="visitor-copy">
+      <span class="visitor-eyebrow">LA COMMUNAUTÉ PÉDAGOGIQUE</span>
+      <h2 id="visitor-title">Bienvenue sur votre espace pédagogique</h2>
+      <p id="visitor-message" aria-live="polite">
+        Chaque visite contribue à faire vivre cet espace de partage des connaissances.
+      </p>
+    </div>
+    <div class="visitor-count-panel">
+      <span class="visitor-count-label">VISITES ENREGISTRÉES AUJOURD’HUI</span>
+      <strong id="daily-visitor-count" aria-live="polite">—</strong>
+      <span class="visitor-count-foot"><span class="visitor-live-dot"></span> Compteur quotidien</span>
+    </div>
+  </div>
+</section>
 
 <main>
 
@@ -1332,288 +1494,77 @@ footer {
     }
 }
 </style>
-</body>
-</html>
 
+<script>
+/*
+ * Compteur collectif quotidien.
+ * Le nombre est partagé entre les visiteurs grâce à CountAPI.
+ * Un même navigateur est comptabilisé une seule fois par jour (stockage local).
+ */
+(function () {
+    const countElement = document.getElementById('daily-visitor-count');
+    const messageElement = document.getElementById('visitor-message');
+    const titleElement = document.getElementById('visitor-title');
 
+    if (!countElement || !messageElement || !titleElement) return;
 
+    // Date locale du navigateur : le compteur change de clé à chaque nouveau jour.
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const dateKey = `${year}-${month}-${day}`;
 
+    // Identifiant public propre à ce site ; il ne contient aucune donnée personnelle.
+    const namespace = 'prdrmehdaoui-github-io-courses';
+    const counterKey = `visiteurs-${dateKey}`;
+    const apiBase = 'https://countapi.mileshilliard.com/api/v1';
+    const localMarker = `visitor-counted-${dateKey}`;
 
+    async function updateDailyCounter() {
+        try {
+            let endpoint;
 
-    <ul class="grille">
-        <li><a href="./TD1_Mathématiques1_Economie.pdf">📄 TD 1</a></li>
-        <li><a href="./TD2_Mathematiques1_Economie.pdf">📄 TD 2</a></li>
-        <li><a href="./TD3_Mathematiques1_Economie.pdf">📄 TD 3</a></li>
-        <li><a href="./TD4_Mathematiques1_Economie.pdf">📄 TD 4</a></li>
-    </ul>
+            // Une seule incrémentation par navigateur et par jour.
+            if (localStorage.getItem(localMarker) === '1') {
+                endpoint = `${apiBase}/get/${namespace}_${counterKey}`;
+            } else {
+                endpoint = `${apiBase}/hit/${namespace}_${counterKey}`;
+            }
 
-    <h3>✅ Solutions détaillées</h3>
+            const response = await fetch(endpoint, { cache: 'no-store' });
+            if (!response.ok) throw new Error('Service de comptage indisponible');
 
-    <ul class="grille">
-        <li><a href="./Corrige_TD1_Mathematiques1.pdf">📘 Solution TD 1</a></li>
-        <li><a href="./Corrige_TD2_Mathematiques1.pdf">📘 Solution TD 2</a></li>
-        <li><a href="./Corrige_TD3_Mathematiques1.pdf">📘 Solution TD 3</a></li>
-        <li><a href="./Corrige_TD4_Mathematiques1.pdf">📘 Solution TD 4</a></li>
-    </ul>
+            const data = await response.json();
+            const count = Number(data.value);
 
-    <h3>🎯 Autoévaluation – Économie S1</h3>
+            if (!Number.isFinite(count) || count < 1) {
+                throw new Error('Valeur du compteur invalide');
+            }
 
-    <div class="qcm">
+            // Marquer le navigateur après une réponse valide du service.
+            localStorage.setItem(localMarker, '1');
 
-        <a href="./qcm_economie_20_versions.html"
-           target="_blank"
-           rel="noopener noreferrer">
-            📝 Accéder au QCM d'Économie S1
-        </a>
-
-        <p class="qcm-info">
-            10 questions aléatoires – 2 points par question –
-            Note sur 20.
-        </p>
-
-        <p class="qcm-info">
-            Questions élaborées à partir du cours et des TD
-            d'Économie S1.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- PARCOURS GESTION S1 -->
-
-<section class="cours gestion" id="gestion">
-
-    <div class="section-title">
-        <div class="filiere-icon">📈</div>
-        <div>
-            <h2>Mathématiques – Gestion S1</h2>
-            <p>Filière Gestion · Premier semestre</p>
-        </div>
-    </div>
-
-     <h3>📚 Syllabus </h3>
-
-    <ul>
-        <li>
-            <a href="./Syllabus_Mathematiques.pdf">
-               📚 Syllabus du module Mathématiques (PDF)
-            </a>
-        </li>
-    </ul>
-    
-    <h3>📖 Cours magistral</h3>
-
-    <ul>
-        <li>
-            <a href="./COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">
-                📄 Cours Mathématiques (PDF)
-            </a>
-        </li>
-    </ul>
-
-    <h3>✍️ Travaux dirigés</h3>
-
-    <ul class="grille">
-        <li><a href="./TD1_Mathématiques.pdf">📄 TD 1</a></li>
-        <li><a href="./TD2_Mathematiques.pdf">📄 TD 2</a></li>
-        <li><a href="./TD3_Mathematiques.pdf">📄 TD 3</a></li>
-        <li><a href="./TD4_Mathematiques.pdf">📄 TD 4</a></li>
-    </ul>
-
-    <h3>✅ Solutions détaillées</h3>
-
-    <ul class="grille">
-        <li><a href="./Corrige_TD1_Mathematiques.pdf">📘 Solution TD 1</a></li>
-        <li><a href="./Corrige_TD2_Mathematiques.pdf">📘 Solution TD 2</a></li>
-        <li><a href="./Corrige_TD3_Mathematiques.pdf">📘 Solution TD 3</a></li>
-        <li><a href="./Corrige_TD4_Mathematiques.pdf">📘 Solution TD 4</a></li>
-    </ul>
-
-    <h3>🎯 Autoévaluation – Gestion S1</h3>
-
-    <div class="qcm">
-
-        <a href="./qcm_gestion_20_versions.html"
-           target="_blank"
-           rel="noopener noreferrer">
-            📝 Accéder au QCM de Gestion S1
-        </a>
-
-        <p class="qcm-info">
-            10 questions aléatoires – 2 points par question –
-            Note sur 20.
-        </p>
-
-        <p class="qcm-info">
-            Questions élaborées à partir du cours et des TD
-            de Gestion S1.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- AUTRES FORMATIONS EN COURS -->
-
-<section class="projets" id="autres-formations">
-
-    <div class="projets-heading">
-        <h2>🎓 Autres espaces pédagogiques</h2>
-        <p>
-            De nouveaux espaces de formation seront progressivement
-            mis à la disposition des étudiants.
-        </p>
-    </div>
-
-    <div class="projets-grid">
-
-        <article class="projet-card">
-            <div class="projet-icon">📊</div>
-            <div>
-                <h3>Économie S2</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📈</div>
-            <div>
-                <h3>Gestion S2</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📉</div>
-            <div>
-                <h3>Économétrie S6</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">🧮</div>
-            <div>
-                <h3>Cycle d'Ingénieur en Finance & Actuariat</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">💻</div>
-            <div>
-                <h3>Informatique Appliquée (S2)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">💻</div>
-            <div>
-                <h3>Informatique Appliquée (S4)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-
-
-<footer>
-    <div class="footer-content">
-        <img src="Mohamed-Mehdaoui.jpg" alt="Pr. Mohamed MEHDAOUI" class="footer-photo">
-        <div class="footer-info">
-            <div><strong>Pr. Mohamed MEHDAOUI</strong> – Département d’Économie et de Gestion</div>
-            <div>Faculté d’Économie et de Gestion d’Errachidia (FEGE) • Université Moulay Ismaïl</div>
-            <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
-            <div class="footer-sub">© 2026 Pr. Mohamed MEHDAOUI – Tous droits réservés</div>
-            <a href="#top" class="top-link">↑ Retour en haut</a>
-        </div>
-    </div>
-</footer>
-
-<style>
-footer {
-    background: #193b59;
-    color: #fff;
-    padding: 24px 20px;
-    border-top: 5px solid #c9a34e;
-}
-
-.footer-content {
-    max-width: 950px;
-    margin: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 25px;
-}
-
-.footer-photo {
-    width: 115px;
-    height: 115px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 25%;
-    border: 3px solid #d5b15b;
-    padding: 3px;
-    background: #fff;
-    flex-shrink: 0;
-    box-shadow: 0 3px 12px rgba(0,0,0,.25);
-    margin: 0;
-}
-
-.footer-info {
-    flex: 1;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.footer-info strong {
-    color: #fff;
-    font-size: 15px;
-}
-
-.footer-sub {
-    color: #c4d3e1;
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.top-link {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 7px 18px;
-    border: 1px solid #d5b15b;
-    border-radius: 25px;
-    color: #f0cf7b;
-    text-decoration: none;
-    font-size: 13px;
-    transition: .3s;
-}
-
-.top-link:hover {
-    background: #d5b15b;
-    color: #193b59;
-}
-
-@media (max-width: 600px) {
-    .footer-content {
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
+            countElement.textContent = count.toLocaleString('fr-FR');
+            titleElement.textContent = count === 1
+                ? 'Vous inaugurez les visites du jour !'
+                : 'Merci de faire vivre cet espace pédagogique !';
+            messageElement.textContent = count === 1
+                ? 'Vous êtes le premier visiteur enregistré aujourd’hui. Bonne exploration !'
+                : `Vous êtes le ${count.toLocaleString('fr-FR')}ᵉ visiteur enregistré aujourd’hui. Bonne consultation !`;
+        } catch (error) {
+            // Le site reste entièrement utilisable même si le service tiers est indisponible.
+            countElement.textContent = '—';
+            titleElement.textContent = 'Bienvenue sur votre espace pédagogique';
+            messageElement.textContent = 'Le compteur quotidien est momentanément indisponible. Les ressources restent accessibles normalement.';
+            console.warn('Compteur quotidien :', error);
+        }
     }
 
-    .footer-info {
-        text-align: center;
-    }
-}
-</style>
+    updateDailyCounter();
+})();
+</script>
+
 </body>
 </html>
 
