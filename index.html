@@ -1051,10 +1051,8 @@ footer .top-link:hover {
       <span class="visitor-icon">✦</span>
     </div>
     <div class="visitor-copy">
-      <span class="visitor-eyebrow">LA COMMUNAUTÉ PÉDAGOGIQUE</span>
       <h2 id="visitor-title">Bienvenue sur votre espace pédagogique</h2>
       <p id="visitor-message" aria-live="polite">
-        Chaque visite contribue à faire vivre cet espace de partage des connaissances.
       </p>
     </div>
     <div class="visitor-count-panel">
@@ -1498,8 +1496,6 @@ footer {
 <script>
 /*
  * Compteur collectif quotidien.
- * Le nombre est partagé entre les visiteurs grâce à CountAPI.
- * Un même navigateur est comptabilisé une seule fois par jour (stockage local).
  */
 (function () {
     const countElement = document.getElementById('daily-visitor-count');
@@ -1515,7 +1511,6 @@ footer {
     const day = String(now.getDate()).padStart(2, '0');
     const dateKey = `${year}-${month}-${day}`;
 
-    // Identifiant public propre à ce site ; il ne contient aucune donnée personnelle.
     const namespace = 'prdrmehdaoui-github-io-courses';
     const counterKey = `visiteurs-${dateKey}`;
     const apiBase = 'https://countapi.mileshilliard.com/api/v1';
