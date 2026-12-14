@@ -221,6 +221,31 @@ footer {
         margin: .4rem 0;
     }
 }
+
+/* Chronomètre de l'épreuve */
+.chrono-qcm {
+    max-width: 420px;
+    margin: .8rem auto 1.2rem;
+    padding: .7rem 1rem;
+    text-align: center;
+    color: #153a5b;
+    background: #fff8e8;
+    border: 1px solid #d4a23a;
+    border-radius: .5rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.chrono-qcm strong {
+    color: #16816d;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+}
+.chrono-qcm.termine {
+    background: #edf8f5;
+    border-color: #16816d;
+}
+
 </style>
 </head>
 
@@ -240,6 +265,9 @@ footer {
     </div>
 
     <p id="progression-qcm" style="text-align:center;font-weight:bold;color:#16816d;">Préparation de la première version...</p>
+    <div id="chrono-qcm" class="chrono-qcm" role="status" aria-live="polite">
+        ⏱️ Vous travaillez depuis <strong id="chrono-temps">00:00</strong>
+    </div>
     <div id="quiz-container"></div>
 
     <div class="actions">
@@ -1568,6 +1596,78 @@ const BANQUE_QUESTIONS = [
    VARIABLES DU QCM
 ===================================================== */
 
+
+/* =====================================================
+   CHRONOMÈTRE : temps écoulé pour chaque version du QCM
+===================================================== */
+let chronoDebut = null;
+let chronoIntervalle = null;
+let chronoDureeFinale = 0;
+
+function formaterDuree(secondes) {
+    const total = Math.max(0, Math.floor(secondes));
+    const heures = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+
+    if (heures > 0) {
+        return String(heures).padStart(2, "0") + ":" +
+               String(minutes).padStart(2, "0") + ":" +
+               String(secs).padStart(2, "0");
+    }
+    return String(minutes).padStart(2, "0") + ":" +
+           String(secs).padStart(2, "0");
+}
+
+function actualiserChronometre() {
+    if (chronoDebut === null) return;
+    const ecoule = (Date.now() - chronoDebut) / 1000;
+    const affichage = document.getElementById("chrono-temps");
+    if (affichage) affichage.textContent = formaterDuree(ecoule);
+}
+
+function demarrerChronometre() {
+    if (chronoIntervalle !== null) {
+        clearInterval(chronoIntervalle);
+        chronoIntervalle = null;
+    }
+
+    chronoDebut = Date.now();
+    chronoDureeFinale = 0;
+
+    const bloc = document.getElementById("chrono-qcm");
+    if (bloc) {
+        bloc.classList.remove("termine");
+        bloc.innerHTML = '⏱️ Vous travaillez depuis <strong id="chrono-temps">00:00</strong>';
+    }
+
+    actualiserChronometre();
+    chronoIntervalle = setInterval(actualiserChronometre, 1000);
+}
+
+function arreterChronometre() {
+    if (chronoDebut === null) return formaterDuree(chronoDureeFinale);
+
+    chronoDureeFinale = (Date.now() - chronoDebut) / 1000;
+    actualiserChronometre();
+
+    if (chronoIntervalle !== null) {
+        clearInterval(chronoIntervalle);
+        chronoIntervalle = null;
+    }
+
+    chronoDebut = null;
+
+    const bloc = document.getElementById("chrono-qcm");
+    if (bloc) {
+        bloc.classList.add("termine");
+        bloc.innerHTML = '✓ Épreuve terminée — Temps total : <strong id="chrono-temps">' +
+            formaterDuree(chronoDureeFinale) + '</strong>';
+    }
+
+    return formaterDuree(chronoDureeFinale);
+}
+
 let questionsActuelles = [];
 let qcmValide = false;
 
@@ -1691,6 +1791,7 @@ function genererQCM() {
     }
 
     qcmValide = false;
+    demarrerChronometre();
     document.getElementById("resultat-box").style.display = "none";
     document.getElementById("btn-valider").style.display = "inline-block";
 
@@ -1748,6 +1849,7 @@ function validerQCM() {
     if (qcmValide) return;
 
     qcmValide = true;
+    const tempsTotal = arreterChronometre();
 
     let score = 0;
 
@@ -1820,6 +1922,7 @@ function validerQCM() {
 
     }
 
+    mentionEl.textContent += " Temps consacré à cette version : " + tempsTotal + ".";
     resBox.style.display = "block";
 
     document.getElementById("btn-valider").style.display = "none";
@@ -1848,5 +1951,8 @@ window.addEventListener("DOMContentLoaded", function() {
 
 </body>
 </html>
+
+
+
 
 
