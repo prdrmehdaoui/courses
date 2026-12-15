@@ -17,7 +17,7 @@
 header .main-nav{
   position:relative; display:flex !important; flex-wrap:nowrap !important;
   align-items:flex-end; justify-content:center; gap:0 !important;
-  width:100%; max-width:1100px; margin:30px auto 0 !important;
+  width:100%; margin:0 !important;
   padding:132px 0 0 !important; border:0 !important; background:none !important;
 }
 header .main-nav a{
@@ -67,14 +67,20 @@ header .main-nav a:nth-of-type(7){--i:6}
 .stairs-title.notrans,.stairs-title.notrans .ch,.stairs-title.notrans::after{transition:none !important}
 .stairs-svg{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:2; transition:opacity .6s ease}
 
+.stairs-wrap{position:relative; width:100%; max-width:1100px; margin:30px auto 0}
+.stairs-scroll{position:relative}
+
+/* Téléphone : même escalier, zone qui défile horizontalement (la caméra suit les étudiants) */
 @media (max-width:820px){
-  header .main-nav{flex-direction:column !important; align-items:stretch; padding-top:70px !important}
+  .stairs-wrap{margin-top:22px}
+  .stairs-scroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; overscroll-behavior-x:contain}
+  .stairs-scroll::-webkit-scrollbar{display:none}
+  header .main-nav{min-width:790px; padding-top:178px !important}
   header .main-nav a{
-    height:auto; min-height:46px; align-items:center; justify-content:flex-start; text-align:left;
-    margin:0 0 -1px calc(var(--i) * 14px) !important; border-radius:8px !important;
-    box-shadow:inset 4px 0 0 rgba(56,189,248,.95) !important; padding:10px 14px !important;
+    font-size:.78rem; height:calc(66px + var(--i) * 26px);
+    padding:12px 6px 6px !important;
   }
-  .stairs-svg{display:none}
+  .stairs-title{font-size:clamp(1.05rem,5.4vw,1.5rem); padding:0 14px; box-sizing:border-box}
 }
 
 /* Étudiants diplômés : silhouettes lumineuses, cycle de marche en CSS */
@@ -667,14 +673,26 @@ header .main-nav a:nth-of-type(7){--i:6}
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */
 (function () {
   var TEXT = 'Tracez votre chemin vers le succès';
-  var BASE = 64, STEP = 34;              // hauteur de la 1re marche / écart entre marches (px)
+  var cfg = { base: 64, step: 34, fig: 1.02 };   // hauteur de la 1re marche / écart entre marches / taille des étudiants
   var nav = document.querySelector('header .main-nav');
   if (!nav) return;
   var NS = 'http://www.w3.org/2000/svg';
   var mqSmall = window.matchMedia('(max-width:820px)');
   var mqStill = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var hoverNone = window.matchMedia('(hover:none)');
+  function config() { cfg = mqSmall.matches ? { base: 66, step: 26, fig: 0.86 } : { base: 64, step: 34, fig: 1.02 }; }
+  config();
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var links = function () { return Array.prototype.slice.call(nav.querySelectorAll(':scope > a')); };
+
+  // Enveloppe : le titre reste centré à l'écran, l'escalier peut défiler (téléphone)
+  var box = document.createElement('div'); box.className = 'stairs-wrap';
+  var sc = document.createElement('div'); sc.className = 'stairs-scroll';
+  nav.parentNode.insertBefore(box, nav); box.appendChild(sc); sc.appendChild(nav);
+  var lastTouch = 0;
+  ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+    sc.addEventListener(ev, function () { lastTouch = Date.now(); }, { passive: true });
+  });
 
   // Ordre de départ aléatoire : aucune rubrique n'est favorisée au chargement
   var ls = links();
@@ -697,18 +715,21 @@ header .main-nav a:nth-of-type(7){--i:6}
     wrap.appendChild(w); if (wi < TEXT.split(' ').length - 1) wrap.appendChild(document.createTextNode(' '));
   });
   title.appendChild(wrap);
-  nav.insertBefore(title, nav.firstChild);
+  box.insertBefore(title, sc);
 
   function layout() {
     links().forEach(function (a, i) {
       a.style.setProperty('--i', i);
-      a.style.height = mqSmall.matches ? '' : (BASE + i * STEP) + 'px';
+      a.style.height = (cfg.base + i * cfg.step) + 'px';
     });
   }
   layout();
 
   var run = 0, svg = null;
-  var hovered = function () { return nav.matches(':hover') || nav.contains(document.activeElement); };
+  var hovered = function () {
+    return (!hoverNone.matches && nav.matches(':hover')) || nav.contains(document.activeElement) ||
+           Date.now() - lastTouch < 6000;          // un doigt vient de toucher : on ne déplace rien
+  };
 
 
   // ---- Étudiants diplômés (silhouettes SVG) ----
@@ -753,7 +774,7 @@ header .main-nav a:nth-of-type(7){--i:6}
     return g;
   }
   function place(fig, pt) {
-    fig.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y + 3).toFixed(1) + ') scale(1.02)');
+    fig.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y + 3).toFixed(1) + ') scale(' + cfg.fig + ')');
   }
   function toss(fig, h, delay) {
     var cap = fig.querySelector('.cap');
@@ -837,6 +858,10 @@ header .main-nav a:nth-of-type(7){--i:6}
         var want = Math.min(n, Math.ceil(q * n * 1.1));
         while (shown < want) chars[shown++].classList.add('on');
         lit(g, pF.x); lit(g, pM.x);
+        if (sc.scrollWidth > sc.clientWidth + 4 && Date.now() - lastTouch > 2500) {   // la caméra suit
+          var tgt = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, pF.x - sc.clientWidth * 0.55));
+          sc.scrollLeft += (tgt - sc.scrollLeft) * 0.14;
+        }
         if (t < 1) requestAnimationFrame(frame); else res();
       }
       requestAnimationFrame(frame);
@@ -890,12 +915,14 @@ header .main-nav a:nth-of-type(7){--i:6}
     var id = ++run;
     if (svg) { svg.remove(); svg = null; }
     links().forEach(function (a) { a.classList.remove('lit'); });
-    layout(); resetText();
-    if (mqSmall.matches || mqStill.matches) {          // version statique
+    config(); layout(); resetText();
+    if (mqStill.matches) {                              // version statique
       chars.forEach(function (c) { c.classList.add('on'); }); title.classList.add('done'); return;
     }
     await sleep(700);
     while (id === run) {
+      if (sc.scrollWidth > sc.clientWidth + 4 && Date.now() - lastTouch > 2500) sc.scrollTo({ left: 0, behavior: 'smooth' });
+      await sleep(sc.scrollLeft > 4 ? 700 : 0);
       var g = geometry(), o = build(g);
       await sleep(900); if (id !== run) return;
       await climb(id, g, o); if (id !== run) return;
@@ -922,137 +949,6 @@ header .main-nav a:nth-of-type(7){--i:6}
 <script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
