@@ -12,6 +12,87 @@
 
 <link rel="stylesheet" href="style.css">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
+<style id="escalier-succes">
+/* ===== ESCALIER DU SUCCÈS : navigation en marches, rotation équitable ===== */
+header .main-nav{
+  position:relative; display:flex !important; flex-wrap:nowrap !important;
+  align-items:flex-end; justify-content:center; gap:0 !important;
+  width:100%; max-width:1100px; margin:30px auto 0 !important;
+  padding:132px 0 0 !important; border:0 !important; background:none !important;
+}
+header .main-nav a{
+  --i:0; flex:1 1 0; min-width:0; box-sizing:border-box;
+  display:flex !important; align-items:flex-start; justify-content:center;
+  height:calc(64px + var(--i) * 34px);
+  margin:0 0 0 -1px !important; padding:14px 8px 8px !important;
+  text-align:center; font-size:.86rem; font-weight:600; line-height:1.25;
+  color:#fff !important; text-decoration:none !important;
+  border:1px solid rgba(255,255,255,.20) !important; border-bottom:0 !important;
+  border-radius:8px 8px 0 0 !important;
+  background:linear-gradient(180deg,rgba(56,189,248,.32),rgba(30,58,138,.62)) !important;
+  box-shadow:inset 0 4px 0 rgba(56,189,248,.9) !important;
+  transition:filter .5s ease, box-shadow .5s ease, height .95s cubic-bezier(.65,0,.35,1);
+}
+header .main-nav a:hover,header .main-nav a:focus-visible{filter:brightness(1.35);outline:none}
+header .main-nav a.lit{
+  filter:brightness(1.28);
+  box-shadow:inset 0 4px 0 #bae6fd, 0 -8px 22px -6px rgba(56,189,248,.75) !important;
+}
+header .main-nav a:nth-of-type(1){--i:0} header .main-nav a:nth-of-type(2){--i:1}
+header .main-nav a:nth-of-type(3){--i:2} header .main-nav a:nth-of-type(4){--i:3}
+header .main-nav a:nth-of-type(5){--i:4} header .main-nav a:nth-of-type(6){--i:5}
+header .main-nav a:nth-of-type(7){--i:6}
+
+.stairs-title{
+  position:absolute; top:8px; left:0; right:0; z-index:3; text-align:center; pointer-events:none;
+  font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:600;
+  font-size:clamp(1.3rem,2.8vw,2.1rem); letter-spacing:.01em; color:#f1f8ff;
+  text-shadow:0 2px 22px rgba(56,189,248,.28);
+  transition:opacity .55s ease, text-shadow .9s ease;
+}
+.stairs-title::after{
+  content:""; display:block; height:2px; width:0; margin:10px auto 0;
+  background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,transparent);
+  transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.stairs-title.done{text-shadow:0 0 26px rgba(125,211,252,.7)}
+.stairs-title.done::after{width:min(340px,60%)}
+.stairs-title.out{opacity:0}
+.stairs-title .w{display:inline-block; white-space:nowrap}
+.stairs-title .ch{
+  display:inline-block; opacity:0; transform:translateY(10px); filter:blur(6px);
+  transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s ease;
+}
+.stairs-title .ch.on{opacity:1; transform:none; filter:none}
+.stairs-title.notrans,.stairs-title.notrans .ch,.stairs-title.notrans::after{transition:none !important}
+.stairs-svg{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:2; transition:opacity .6s ease}
+
+@media (max-width:820px){
+  header .main-nav{flex-direction:column !important; align-items:stretch; padding-top:70px !important}
+  header .main-nav a{
+    height:auto; min-height:46px; align-items:center; justify-content:flex-start; text-align:left;
+    margin:0 0 -1px calc(var(--i) * 14px) !important; border-radius:8px !important;
+    box-shadow:inset 4px 0 0 rgba(56,189,248,.95) !important; padding:10px 14px !important;
+  }
+  .stairs-svg{display:none}
+}
+
+/* Étudiants diplômés : silhouettes lumineuses, cycle de marche en CSS */
+.stfig .leg{transform-origin:0px -27px; animation:st-swing .62s ease-in-out infinite alternate}
+.stfig .l2{animation-direction:alternate-reverse}
+.stfig .a2{transform-origin:-2px -56px; animation:st-swing2 .62s ease-in-out infinite alternate-reverse}
+.stfig .a1{transform-origin:1px -55px; animation:st-swing3 .62s ease-in-out infinite alternate}
+.stfig .bob{animation:st-bob .31s ease-in-out infinite alternate}
+.stfig.st-f .leg,.stfig.st-f .a1,.stfig.st-f .a2,.stfig.st-f .bob{animation-delay:-.21s}
+.stfig.stand .leg,.stfig.stand .a1,.stfig.stand .a2,.stfig.stand .bob{animation:none}
+.stfig.cheer .a1{transform:rotate(-125deg); transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.stfig{transition:opacity .9s ease; filter:drop-shadow(0 0 5px rgba(125,211,252,.55))}
+@keyframes st-swing{from{transform:rotate(-24deg)} to{transform:rotate(24deg)}}
+@keyframes st-swing2{from{transform:rotate(-14deg)} to{transform:rotate(14deg)}}
+@keyframes st-swing3{from{transform:rotate(-4deg)} to{transform:rotate(9deg)}}
+@keyframes st-bob{from{transform:translateY(0)} to{transform:translateY(-1.7px)}}
+</style>
+
 </head>
 
 <body>
@@ -581,9 +662,409 @@
 })();
                 
 </script>
+<script id="escalier-succes-js">
+/* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
+   Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */
+(function () {
+  var TEXT = 'Tracez votre chemin vers le succès';
+  var BASE = 64, STEP = 34;              // hauteur de la 1re marche / écart entre marches (px)
+  var nav = document.querySelector('header .main-nav');
+  if (!nav) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var mqSmall = window.matchMedia('(max-width:820px)');
+  var mqStill = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var links = function () { return Array.prototype.slice.call(nav.querySelectorAll(':scope > a')); };
+
+  // Ordre de départ aléatoire : aucune rubrique n'est favorisée au chargement
+  var ls = links();
+  for (var i = ls.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = ls[i]; ls[i] = ls[j]; ls[j] = t;
+  }
+  ls.forEach(function (a) { nav.appendChild(a); });
+
+  // Titre : lettres individuelles pour l'écriture progressive
+  var title = document.createElement('div');
+  title.className = 'stairs-title'; title.setAttribute('aria-label', TEXT);
+  var wrap = document.createElement('span'); wrap.setAttribute('aria-hidden', 'true');
+  var chars = [];
+  TEXT.split(' ').forEach(function (word, wi) {
+    var w = document.createElement('span'); w.className = 'w';
+    word.split('').forEach(function (c) {
+      var s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+      w.appendChild(s); chars.push(s);
+    });
+    wrap.appendChild(w); if (wi < TEXT.split(' ').length - 1) wrap.appendChild(document.createTextNode(' '));
+  });
+  title.appendChild(wrap);
+  nav.insertBefore(title, nav.firstChild);
+
+  function layout() {
+    links().forEach(function (a, i) {
+      a.style.setProperty('--i', i);
+      a.style.height = mqSmall.matches ? '' : (BASE + i * STEP) + 'px';
+    });
+  }
+  layout();
+
+  var run = 0, svg = null;
+  var hovered = function () { return nav.matches(':hover') || nav.contains(document.activeElement); };
+
+
+  // ---- Étudiants diplômés (silhouettes SVG) ----
+  var CAP = '<g class="cap"><path d="M-4.8,-70.5 L8,-70.5 L7.2,-67 Q1.5,-65 -3.8,-67Z" fill="#0a1647"/>' +
+    '<polygon points="-11,-73.6 2.5,-77.8 16,-73.6 2.5,-69.4" fill="#0a1647" stroke="#f5c542" stroke-width=".9" stroke-linejoin="round"/>' +
+    '<circle cx="2.5" cy="-73.6" r="1.1" fill="#f5c542"/>' +
+    '<path d="M2.5,-73.6 L14,-73.1 L14.6,-67" stroke="#f5c542" stroke-width="1" fill="none" stroke-linecap="round"/>' +
+    '<path d="M14.6,-67.4 L13.2,-62.6 M14.6,-67.4 L14.6,-62.2 M14.6,-67.4 L16,-62.6" stroke="#f5c542" stroke-width="1.1" stroke-linecap="round"/></g>';
+  var HEAD = '<rect x="-1.2" y="-61.5" width="5" height="4.5" fill="#fdebd0"/>' +
+    '<circle cx="1.5" cy="-66" r="6.3" fill="#fdebd0"/>' +
+    '<path d="M7.4,-66.6 L9.5,-64.6 L7.4,-63.8Z" fill="#fdebd0"/>' +
+    '<path d="M-4.6,-67 Q-5.4,-73.8 1.5,-73.4 Q8.4,-73.8 7.6,-67.4 Q4,-71.6 -0.5,-70.6 Q-3,-70 -4.6,-67Z" fill="#1b2559"/>';
+  var SHOE = '<path d="M-3.2,-3.4 Q3,-6.4 9.6,-3.4 L9.6,0 L-3.2,0Z" fill="#0a1647" stroke="#7dd3fc" stroke-width=".6"/>';
+  var LEGS = '<g class="leg l2"><path d="M0,-27 L0,-4" stroke="#8fc3ec" stroke-width="5" stroke-linecap="round"/>' + SHOE + '</g>' +
+             '<g class="leg l1"><path d="M0,-27 L0,-4" stroke="#d8ecfc" stroke-width="5" stroke-linecap="round"/>' + SHOE + '</g>';
+  var ARM2 = '<g class="arm a2"><path d="M-2,-56 L-5,-41" stroke="#9fd3fa" stroke-width="4.4" stroke-linecap="round"/>' +
+             '<circle cx="-5.3" cy="-39.6" r="2.2" fill="#fdebd0"/></g>';
+  var ARM1 = '<g class="arm a1"><path d="M0,-56 Q9,-55 15,-45 L9.5,-42.5 Q5,-48 0,-50Z" fill="url(#stgown)" stroke="rgba(30,58,138,.3)" stroke-width=".6"/>' +
+    '<circle cx="12.6" cy="-43.4" r="2.2" fill="#fdebd0"/>' +
+    '<g transform="rotate(-28 12.6 -43.4)"><rect x="6" y="-45.4" width="14" height="4" rx="2" fill="#fde68a" stroke="#e0a526" stroke-width=".6"/>' +
+    '<rect x="11.6" y="-45.5" width="2" height="4.2" fill="#38bdf8"/></g></g>';
+  var MALE = '<g class="bob">' + LEGS + ARM2 +
+    '<path d="M-8.5,-57 Q1,-61 9.5,-57 L12,-24 Q0,-20.5 -12,-24Z" fill="url(#stgown)"/>' +
+    '<path d="M-3,-52 Q-4,-38 -5,-23" stroke="rgba(30,58,138,.22)" stroke-width="1" fill="none"/>' +
+    '<path d="M6,-56.5 L10.6,-24" stroke="#e0a526" stroke-width="2" fill="none"/>' +
+    '<path d="M-1,-58 L4,-52 L9,-57" stroke="#e0a526" stroke-width="1.5" fill="none" stroke-linejoin="round"/>' +
+    HEAD + ARM1 + CAP + '</g>';
+  var FEMALE = '<g class="bob">' + LEGS + ARM2 +
+    '<path d="M-5,-70 Q-12,-63 -9,-50 Q-4,-54 -1.5,-61Z" fill="#1b2559" stroke="rgba(125,211,252,.5)" stroke-width=".5"/>' +
+    '<path d="M-7,-57 Q1,-60.5 8,-57 L14.5,-22 Q0.5,-18 -13.5,-22Z" fill="url(#stgown)"/>' +
+    '<path d="M-3,-50 Q-6,-36 -8,-21 M2,-45 Q1,-33 0,-20" stroke="rgba(30,58,138,.2)" stroke-width="1" fill="none"/>' +
+    '<path d="M5.5,-56.5 L13.2,-23" stroke="#e0a526" stroke-width="2" fill="none"/>' +
+    '<path d="M-5,-44.5 Q1,-42 7,-44.5" stroke="#e0a526" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-1,-58 L4,-52 L8,-57" stroke="#e0a526" stroke-width="1.5" fill="none" stroke-linejoin="round"/>' +
+    HEAD + ARM1 + CAP + '</g>';
+
+  function figure(kind) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'stfig st-' + kind);
+    g.innerHTML = kind === 'm' ? MALE : FEMALE;
+    g.style.opacity = 0;
+    return g;
+  }
+  function place(fig, pt) {
+    fig.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y + 3).toFixed(1) + ') scale(1.02)');
+  }
+  function toss(fig, h, delay) {
+    var cap = fig.querySelector('.cap');
+    cap.style.transformOrigin = '2.5px -73.6px';
+    cap.animate([
+      { transform: 'translate(0px,0px) rotate(0deg)', easing: 'cubic-bezier(.2,.7,.3,1)' },
+      { transform: 'translate(5px,-' + h + 'px) rotate(230deg)', offset: .48, easing: 'cubic-bezier(.7,0,.8,.4)' },
+      { transform: 'translate(0px,0px) rotate(360deg)' }
+    ], { duration: 2100, delay: delay });
+  }
+
+  function geometry() {
+    var nr = nav.getBoundingClientRect();
+    return links().map(function (a) {
+      var r = a.getBoundingClientRect();
+      return { el: a, left: r.left - nr.left, right: r.right - nr.left,
+               cx: r.left - nr.left + r.width / 2, top: r.top - nr.top, bottom: r.bottom - nr.top };
+    });
+  }
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e); return e;
+  }
+
+  function build(g) {
+    if (svg) svg.remove();
+    var nr = nav.getBoundingClientRect();
+    svg = el('svg', { 'class': 'stairs-svg', viewBox: '0 0 ' + nr.width + ' ' + nr.height, 'aria-hidden': 'true' });
+    nav.appendChild(svg);
+    var d = el('defs', {}, svg);
+    var f = el('filter', { id: 'stg', x: '-60%', y: '-60%', width: '220%', height: '220%' }, d);
+    el('feGaussianBlur', { stdDeviation: '3', result: 'b' }, f);
+    var m = el('feMerge', {}, f); el('feMergeNode', { 'in': 'b' }, m); el('feMergeNode', { 'in': 'SourceGraphic' }, m);
+    var gr = el('linearGradient', { id: 'stgr', gradientUnits: 'userSpaceOnUse', x1: g[0].left, y1: 0, x2: g[g.length - 1].cx, y2: 0 }, d);
+    el('stop', { offset: '0', 'stop-color': '#7dd3fc' }, gr);
+    el('stop', { offset: '.55', 'stop-color': '#38bdf8' }, gr);
+    el('stop', { offset: '1', 'stop-color': '#fde68a' }, gr);
+    var gw = el('linearGradient', { id: 'stgown', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+    el('stop', { offset: '0', 'stop-color': '#ffffff' }, gw);
+    el('stop', { offset: '1', 'stop-color': '#9fd3fa' }, gw);
+
+    // Chemin de marche : sur chaque giron, puis une enjambée vers le giron suivant
+    var pts = [], prev = null;
+    g.forEach(function (s, i) {
+      var y = s.top - 3, last = i === g.length - 1;
+      pts.push([s.left + (i === 0 ? 10 : 16), y]);
+      pts.push([last ? s.cx : s.right - 14, y]);
+    });
+    var dd = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    el('path', { d: dd, fill: 'none', stroke: 'rgba(255,255,255,.28)', 'stroke-width': 1.2,
+                 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    var trail = el('path', { d: dd, fill: 'none', stroke: 'url(#stgr)', 'stroke-width': 2.4,
+                 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#stg)' }, svg);
+    var L = trail.getTotalLength();
+    trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
+    var fm = figure('m'), ff = figure('f');
+    svg.appendChild(fm); svg.appendChild(ff);
+    var o = { path: trail, L: L, end: pts[pts.length - 1], fm: fm, ff: ff, GAP: 46 };
+    place(fm, trail.getPointAtLength(0)); place(ff, trail.getPointAtLength(o.GAP));
+    return o;
+  }
+
+  function lit(g, x) {
+    g.forEach(function (s) { if (x >= s.left && x <= s.right) s.el.classList.add('lit'); });
+  }
+
+  function climb(id, g, o) {
+    return new Promise(function (res) {
+      var T = 7600, t0 = performance.now(), n = chars.length, shown = 0, span = o.L - o.GAP;
+      o.fm.style.opacity = 1; o.ff.style.opacity = 1;
+      function frame(now) {
+        if (id !== run) return res();
+        var t = Math.min(1, (now - t0) / T);
+        var q = 0.3 * (-(Math.cos(Math.PI * t) - 1) / 2) + 0.7 * t;     // marche régulière, départ/arrivée doux
+        var sM = q * span, sF = o.GAP + q * span;
+        var pM = o.path.getPointAtLength(sM), pF = o.path.getPointAtLength(sF);
+        place(o.fm, pM); place(o.ff, pF);
+        o.path.style.strokeDashoffset = o.L - sF;
+        var want = Math.min(n, Math.ceil(q * n * 1.1));
+        while (shown < want) chars[shown++].classList.add('on');
+        lit(g, pF.x); lit(g, pM.x);
+        if (t < 1) requestAnimationFrame(frame); else res();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function burst(o) {
+    [o.fm, o.ff].forEach(function (f) { f.classList.add('stand'); });
+    requestAnimationFrame(function () { [o.fm, o.ff].forEach(function (f) { f.classList.add('cheer'); }); });
+    toss(o.fm, 54, 0); toss(o.ff, 64, 160);
+    var grp = el('g', { transform: 'translate(' + o.end[0] + ' ' + (o.end[1] - 38) + ')' }, svg);
+    [0, 300].forEach(function (delay) {
+      var c = el('circle', { r: 30, fill: 'none', stroke: '#fde68a', 'stroke-width': 1.3 }, grp);
+      c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center';
+      c.animate([{ transform: 'scale(.15)', opacity: .9 }, { transform: 'scale(1.9)', opacity: 0 }],
+                { duration: 1700, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+    });
+    var star = el('path', { d: 'M0,-14 C1.6,-4 4,-1.6 14,0 C4,1.6 1.6,4 0,14 C-1.6,4 -4,1.6 -14,0 C-4,-1.6 -1.6,-4 0,-14Z',
+                            fill: '#fef3c7', filter: 'url(#stg)', transform: 'translate(0 -58)' }, grp);
+    star.style.transformBox = 'fill-box'; star.style.transformOrigin = 'center';
+    star.animate([{ transform: 'scale(0) rotate(-90deg)', opacity: 0 },
+                  { transform: 'scale(1.2) rotate(0deg)', opacity: 1, offset: .55 },
+                  { transform: 'scale(1) rotate(0deg)', opacity: .9 }],
+                 { duration: 1200, delay: 500, easing: 'ease-out', fill: 'both' });
+  }
+
+  async function rotate() {
+    var ls0 = links(), before = ls0.map(function (a) { return a.getBoundingClientRect().left; });
+    var first = ls0[0];
+    nav.insertBefore(first, ls0[ls0.length - 1].nextSibling);   // la 1re passe tout en haut
+    layout();
+    var jobs = [];
+    links().forEach(function (a) {
+      var dx = before[ls0.indexOf(a)] - a.getBoundingClientRect().left;
+      if (!dx) return;
+      a.style.zIndex = a === first ? 5 : '';
+      jobs.push(a.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }],
+                { duration: 950, easing: 'cubic-bezier(.65,0,.35,1)' }).finished);
+    });
+    await Promise.all(jobs);
+    links().forEach(function (a) { a.style.zIndex = ''; });
+  }
+
+  function resetText() {
+    title.classList.add('notrans'); title.classList.remove('done');
+    chars.forEach(function (c) { c.classList.remove('on'); });
+    void title.offsetWidth; title.classList.remove('out'); title.classList.remove('notrans');
+  }
+
+  async function loop() {
+    var id = ++run;
+    if (svg) { svg.remove(); svg = null; }
+    links().forEach(function (a) { a.classList.remove('lit'); });
+    layout(); resetText();
+    if (mqSmall.matches || mqStill.matches) {          // version statique
+      chars.forEach(function (c) { c.classList.add('on'); }); title.classList.add('done'); return;
+    }
+    await sleep(700);
+    while (id === run) {
+      var g = geometry(), o = build(g);
+      await sleep(900); if (id !== run) return;
+      await climb(id, g, o); if (id !== run) return;
+      title.classList.add('done'); burst(o);
+      await sleep(3800); if (id !== run) return;
+      title.classList.add('out'); svg.style.opacity = 0;
+      links().forEach(function (a) { a.classList.remove('lit'); });
+      await sleep(700); if (id !== run) return;
+      svg.remove(); svg = null; resetText();
+      while (hovered() || document.hidden) { await sleep(300); if (id !== run) return; }
+      await rotate(); await sleep(350);
+    }
+  }
+
+  var lastW = window.innerWidth, tm;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(tm); tm = setTimeout(loop, 300);
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(loop);
+})();
+</script>
+
 <script src="script.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
