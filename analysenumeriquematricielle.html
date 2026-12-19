@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cours d’analyse numérique matricielle : cours magistral, travaux pratiques et mini-projets pour le cycle Finance et Actuariat.">
+  <meta name="theme-color" content="#173653">
+  <title>Analyse numérique matricielle | Pr. Mohamed MEHDAOUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']]},
+      options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --course-accent: #347ba5; }
+    .course-hero {
+      margin: 1.35rem 0 1.5rem;
+      padding: clamp(1.35rem, 4vw, 2.4rem);
+      border-radius: 16px;
+      color: #fff;
+      background: radial-gradient(circle at 90% 10%, rgba(230,196,119,.2), transparent 28%), linear-gradient(130deg,#122c46,#245476);
+      box-shadow: 0 12px 30px rgba(23,54,83,.13);
+      border-bottom: 4px solid #c99c45;
+    }
+    .course-hero .eyebrow { margin: 0 0 .5rem; color: #f0d18b; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .course-hero h2 { margin: 0; color: #fff; font: 700 clamp(1.65rem,4vw,2.45rem)/1.2 'Playfair Display',serif; }
+    .course-hero p { max-width: 760px; margin: .75rem 0 0; color: #e2ebf3; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
+    .hero-meta span { padding: .36rem .7rem; border: 1px solid rgba(255,255,255,.25); border-radius: 25px; color: #fff; font-size: .76rem; }
+    .jump-links { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 1.5rem; }
+    .jump-links a { display:inline-flex; align-items:center; gap:.4rem; padding:.58rem .9rem; border-radius:25px; background:#fff; color:#173653; border:1px solid #dce5ed; text-decoration:none; font-size:.83rem; font-weight:700; }
+    .jump-links a:hover,.jump-links a:focus-visible { background:#173653; color:#fff; outline:2px solid #c99c45; outline-offset:2px; }
+    .section-intro { margin:.25rem 0 1.1rem; color:#627286; font-size:.91rem; }
+    .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:.75rem; margin-top:1rem; }
+    details.topic, details.tp-detail {
+      background:#fafbfd; border:1px solid #e1e8ef; border-radius:10px; overflow:hidden;
+    }
+    details.topic[open],details.tp-detail[open] { background:#fff; box-shadow:0 5px 16px rgba(23,54,83,.055); }
+    details.topic summary,details.tp-detail summary {
+      cursor:pointer; list-style:none; padding:.95rem 1rem; color:#173653; font-weight:700; line-height:1.4;
+    }
+    details.topic summary::-webkit-details-marker,details.tp-detail summary::-webkit-details-marker { display:none; }
+    details.topic summary::after,details.tp-detail summary::after { content:'＋'; float:right; color:#a17a32; font-weight:800; }
+    details.topic[open] summary::after,details.tp-detail[open] summary::after { content:'−'; }
+    .topic-body,.tp-body { padding:0 1rem 1rem; font-size:.9rem; }
+    .topic-body p,.tp-body p { margin:.45rem 0 .7rem; }
+    .topic-body ul,.tp-body ul,.tp-body ol { margin:.35rem 0 .6rem; padding-left:1.25rem; list-style:disc; }
+    .tp-body ol { list-style:decimal; }
+    .topic-body li,.tp-body li { margin:.3rem 0; }
+    .formula {
+      margin:.65rem 0; padding:.7rem .8rem; overflow-x:auto; border-left:3px solid #c99c45; border-radius:6px; background:#f3f6fa; color:#173653; text-align:center;
+    }
+    .key-point { margin:.8rem 0 0; padding:.7rem .85rem; border-radius:7px; background:#edf4fa; border-left:4px solid #347ba5; font-size:.86rem; }
+    .tp-list { display:grid; gap:.85rem; }
+    .tp-card { padding:1rem 1.1rem; border:1px solid #e1e8ef; border-radius:11px; background:#fff; }
+    .tp-card h4 { margin:0 0 .4rem; color:#173653; font-size:1rem; }
+    .tp-card .tp-tag { display:inline-block; margin-bottom:.55rem; padding:.2rem .55rem; border-radius:20px; background:#edf4fa; color:#245476; font-size:.7rem; font-weight:800; }
+    .math-system { margin:.75rem 0; padding:.7rem .85rem; overflow-x:auto; border-radius:8px; background:#f5f7fa; }
+    .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:.8rem; }
+    .project-card { padding:1.05rem; border:1px solid #e1e8ef; border-top:3px solid #c99c45; border-radius:10px; background:#fff; }
+    .project-card h4 { margin:0 0 .55rem; color:#173653; font-size:.96rem; line-height:1.4; }
+    .project-card p { margin:.4rem 0; font-size:.86rem; }
+    .project-card .method { color:#245476; font-size:.78rem; font-weight:800; }
+    .project-card .deliverable { padding:.55rem .7rem; border-radius:6px; background:#fffaf0; font-size:.81rem; }
+    .notice { margin:1rem 0; padding:.85rem 1rem; border:1px solid #f0e2c3; border-left:4px solid #c99c45; border-radius:8px; background:#fffaf0; font-size:.86rem; }
+    .glossary { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.55rem; margin-top:.85rem; }
+    .glossary div { padding:.7rem .8rem; border-radius:8px; background:#f5f7fa; font-size:.83rem; }
+    .glossary strong { display:block; color:#173653; }
+    .back-top { display:inline-block; margin-top:.6rem; color:#347ba5; font-size:.84rem; font-weight:700; text-decoration:none; }
+    html[data-theme="dark"] .course-hero { background:radial-gradient(circle at 90% 10%,rgba(216,182,107,.18),transparent 28%),linear-gradient(130deg,#12243a,#1c4966); }
+    html[data-theme="dark"] .jump-links a,html[data-theme="dark"] details.topic,html[data-theme="dark"] details.tp-detail,html[data-theme="dark"] details.topic[open],html[data-theme="dark"] details.tp-detail[open],html[data-theme="dark"] .tp-card,html[data-theme="dark"] .project-card { background:#1b2939; border-color:#344457; color:#dce5ef; }
+    html[data-theme="dark"] details.topic summary,html[data-theme="dark"] details.tp-detail summary,html[data-theme="dark"] .tp-card h4,html[data-theme="dark"] .project-card h4,html[data-theme="dark"] .glossary strong { color:#e5edf6; }
+    html[data-theme="dark"] .formula,html[data-theme="dark"] .math-system,html[data-theme="dark"] .glossary div { background:#24364a; color:#e4edf6; }
+    html[data-theme="dark"] .key-point { background:#24384a; color:#dce5ef; }
+    html[data-theme="dark"] .notice,html[data-theme="dark"] .project-card .deliverable { background:#302b20; border-color:#655334; color:#e1e7ed; }
+    html[data-theme="dark"] .section-intro { color:#a8b6c7; }
+    @media(max-width:650px) { .hero-meta { gap:.4rem; } .hero-meta span { font-size:.7rem; } .tp-card { padding:.9rem; } }
+    @media print {
+      .utility-bar,.sticky-navigation,.jump-links,footer,.back-top { display:none !important; }
+      body { background:#fff !important; color:#111 !important; }
+      main { max-width:none; padding:0; }
+      section.cours,.course-hero,.tp-card,.project-card { box-shadow:none !important; break-inside:avoid; }
+      details.topic,details.tp-detail { break-inside:avoid; }
+      details.topic > .topic-body,details.tp-detail > .tp-body { display:block !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span class="utility-label">Espace pédagogique · Finance et Actuariat</span>
+    <div class="utility-actions">
+      <button type="button" class="utility-button" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Mode sombre</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header id="top">
+  <div class="header-container">
+    <div class="logo-feg"><img src="./logo.jpg" alt="Logo de la Faculté d’Économie et de Gestion d’Errachidia"></div>
+    <div class="platform-badge">✦ Espace de ressources pédagogiques ✦</div>
+    <div>
+      <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
+      <p class="affiliation-grade">Maître de Conférences en Mathématiques</p>
+      <p class="affiliation-dept">Département de Sciences Économiques et Gestion</p>
+      <p class="affiliation-fac">Faculté d’Économie et de Gestion d’Errachidia (FEGE) · Université Moulay Ismaïl</p>
+      <div class="social-links" aria-label="Profils académiques et professionnels">
+        <a href="https://www.researchgate.net/profile/Mohamed-Mehdaoui" target="_blank" rel="noopener noreferrer" class="social-btn">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/mohamed-mehdaoui-1a2342249/" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-navigation" id="navigation-rapide">
+  <div class="sticky-navigation-inner">
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="sticky-nav-links">
+      <span aria-hidden="true">☰</span> Navigation
+    </button>
+    <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="mathematiques1.html">Mathématiques 1</a>
+      <a href="mathematiques-gestion.html">Mathématiques – Gestion</a>
+      <a href="#cours-magistral">Cours magistral</a>
+      <a href="#travaux-pratiques">Travaux pratiques</a>
+      <a href="#mini-projets">Mini-projets</a>
+    </nav>
+    <div class="global-search">
+      <label class="sr-only" for="site-search">Rechercher sur cette page</label>
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="site-search" type="search" placeholder="Rechercher un chapitre, TP, projet…" autocomplete="off">
+      <div class="search-results" id="search-results" role="listbox" aria-label="Résultats de recherche" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="index.html">Accueil</a><span aria-hidden="true">›</span>
+    <span id="breadcrumb-current" aria-current="page">Analyse numérique matricielle</span>
+  </nav>
+</div>
+
+<main>
+  <p><a href="index.html">← Retour aux modules</a></p>
+
+  <section class="course-hero" aria-labelledby="page-title">
+    <p class="eyebrow">Cycle d’Ingénieur · Finance et Actuariat</p>
+    <h2 id="page-title">Analyse numérique matricielle</h2>
+    <p>Ressources du module : cours magistral, travaux pratiques et mini-projets autour de la représentation matricielle, de la résolution des systèmes linéaires et des applications en finance et en actuariat.</p>
+    <div class="hero-meta">
+      <span>Année universitaire 2026–2027</span>
+      <span>Pr. Mohamed MEHDAOUI</span>
+      <span>FST Errachidia · FEGE</span>
+    </div>
+  </section>
+
+  <nav class="jump-links" aria-label="Accès direct aux ressources">
+    <a href="#cours-magistral">📚 Cours magistral</a>
+    <a href="#travaux-pratiques">✍️ Travaux pratiques</a>
+    <a href="#mini-projets">🎯 Mini-projets</a>
+    <a href="#competences">✅ Compétences visées</a>
+  </nav>
+
+  <section class="cours" id="cours-magistral">
+    <div class="section-title">
+      <div class="filiere-icon" aria-hidden="true">📚</div>
+      <div><h2>Cours magistral</h2><p>Notions, méthodes et résultats essentiels du module</p></div>
+    </div>
+    <p class="section-intro">Ouvrez les chapitres pour consulter leur contenu synthétique. Les formules sont rendues avec MathJax ; si elles ne s’affichent pas, vérifiez l’accès Internet du navigateur.</p>
+
+    <div class="topic-grid">
+      <details class="topic" open>
+        <summary>1. Introduction et modélisation matricielle</summary>
+        <div class="topic-body">
+          <p>En finance, en assurance et en gestion, plusieurs contraintes doivent souvent être satisfaites simultanément. Un système linéaire rassemble ces contraintes dans une écriture compacte :</p>
+          <div class="formula">\[AX=B\]</div>
+          <ul><li><strong>A</strong> est la matrice des coefficients ;</li><li><strong>X</strong> est le vecteur des inconnues ;</li><li><strong>B</strong> est le vecteur des seconds membres.</li></ul>
+          <p>Les exemples introductifs portent sur la répartition d’un investissement, la gestion de contrats d’assurance et le recrutement bancaire.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>2. Calcul matriciel et structures de matrices</summary>
+        <div class="topic-body">
+          <p>Le chapitre rappelle les dimensions, les matrices nulles, identité, diagonales, triangulaires, bandes, symétriques et hermitiennes. Il introduit la transposition, le produit matriciel, la trace et le produit scalaire.</p>
+          <div class="formula">\[(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj},\qquad (AB)^T=B^TA^T\]</div>
+          <p>Le produit matriciel n’est généralement pas commutatif : \(AB\ne BA\). Les matrices de covariance constituent un exemple central en finance.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>3. Normes, suites et convergence</summary>
+        <div class="topic-body">
+          <p>Les normes quantifient la taille d’un vecteur ou d’une matrice. Elles permettent de parler de distance, d’erreur et de convergence des suites matricielles.</p>
+          <div class="formula">\[\|x\|_2=\sqrt{\sum_{i=1}^{n}|x_i|^2},\qquad \|A\|_\infty=\max_i\sum_j|a_{ij}|\]</div>
+          <p>Les normes subordonnées relient le comportement de \(Ax\) à celui de \(x\), et servent à établir des majorations d’erreur.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>4. Conditionnement et préconditionnement</summary>
+        <div class="topic-body">
+          <p>Le conditionnement mesure la sensibilité de la solution aux perturbations des données. Un système mal conditionné peut amplifier les erreurs d’arrondi ou les imprécisions sur \(A\) et \(B\).</p>
+          <div class="formula">\[\kappa(A)=\|A\|\,\|A^{-1}\|\]</div>
+          <p>Un préconditionneur transforme le système afin d’améliorer ses propriétés numériques, tout en conservant la solution recherchée lorsque les hypothèses sont satisfaites.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>5. Systèmes triangulaires et substitutions</summary>
+        <div class="topic-body">
+          <p>La résolution d’un système triangulaire inférieur se fait par substitution avant ; celle d’un système triangulaire supérieur, par substitution arrière. Ces procédures sont fondamentales dans les méthodes directes.</p>
+          <div class="formula">\[Ly=b\quad\longrightarrow\quad Ux=y\]</div>
+          <p>La vérification des pivots et la cohérence de l’ordre des équations sont indispensables avant de calculer.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>6. Élimination de Gauss et pivotage</summary>
+        <div class="topic-body">
+          <p>L’élimination de Gauss transforme le système en un système triangulaire supérieur par opérations élémentaires sur les lignes, puis la solution est obtenue par substitution arrière.</p>
+          <ul><li>Construire la matrice augmentée \((A\mid B)\).</li><li>Choisir un pivot et calculer les multiplicateurs.</li><li>Annuler les coefficients sous le pivot.</li><li>Recourir au pivotage partiel lorsque cela est nécessaire pour éviter un pivot nul ou trop petit.</li></ul>
+          <div class="formula">\[A\,x=b\quad\xrightarrow{\text{élimination}}\quad U\,x=c\]</div>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>7. Factorisations LU et Cholesky</summary>
+        <div class="topic-body">
+          <p>La factorisation LU écrit une matrice sous la forme d’un produit d’une matrice triangulaire inférieure et d’une matrice triangulaire supérieure. Le système se résout alors en deux substitutions successives.</p>
+          <div class="formula">\[A=LU,\qquad Ly=b,\qquad Ux=y\]</div>
+          <p>Si \(A\) est réelle, symétrique et définie positive, la factorisation de Cholesky s’écrit :</p>
+          <div class="formula">\[A=LL^T\]</div>
+          <p>Cette structure exploite la symétrie et peut réduire le coût de calcul et de stockage.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>8. Méthodes itératives : Jacobi et Gauss–Seidel</summary>
+        <div class="topic-body">
+          <p>Les méthodes itératives construisent une suite d’approximations à partir d’une décomposition \(A=M-N\) :</p>
+          <div class="formula">\[X^{(k+1)}=M^{-1}NX^{(k)}+M^{-1}B=TX^{(k)}+C\]</div>
+          <ul><li><strong>Jacobi :</strong> chaque nouvelle composante utilise seulement les valeurs de l’itération précédente.</li><li><strong>Gauss–Seidel :</strong> les valeurs calculées au cours de l’itération sont utilisées immédiatement.</li></ul>
+          <p>La convergence pour toute approximation initiale est caractérisée par \(\rho(T)&lt;1\). La dominance diagonale stricte fournit une condition suffisante importante.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>9. Erreur, critères d’arrêt et comparaison</summary>
+        <div class="topic-body">
+          <p>On définit l’erreur \(e^{(k)}=X^{(k)}-X^*\) et le résidu \(r^{(k)}=B-AX^{(k)}\). En pratique, les calculs s’arrêtent lorsque une tolérance est atteinte.</p>
+          <div class="formula">\[\|X^{(k+1)}-X^{(k)}\|_\infty&lt;\varepsilon\qquad\text{ou}\qquad\|B-AX^{(k)}\|_\infty&lt;\varepsilon\]</div>
+          <p>Le choix entre une méthode directe et une méthode itérative dépend de la dimension, de la structure, de la précision recherchée et des ressources disponibles.</p>
+        </div>
+      </details>
+
+      <details class="topic">
+        <summary>10. Grandes dimensions et matrices creuses</summary>
+        <div class="topic-body">
+          <p>Les applications réelles peuvent impliquer des milliers d’actifs, de contrats, de périodes ou de caractéristiques. Le stockage dense d’une matrice carrée nécessite une mémoire proportionnelle à \(n^2\), tandis que le coût des méthodes directes croît rapidement avec la dimension.</p>
+          <p>Les réponses possibles incluent l’exploitation des matrices creuses ou bandes, les méthodes itératives, les factorisations adaptées et la régularisation lorsque le problème statistique est instable.</p>
+        </div>
+      </details>
+    </div>
+    <p class="key-point"><strong>Fil conducteur du cours :</strong> modéliser par un système linéaire, reconnaître la structure de la matrice, choisir une méthode appropriée et contrôler la stabilité et la précision du résultat.</p>
+  </section>
+
+  <section class="cours" id="travaux-pratiques">
+    <div class="section-title">
+      <div class="filiere-icon" aria-hidden="true">✍️</div>
+      <div><h2>Travaux pratiques</h2><p>Exercices guidés et activités de programmation</p></div>
+    </div>
+    <p class="section-intro">Les deux premiers exercices reprennent les sujets d’application présents dans le cours. Les activités suivantes prolongent les méthodes étudiées en classe pour un travail sur papier ou en Python.</p>
+
+    <div class="tp-list">
+      <article class="tp-card">
+        <span class="tp-tag">TP 1 · Résolution de systèmes triangulaires</span>
+        <h4>Substitution avant et substitution arrière</h4>
+        <p>Résoudre séparément les deux systèmes ci-dessous, en indiquant l’ordre de calcul des inconnues et en vérifiant les solutions dans les équations initiales.</p>
+        <div class="math-system">\[\begin{cases}2x_1=6,\\x_1+3x_2=8,\\2x_1-x_2+4x_3=9.\end{cases}\qquad\qquad\begin{cases}2x_1+x_2-x_3=4,\\3x_2+2x_3=7,\\2x_3=4.\end{cases}\]</div>
+        <details class="tp-detail"><summary>Travail demandé</summary><div class="tp-body"><ol><li>Repérer si le système est triangulaire inférieur ou supérieur.</li><li>Choisir le sens de substitution approprié.</li><li>Calculer les inconnues étape par étape.</li><li>Calculer le résidu pour contrôler la réponse.</li></ol></div></details>
+      </article>
+
+      <article class="tp-card">
+        <span class="tp-tag">TP 2 · Élimination de Gauss</span>
+        <h4>Construire une forme triangulaire supérieure</h4>
+        <p>Résoudre le système suivant par élimination de Gauss :</p>
+        <div class="math-system">\[\begin{cases}x_1+2x_2+x_3=8,\\2x_1+x_2-x_3=1,\\3x_1-x_2+2x_3=10.\end{cases}\]</div>
+        <details class="tp-detail"><summary>Travail demandé</summary><div class="tp-body"><ol><li>Écrire la matrice augmentée \((A\mid B)\).</li><li>Identifier les pivots successifs.</li><li>Calculer les multiplicateurs.</li><li>Effectuer les opérations élémentaires et obtenir un système triangulaire supérieur.</li><li>Déterminer la solution par substitution arrière.</li><li>Vérifier le résidu \(B-Ax\).</li></ol></div></details>
+      </article>
+
+      <article class="tp-card">
+        <span class="tp-tag">TP 3 · Programmation d’une méthode directe</span>
+        <h4>Implémenter Gauss avec pivotage partiel</h4>
+        <p>Écrire un programme qui reçoit une matrice carrée \(A\) et un vecteur \(b\), applique l’élimination de Gauss avec pivotage partiel, puis calcule la solution par substitution arrière.</p>
+        <details class="tp-detail"><summary>Tests et livrables</summary><div class="tp-body"><ul><li>Tester le code sur un système de petite dimension dont la solution peut être vérifiée à la main.</li><li>Signaler un pivot nul ou numériquement trop petit.</li><li>Afficher le vecteur solution et la norme du résidu.</li><li>Expliquer la permutation des lignes et son effet sur le second membre.</li></ul></div></details>
+      </article>
+
+      <article class="tp-card">
+        <span class="tp-tag">TP 4 · Méthodes itératives</span>
+        <h4>Comparer Jacobi et Gauss–Seidel</h4>
+        <p>Pour le système \(10x-y+2z=6\), \(-x+11y-z=25\), \(2x-y+10z=-11\), prendre \(X^{(0)}=(0,0,0)^T\) et effectuer les deux premières itérations de Jacobi puis de Gauss–Seidel.</p>
+        <details class="tp-detail"><summary>Analyse à présenter</summary><div class="tp-body"><ol><li>Isoler les inconnues et construire les formules d’itération.</li><li>Garder les anciennes valeurs pour Jacobi et réutiliser immédiatement les nouvelles valeurs pour Gauss–Seidel.</li><li>Comparer les approximations après deux itérations.</li><li>Calculer le résidu et discuter le critère d’arrêt choisi.</li><li>Vérifier la dominance diagonale stricte de la matrice du système.</li></ol></div></details>
+      </article>
+    </div>
+    <div class="notice"><strong>Conseil de rendu :</strong> présenter la méthode, les calculs intermédiaires ou le code, un contrôle numérique du résultat et une courte interprétation. Pour les programmes, préciser le langage et les tests effectués.</div>
+  </section>
+
+  <section class="cours" id="mini-projets">
+    <div class="section-title">
+      <div class="filiere-icon" aria-hidden="true">🎯</div>
+      <div><h2>Mini-projets</h2><p>Applications des méthodes matricielles en finance et en actuariat</p></div>
+    </div>
+    <p class="section-intro">Chaque sujet demande de justifier la modélisation, de construire le système correspondant, de programmer ou appliquer la méthode numérique indiquée et de commenter les résultats. Les données numériques ne sont pas fixées dans l’énoncé : elles sont à documenter et à fournir dans le travail.</p>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <h4>Mini-projet 1 · Calcul de l’indice des prix à la consommation</h4>
+        <p><strong>Problématique :</strong> retrouver les prix unitaires moyens de trois catégories de biens — alimentation, énergie et services — à partir des dépenses et quantités consommées par trois profils de ménages.</p>
+        <p class="method">Méthode : système \(AX=B\), élimination de Gauss sans pivotage.</p>
+        <p class="deliverable"><strong>À remettre :</strong> données décrites, formulation du système, script de résolution et calcul/interprétation de l’indice global d’inflation.</p>
+      </article>
+
+      <article class="project-card">
+        <h4>Mini-projet 2 · Estimation d’une tendance par régression linéaire</h4>
+        <p><strong>Problématique :</strong> prévoir le chiffre d’affaires futur d’une compagnie d’assurance au moyen d’une tendance \(y=ax+b\) ajustée aux données historiques.</p>
+        <p class="method">Méthode : équations normales des moindres carrés, factorisation de Cholesky.</p>
+        <div class="formula">\[\begin{pmatrix}\sum x_i^2&\sum x_i\\\sum x_i&n\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}\sum x_i y_i\\\sum y_i\end{pmatrix}\]</div>
+        <p class="deliverable"><strong>À remettre :</strong> calcul des sommes statistiques, résolution du système et droite de prévision commentée.</p>
+      </article>
+
+      <article class="project-card">
+        <h4>Mini-projet 3 · Ajustement d’une parabole des coûts de sinistres</h4>
+        <p><strong>Problématique :</strong> modéliser le coût moyen des sinistres automobiles en fonction de l’âge par un polynôme \(y=ax^2+bx+c\).</p>
+        <p class="method">Méthode : matrice de Vandermonde et factorisation LU.</p>
+        <div class="formula">\[\begin{pmatrix}x_1^2&x_1&1\\x_2^2&x_2&1\\x_3^2&x_3&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}\]</div>
+        <p class="deliverable"><strong>À remettre :</strong> observations choisies et sourcées, calcul des coefficients et interprétation de la courbe ajustée.</p>
+      </article>
+
+      <article class="project-card">
+        <h4>Mini-projet 4 · Analyse d’un portefeuille à deux risques</h4>
+        <p><strong>Problématique :</strong> étudier la relation entre les rendements mensuels d’un portefeuille composé de deux actifs, par exemple actions et obligations.</p>
+        <p class="method">Méthode : matrice de covariance et factorisation analytique de Cholesky \(2\times2\).</p>
+        <p class="deliverable"><strong>À remettre :</strong> calcul des variances et covariance, matrice \(\Sigma\), facteur \(L\) et illustration de la génération de rendements corrélés simulés.</p>
+      </article>
+
+      <article class="project-card">
+        <h4>Mini-projet 5 · Prévision des parts de marché par chaîne de Markov</h4>
+        <p><strong>Problématique :</strong> estimer la répartition de long terme des clients entre trois compagnies d’assurance à partir de probabilités de transition annuelles.</p>
+        <p class="method">Méthode : distribution stationnaire et élimination de Gauss avec pivotage partiel.</p>
+        <div class="formula">\[(P^T-I)X=0,\qquad x_1+x_2+x_3=1\]</div>
+        <p class="deliverable"><strong>À remettre :</strong> matrice de transition documentée, système rendu inversible avec la contrainte de somme, solution et interprétation des parts de marché.</p>
+      </article>
+
+      <article class="project-card">
+        <h4>Mini-projet 6 · Attribution de performance d’un fonds</h4>
+        <p><strong>Problématique :</strong> estimer les poids investis en actions, obligations et actifs monétaires à partir des rendements mensuels du fonds et de ses indices de référence.</p>
+        <p class="method">Méthode : résolution répétée de systèmes \(3\times3\) par factorisation LU.</p>
+        <p class="deliverable"><strong>À remettre :</strong> données historiques, matrice des rendements, estimation des poids, contrôle des résultats et commentaire sur la stabilité de l’allocation estimée.</p>
+      </article>
+    </div>
+    <div class="notice"><strong>Règle de transparence des données :</strong> indiquer la source, la période, les unités et tout traitement appliqué. Si des données simulées sont utilisées, le signaler clairement et expliquer les paramètres choisis.</div>
+  </section>
+
+  <section class="cours" id="competences">
+    <div class="section-title">
+      <div class="filiere-icon" aria-hidden="true">✅</div>
+      <div><h2>Compétences visées</h2><p>À l’issue du module</p></div>
+    </div>
+    <div class="glossary">
+      <div><strong>Modéliser</strong>Traduire des contraintes de gestion ou de finance en un système matriciel.</div>
+      <div><strong>Choisir</strong>Identifier une méthode adaptée à la structure et à la dimension du problème.</div>
+      <div><strong>Calculer</strong>Appliquer Gauss, LU, Cholesky, Jacobi ou Gauss–Seidel.</div>
+      <div><strong>Programmer</strong>Écrire et tester des procédures de résolution numérique.</div>
+      <div><strong>Contrôler</strong>Interpréter un résidu, une erreur et les limites de stabilité d’un résultat.</div>
+      <div><strong>Communiquer</strong>Documenter données, hypothèses, calculs et conclusions de façon reproductible.</div>
+    </div>
+    <a class="back-top" href="#top">↑ Retour en haut de la page</a>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <img src="Mohamed-Mehdaoui.jpg" alt="Pr. Mohamed MEHDAOUI" class="footer-photo">
+    <div class="footer-info">
+      <div><strong>Pr. Mohamed MEHDAOUI</strong></div>
+      <div>Département de Sciences Économiques et Gestion</div>
+      <div>Faculté d’Économie et de Gestion d’Errachidia (FEGE)</div>
+      <div>Université Moulay Ismaïl</div>
+      <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a></div>
+      <div class="footer-sub">Cours magistral · Travaux pratiques · Mini-projets</div>
+      <div class="footer-sub">© 2026 – Tous droits réservés</div>
+      <a href="#top" class="top-link">↑ Retour en haut</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
