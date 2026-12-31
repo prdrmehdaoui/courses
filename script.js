@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "📚 Syllabus du module Analyse Numérique Matricielle (PDF) – Finance et Actuariat",
+  "href": "./Syllabus_ANM_IFA.pdf"
+ },
+ {
   "title": "📚 Syllabus du module Mathématiques 2 (PDF) – Économie S2",
   "href": "./Syllabus_Mathematiques2.pdf"
  },
