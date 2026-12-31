@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261231f">
+<link rel="stylesheet" href="style.css?v=20261231g">
 <link rel="stylesheet" href="decor.css?v=8">
 </head>
 
@@ -188,6 +188,7 @@
             <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a> <div>
             <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
             <div class="footer-sub">© 2026 – Tous droits réservés</div>
+            <div class="footer-sub footer-prive">🔒 Aucune information personnelle sur l’étudiant n’est collectée. Les scores sont anonymes et affichés à titre de motivation.</div>
             <a href="#top" class="top-link">↑ Retour en haut</a>
         </div>
     </div>
@@ -232,6 +233,12 @@
 
     <p class="privacy-updated">Dernière mise à jour : décembre 2026</p>
 
+    <p class="privacy-bref">
+      <strong>En bref : aucune information personnelle sur l'étudiant n'est collectée.</strong>
+      Ni nom, ni numéro d'étudiant, ni adresse électronique. Les scores et le classement
+      des QCM sont anonymes et affichés uniquement à titre de motivation.
+    </p>
+
     <h3>1. Accès à la plateforme</h3>
 
     <p>
@@ -244,26 +251,30 @@
 
     <p>
       Les QCM sont proposés à des fins d'entraînement et d'autoévaluation.
-      Cette page d'accueil ne comporte aucun compte étudiant ni formulaire
-      de transmission des résultats à l'enseignant.
+      Le score est affiché à l'étudiant à titre de motivation. Il n'est ni associé à
+      son nom, ni transmis à l'enseignant.
     </p>
 
-    <h3>3. Compteur quotidien des visites</h3>
+    <h3>3. Le ciel de la promotion : visites et travail du jour</h3>
 
     <p>
-      Un compteur quotidien est intégré à cette page. Il utilise le service tiers
+      La page d'accueil affiche le nombre de visites du jour et le nombre d'étudiants qui
+      déclarent avoir travaillé. Elle utilise le service tiers
       <a href="https://abacus.jasoncameron.dev/"
          target="_blank" rel="noopener noreferrer">Abacus</a>
-      pour enregistrer et afficher le nombre de visites du jour.
-      Une requête est envoyée à ce service lors de la consultation du compteur.
+      pour enregistrer et afficher ces deux totaux.
+      Une requête est envoyée à ce service à l'ouverture de la page, puis lors du
+      premier clic sur l'un des boutons « J'ai lu le cours », « J'ai fait un TD » ou
+      « J'ai fait un QCM ». Seul le total est augmenté de un : le bouton choisi
+      n'est pas transmis.
     </p>
 
     <p>
       Le navigateur utilise également le stockage local
-      (<code>localStorage</code>) pour conserver un marqueur indiquant qu'une
-      visite a déjà été comptabilisée pour la journée. Ce marqueur est daté
-      et ne contient pas le nom ou l'adresse électronique du visiteur.
-      Il peut être supprimé en effaçant les données du site dans le navigateur.
+      (<code>localStorage</code>) pour retenir, pour la journée, que la visite a déjà été comptée, le numéro
+      de l'étoile et les boutons cliqués. Ces informations restent dans le navigateur
+      et ne contiennent ni nom ni adresse électronique. Elles peuvent être supprimées
+      en effaçant les données du site dans le navigateur.
     </p>
 
     <p>
@@ -272,6 +283,14 @@
       automatiquement par le navigateur. Le responsable pédagogique ne dispose
       pas, par le seul affichage du compteur, d'une liste nominative des visiteurs.
       Le traitement technique effectué par Abacus relève de son propre service.
+    </p>
+
+    <p>
+      Le classement du jour aux QCM est affiché uniquement à titre de motivation.
+      Il utilise le même service. Lorsqu'un étudiant valide
+      un QCM, seuls des totaux sont augmentés de un : le nombre de participants et le
+      nombre d'étudiants ayant atteint chaque note. Aucun nom, aucune réponse et aucun
+      identifiant personnel ne sont transmis.
     </p>
 
     <h3>4. Hébergement GitHub Pages</h3>
@@ -320,15 +339,16 @@
 
     <p>
       Pour toute question concernant le contenu pédagogique ou cette plateforme,
-      vous pouvez contacter directement Pr. Mohamed MEHDAOUI.
+      vous pouvez vous adresser à l'enseignant responsable.
     </p>
 
     <div class="modal-signature">
       <strong>Pr. Mohamed MEHDAOUI</strong><br>
       Département de Sciences Économiques et Gestion<br>
       Faculté d'Économie et de Gestion d'Errachidia<br>
-      Université Moulay Ismaïl<bt>
-      ✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a> <br>    
+      Université Moulay Ismaïl<br>
+      ✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a>
+    </div>
 
   </div>
 </div>

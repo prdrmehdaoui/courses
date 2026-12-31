@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261231f">
+<link rel="stylesheet" href="style.css?v=20261231g">
 <link rel="stylesheet" href="decor.css?v=8">
 <link rel="stylesheet" href="accueil.css?v=5">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
@@ -103,6 +103,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </style>
 
 <link rel="stylesheet" href="ciel.css?v=1">
+<link rel="stylesheet" href="classement.css?v=1">
 </head>
 
 <body>
@@ -238,6 +239,17 @@ header .main-nav a:nth-of-type(7){--i:6}
         <p class="ciel-bilan" id="ciel-bilan"></p>
         <p id="ciel-suite"></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEILLEURES NOTES DU JOUR AUX QCM -->
+<section class="records" aria-labelledby="records-titre">
+  <div class="records-boite">
+    <h2 id="records-titre">🏆 Les meilleures notes du jour aux QCM</h2>
+    <div class="records-grille">
+      <a href="qcm_economie_20_versions.html" data-record="economie20"><span class="records-note">🎯</span><span><strong>Mathématiques 1 · Économie S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
+      <a href="qcm_gestion_20_versions.html" data-record="gestion20"><span class="records-note">🎯</span><span><strong>Mathématiques · Gestion S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
     </div>
   </div>
 </section>
@@ -617,6 +629,7 @@ header .main-nav a:nth-of-type(7){--i:6}
             <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a> <div>
             <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
             <div class="footer-sub">© 2026 – Tous droits réservés</div>
+            <div class="footer-sub footer-prive">🔒 Aucune information personnelle sur l’étudiant n’est collectée. Les scores sont anonymes et affichés à titre de motivation.</div>
             <a href="#top" class="top-link">↑ Retour en haut</a>
         </div>
     </div>
@@ -664,6 +677,12 @@ header .main-nav a:nth-of-type(7){--i:6}
 
     <p class="privacy-updated">Dernière mise à jour : décembre 2026</p>
 
+    <p class="privacy-bref">
+      <strong>En bref : aucune information personnelle sur l'étudiant n'est collectée.</strong>
+      Ni nom, ni numéro d'étudiant, ni adresse électronique. Les scores et le classement
+      des QCM sont anonymes et affichés uniquement à titre de motivation.
+    </p>
+
     <h3>1. Accès à la plateforme</h3>
 
     <p>
@@ -676,14 +695,14 @@ header .main-nav a:nth-of-type(7){--i:6}
 
     <p>
       Les QCM sont proposés à des fins d'entraînement et d'autoévaluation.
-      Cette page d'accueil ne comporte aucun compte étudiant ni formulaire
-      de transmission des résultats à l'enseignant.
+      Le score est affiché à l'étudiant à titre de motivation. Il n'est ni associé à
+      son nom, ni transmis à l'enseignant.
     </p>
 
     <h3>3. Le ciel de la promotion : visites et travail du jour</h3>
 
     <p>
-      Cette page affiche le nombre de visites du jour et le nombre d'étudiants qui
+      La page d'accueil affiche le nombre de visites du jour et le nombre d'étudiants qui
       déclarent avoir travaillé. Elle utilise le service tiers
       <a href="https://abacus.jasoncameron.dev/"
          target="_blank" rel="noopener noreferrer">Abacus</a>
@@ -708,6 +727,14 @@ header .main-nav a:nth-of-type(7){--i:6}
       automatiquement par le navigateur. Le responsable pédagogique ne dispose
       pas, par le seul affichage du compteur, d'une liste nominative des visiteurs.
       Le traitement technique effectué par Abacus relève de son propre service.
+    </p>
+
+    <p>
+      Le classement du jour aux QCM est affiché uniquement à titre de motivation.
+      Il utilise le même service. Lorsqu'un étudiant valide
+      un QCM, seuls des totaux sont augmentés de un : le nombre de participants et le
+      nombre d'étudiants ayant atteint chaque note. Aucun nom, aucune réponse et aucun
+      identifiant personnel ne sont transmis.
     </p>
 
     <h3>4. Hébergement GitHub Pages</h3>
@@ -772,6 +799,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 
 <script src="ciel.js?v=1"></script>
+<script src="classement.js?v=1"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */

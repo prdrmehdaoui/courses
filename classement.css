@@ -1,0 +1,54 @@
+/* Classement anonyme du jour aux QCM (voir classement.js) */
+.cl-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem;max-width:640px;margin:.6rem auto 1.2rem;padding:.6rem 1rem;box-sizing:border-box;text-align:center;border:1px solid #d4a23a;border-radius:.6rem;background:#fff8e8;color:#153a5b}
+.cl-resume a{color:#1a5277;font-weight:700}
+.cl-carte{margin:0 0 2rem;padding:1.4rem 1.4rem 1.2rem;box-sizing:border-box;border-radius:.8rem;border-top:5px solid #d4a23a;background:#fff;color:#17243a;box-shadow:0 3px 12px rgba(0,0,0,.08);scroll-margin-top:130px}
+.cl-carte h2{margin:0;font-size:1.45rem;color:#153a5b;text-align:center}
+.cl-carte p{margin:.35rem 0 0;text-align:center}
+.cl-jours{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.9rem 0}
+.cl-jours button{min-height:44px;padding:.45rem 1.1rem;font:inherit;font-weight:700;color:#153a5b;background:#eef3f8;border:1px solid #b9c8d6;border-radius:99px;cursor:pointer}
+.cl-jours button[aria-pressed="true"]{background:#153a5b;border-color:#153a5b;color:#fff}
+.cl-jours button:focus-visible,.cl-resume a:focus-visible{outline:3px solid #d4a23a;outline-offset:2px}
+.cl-liste{list-style:none;margin:1rem auto 0;padding:0;max-width:600px}
+.cl-liste li{position:relative;overflow:hidden;display:flex;align-items:center;gap:.8rem;margin:.45rem 0;padding:.6rem .9rem;border:1px solid #d5dfe8;border-radius:.6rem;background:#f8fafc}
+.cl-liste li::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--part);background:rgba(212,162,58,.22)}
+.cl-liste li>*{position:relative}
+.cl-rang{flex:0 0 2.6rem;text-align:center;font-weight:700;font-size:1.05rem}
+.cl-rang.medaille{font-size:1.6rem;line-height:1}
+.cl-note{flex:0 0 5rem;font-weight:700;font-size:1.2rem;white-space:nowrap}
+.cl-nb{flex:1}
+.cl-liste li.moi{border:2px solid #d4a23a;background:#fff8e8}
+.cl-vous{padding:.15rem .7rem;border-radius:99px;background:#d4a23a;color:#2b1e00;font-weight:700;font-size:.9rem}
+.cl-carte .cl-vide{padding:1rem 0 .4rem;font-size:1.05rem}
+.cl-carte .cl-pied{margin-top:.9rem;font-size:.88rem;color:#52657a}
+.cl-place{margin:.2rem 0 1rem;padding:.7rem 1rem;border-radius:.6rem;background:#fff3d2;color:#3d2a00;font-weight:700;font-size:1.1rem}
+html[data-theme="dark"] .cl-resume{background:#302b20;border-color:#8a7139;color:#f3e3bd}
+html[data-theme="dark"] .cl-resume a{color:#9fd0f0}
+html[data-theme="dark"] .cl-carte{background:#1b2939;color:#dce5ef;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+html[data-theme="dark"] .cl-carte h2{color:#f1f6fb}
+html[data-theme="dark"] .cl-jours button{background:#24364a;border-color:#42566b;color:#dce5ef}
+html[data-theme="dark"] .cl-jours button[aria-pressed="true"]{background:#e6c477;border-color:#e6c477;color:#14293d}
+html[data-theme="dark"] .cl-liste li{background:#213144;border-color:#42566b}
+html[data-theme="dark"] .cl-liste li.moi{background:#302b20;border-color:#e6c477}
+html[data-theme="dark"] .cl-carte .cl-pied{color:#b5c3d2}
+html[data-theme="dark"] .cl-place{background:#3a3220;color:#f6dfa6}
+/* Accueil */
+.records{max-width:1000px;margin:1.2rem auto 0;padding:0 1.2rem;box-sizing:border-box}
+.records-boite{padding:1.1rem 1.3rem 1.3rem;border:1px solid rgba(216,182,107,.6);border-radius:22px;background:#fffaf0;color:#17243a;text-align:center}
+.records-boite h2{margin:0 0 .8rem;padding:0;border:0;background:none;font-size:1.3rem;color:#153a5b;text-align:center}
+.records-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.records-grille a{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border:1px solid #e3cf9d;border-radius:14px;background:#fff;color:inherit;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s}
+.records-grille a:hover{transform:translateY(-3px);border-color:#c99c45}
+.records-grille a:focus-visible{outline:3px solid #c99c45;outline-offset:3px}
+.records-note{flex:0 0 auto;min-width:4.6rem;font-size:1.55rem;font-weight:800;color:#8a5b00;text-align:center;white-space:nowrap}
+.records-grille strong{display:block}
+.records-grille small{display:block;font-size:.95rem;color:#4b5d70}
+.records-grille em{font-style:normal;font-weight:700;color:#1a5277}
+html[data-theme="dark"] .records-boite{background:#1b2533;color:#dce5ef}
+html[data-theme="dark"] .records-boite h2{color:#f1f6fb}
+html[data-theme="dark"] .records-grille a{background:#213144;border-color:#5d5237}
+html[data-theme="dark"] .records-note{color:#ffd98a}
+html[data-theme="dark"] .records-grille small{color:#b9c7d6}
+html[data-theme="dark"] .records-grille em{color:#9fd0f0}
+@media(max-width:700px){.records{padding:0 .8rem}.records-grille{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cl-carte{padding:1.1rem .8rem}.cl-liste li{gap:.5rem;padding:.6rem .5rem}.cl-rang{flex-basis:2rem}.cl-note{flex-basis:4.3rem}}
+@media(prefers-reduced-motion:no-preference){.cl-liste li{animation:cl-entre .45s ease-out backwards;animation-delay:calc(var(--i)*.07s)}@keyframes cl-entre{from{opacity:0;transform:translateY(10px)}}}

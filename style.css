@@ -1513,3 +1513,7 @@ html[data-theme="dark"] .projet-card p { color: #e6c477; }
 html[data-theme="dark"] a.back-top { color: #9fd0f0; }
 html[data-theme="dark"] main > p > a { color: #9fd0f0; }
 html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background: #e6c477; }
+
+/* Confidentialité : résumé en tête de fenêtre et rappel en pied de page */
+.privacy-bref { padding:.9rem 1.1rem; border-left:4px solid #c99c45; border-radius:8px; background:rgba(201,156,69,.14); }
+footer .footer-prive { max-width:640px; line-height:1.5; }
