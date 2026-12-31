@@ -639,7 +639,7 @@ function genererQCM() {
     container.innerHTML = "";
 
     // Sélection aléatoire de 10 questions
-    const selection = melanger(BANQUE_QUESTIONS).slice(0, 10);
+    const selection = window.tirerQuestions ? tirerQuestions() : melanger(BANQUE_QUESTIONS).slice(0, 10);
 
     // Mélange des propositions de réponses
     questionsActuelles = selection.map(q => {
@@ -819,8 +819,9 @@ window.addEventListener("DOMContentLoaded", function() {
 
 </script>
 
+<script src="qcm-outils.js?v=1"></script>
 <script src="decor.js?v=2"></script>
-<script src="qcm-plus.js?v=3"></script>
+<script src="qcm-plus.js?v=4"></script>
 
 </body>
 </html>

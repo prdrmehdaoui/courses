@@ -80,7 +80,7 @@
     const bilan = document.getElementById('bilan-plus'); if (bilan) bilan.remove();
     const h = lire(CLE, []);
     message(h.length ? 'Content de vous revoir ! Votre meilleure note : ' + Math.max(...h) + ' / 20. À vous de jouer.'
-                     : 'Bienvenue ! Prenez une feuille, respirez, et répondez à votre rythme.');
+                     : 'Bienvenue ! Prenez une feuille et un stylo, puis répondez à votre rythme.');
     placer(0); attente();
   }
   new MutationObserver(nouveauQCM).observe(conteneur, { childList: true });

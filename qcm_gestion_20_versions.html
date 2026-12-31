@@ -741,7 +741,7 @@ const BANQUE_QUESTIONS = [
     question: "Que vaut $\\int_0^{\\pi/2}e^{\\sin x}\\cos x\\,dx$ ?",
     options: ["$e-1$", "$e$", "$1$", "$e+1$"],
     correct: 0,
-    explication: "Posons $t=\\sin x$, $dt=\\cos xdx$. Les bornes deviennent $0$ et $1$, donc l'intégrale est $\\int_0^1e^t dt=e-1$."
+    explication: "Posons $t=\\sin x$, $dt=\\cos x\\,dx$. Les bornes deviennent $0$ et $1$, donc l'intégrale est $\\int_0^1e^t dt=e-1$."
   },
   {
     chapitre: "Chapitre 2 : Intégration",
@@ -825,7 +825,7 @@ const BANQUE_QUESTIONS = [
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Le minimum global de $f(x,y) = 4x^2 + 3y^2$ sous la contrainte $x + 2y = 19$ est atteint en :",
-    options: ["$(3, 8)$", "$(3, 8)$", "$(8, 3)$", "$(19, 0)$"],
+    options: ["$(3, 8)$", "$(5, 7)$", "$(8, 3)$", "$(19, 0)$"],
     correct: 0,
     explication: "Par substitution $x = 19 - 2y$, on trouve $y = 8$ et $x = 3$. La valeur minimale est $f(3,8) = 4(9) + 3(64) = 228$."
   },
@@ -897,14 +897,14 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
-    question: "Pour Optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, quelles sont les deux valeurs possibles du multiplicateur $\\lambda$ ?",
+    question: "Pour optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, quelles sont les deux valeurs possibles du multiplicateur $\\lambda$ ?",
     options: ["$\\lambda = \\frac{1}{2}$ et $\\lambda = -\\frac{1}{2}$", "$\\lambda = 2$ et $\\lambda = -2$", "$\\lambda = \\frac{1}{4}$ et $\\lambda = -\\frac{1}{4}$", "$\\lambda = 5$ et $\\lambda = -5$"],
     correct: 0,
     explication: "La substitution de $x = \\frac{3}{2\\lambda}$ et $y = \\frac{2}{\\lambda}$ dans $x^2 + y^2 = 25$ donne $\\frac{25}{4\\lambda^2} = 25 \\iff \\lambda^2 = \\frac{1}{4} \\iff \\lambda = \\pm\\frac{1}{2}$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
-    question: "Pour Optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, que vaut le déterminant de la matrice hessienne bordée $\\det(H_B)$ sur la contrainte ?",
+    question: "Pour optimiser $f(x,y) = 3x + 4y$ sous contrainte $x^2 + y^2 = 25$, que vaut le déterminant de la matrice hessienne bordée $\\det(H_B)$ sur la contrainte ?",
     options: ["$\\det(H_B) = 200\\lambda$", "$\\det(H_B) = 8\\lambda$", "$\\det(H_B) = -200\\lambda$", "$\\det(H_B) = 25\\lambda$"],
     correct: 0,
     explication: "On trouve $\\det(H_B) = 8\\lambda(x^2 + y^2)$ ; comme $x^2 + y^2 = 25$, on obtient $\\det(H_B) = 200\\lambda$."
@@ -923,21 +923,21 @@ const BANQUE_QUESTIONS = [
     question: "Pour $f(x,y)=e^{xy}$, quelles sont les dérivées partielles ?",
     options: ["$f_x=ye^{xy}$ et $f_y=xe^{xy}$", "$f_x=xe^{xy}$ et $f_y=ye^{xy}$", "$f_x=f_y=e^{xy}$", "$f_x=ye^x$ et $f_y=xe^y$"],
     correct: 0,
-    explication: "La règle de chaîne donne $f_x=e^{xy}\cdot y$ et $f_y=e^{xy}\cdot x$."
+    explication: "La règle de chaîne donne $f_x=e^{xy}\\cdot y$ et $f_y=e^{xy}\\cdot x$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Quelle est la matrice hessienne de $f(x,y)=x^3+xy^2+y^3$ ?",
-    options: ["$\\begin{pmatrix}6x&2y\\2y&2x+6y\\end{pmatrix}$", "$\\begin{pmatrix}3x^2&2xy\\2xy&3y^2\\end{pmatrix}$", "$\\begin{pmatrix}6x&0\\0&6y\\end{pmatrix}$", "$\\begin{pmatrix}3x&2y\\2y&3y\\end{pmatrix}$"],
+    options: ["$\\begin{pmatrix}6x&2y\\\\2y&2x+6y\\end{pmatrix}$", "$\\begin{pmatrix}3x^2&2xy\\\\2xy&3y^2\\end{pmatrix}$", "$\\begin{pmatrix}6x&0\\\\0&6y\\end{pmatrix}$", "$\\begin{pmatrix}3x&2y\\\\2y&3y\\end{pmatrix}$"],
     correct: 0,
     explication: "$f_{xx}=6x$, $f_{xy}=f_{yx}=2y$ et $f_{yy}=2x+6y$. Ces dérivées secondes forment la matrice indiquée."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Pour $f(x,y)=x^2y+xy^2$, quelle est la matrice hessienne au point $(1,2)$ ?",
-    options: ["$\\begin{pmatrix}4&6\\6&2\\end{pmatrix}$", "$\\begin{pmatrix}4&2\\6&6\\end{pmatrix}$", "$\\begin{pmatrix}2&6\\6&4\\end{pmatrix}$", "$\\begin{pmatrix}4&3\\3&2\\end{pmatrix}$"],
+    options: ["$\\begin{pmatrix}4&6\\\\6&2\\end{pmatrix}$", "$\\begin{pmatrix}4&2\\\\6&6\\end{pmatrix}$", "$\\begin{pmatrix}2&6\\\\6&4\\end{pmatrix}$", "$\\begin{pmatrix}4&3\\\\3&2\\end{pmatrix}$"],
     correct: 0,
-    explication: "$f_{xx}=2y$, $f_{xy}=f_{yx}=2x+2y$ et $f_{yy}=2x$. En $(1,2)$, cela donne $\\begin{pmatrix}4&6\\6&2\\end{pmatrix}$."
+    explication: "$f_{xx}=2y$, $f_{xy}=f_{yx}=2x+2y$ et $f_{yy}=2x$. En $(1,2)$, cela donne $\\begin{pmatrix}4&6\\\\6&2\\end{pmatrix}$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
@@ -972,12 +972,12 @@ const BANQUE_QUESTIONS = [
     question: "Quelle est la nature du point critique $(1,1)$ de $f(x,y)=x^2+xy+y^2-3x-3y$ ?",
     options: ["Minimum global strict", "Maximum global strict", "Point selle", "Le point n'est pas critique"],
     correct: 0,
-    explication: "Le gradient s'annule en $(1,1)$. La hessienne $\\begin{pmatrix}2&1\\1&2\\end{pmatrix}$ est définie positive, donc il s'agit d'un minimum strict, global pour cette fonction quadratique."
+    explication: "Le gradient s'annule en $(1,1)$. La hessienne $\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ est définie positive, donc il s'agit d'un minimum strict, global pour cette fonction quadratique."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Le maximum global de $f(x,y)=-x^2-2y^2+4x+8y$ sur $\\mathbb{R}^2$ est atteint en :",
-    options: ["$(2,2)$", "$(2,2)$", "$(4,4)$", "Il n'existe pas de maximum"],
+    options: ["$(2,2)$", "$(-2,-2)$", "$(4,4)$", "Il n'existe pas de maximum"],
     correct: 0,
     explication: "Le gradient s'annule en $(2,2)$ et la hessienne diagonale $\\mathrm{diag}(-2,-4)$ est définie négative. La fonction est strictement concave et $f(2,2)=12$."
   },
@@ -986,7 +986,7 @@ const BANQUE_QUESTIONS = [
     question: "Quelle est la nature du point critique $(0,0)$ de $f(x,y)=x^2-y^2$ ?",
     options: ["Point selle", "Minimum local strict", "Maximum local strict", "Le point n'est pas critique"],
     correct: 0,
-    explication: "Le gradient s'annule à l'origine et la hessienne $\\begin{pmatrix}2&0\\0&-2\\end{pmatrix}$ est indéfinie ; l'origine est un point selle."
+    explication: "Le gradient s'annule à l'origine et la hessienne $\\begin{pmatrix}2&0\\\\0&-2\\end{pmatrix}$ est indéfinie ; l'origine est un point selle."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
@@ -1042,14 +1042,14 @@ const BANQUE_QUESTIONS = [
     question: "Pour minimiser $x^2+y^2$ sous $x+y=4$, que vaut le déterminant de la hessienne bordée au point $(2,2)$ ?",
     options: ["$-4$", "$4$", "$2$", "$0$"],
     correct: 0,
-    explication: "La hessienne de $\\mathcal{L}$ est $\\begin{pmatrix}2&0\\0&2\\end{pmatrix}$ et $\\nabla g=(1,1)$. Le déterminant de $\\begin{pmatrix}0&1&1\\1&2&0\\1&0&2\\end{pmatrix}$ vaut $-4$."
+    explication: "La hessienne de $\\mathcal{L}$ est $\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$ et $\\nabla g=(1,1)$. Le déterminant de $\\begin{pmatrix}0&1&1\\\\1&2&0\\\\1&0&2\\end{pmatrix}$ vaut $-4$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
     question: "Pour maximiser $xy$ sous $x+y=10$, que vaut le déterminant de la hessienne bordée au point $(5,5)$ ?",
     options: ["$2$", "$-2$", "$0$", "$-4$"],
     correct: 0,
-    explication: "La hessienne de $\\mathcal{L}=xy-\\lambda(x+y-10)$ est $\\begin{pmatrix}0&1\\1&0\\end{pmatrix}$. Avec $\\nabla g=(1,1)$, le déterminant bordé vaut $2$."
+    explication: "La hessienne de $\\mathcal{L}=xy-\\lambda(x+y-10)$ est $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$. Avec $\\nabla g=(1,1)$, le déterminant bordé vaut $2$."
   },
   {
     chapitre: "Chapitre 3 : Optimisation à plusieurs variables",
@@ -1282,7 +1282,7 @@ const BANQUE_QUESTIONS = [
     question: "Soient $f(x)=2x+1$ et $g(x)=x^2$. Quelle est $(f+g)(x)$ ?",
     options: ["$x^2+2x+1$", "$2x^3+1$", "$x^2-2x+1$", "$2x^2+1$"],
     correct: 0,
-    explication: "Par définition, $(f+g)(x)=f(x)+g(x)=2x+1+x^2=x^2+2x+1."
+    explication: "Par définition, $(f+g)(x)=f(x)+g(x)=2x+1+x^2=x^2+2x+1$."
   },
 
   {
@@ -1758,7 +1758,7 @@ function genererQCM() {
     let selection = null;
     let signature = "";
     for (let essai = 0; essai < 1000; essai++) {
-        const candidate = melanger(BANQUE_QUESTIONS).slice(0, 10);
+        const candidate = window.tirerQuestions ? tirerQuestions() : melanger(BANQUE_QUESTIONS).slice(0, 10);
         const candidateSignature = candidate.map(q => q.question).sort().join("||");
         if (!suivi.signatures.includes(candidateSignature)) {
             selection = candidate;
@@ -1951,8 +1951,10 @@ window.addEventListener("DOMContentLoaded", function() {
 
 </script>
 
+<script src="qcm-questions-gestion.js?v=1"></script>
+<script src="qcm-outils.js?v=1"></script>
 <script src="decor.js?v=2"></script>
-<script src="qcm-plus.js?v=3"></script>
+<script src="qcm-plus.js?v=4"></script>
 
 </body>
 </html>

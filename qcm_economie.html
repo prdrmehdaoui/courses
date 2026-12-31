@@ -430,24 +430,24 @@ const BANQUE_QUESTIONS = [
   },
   {
     chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
-    question: "Soit la fonction de demande $D(p,R) = 200 R^{1,2} p^{-2}$. Quelle est l'élasticité-prix $\\varepsilon_{D/p}$ ?",
-    options: ["$-2$", "$1,2$", "$-400$", "$2$"],
+    question: "Soit la fonction de demande $D(p,R) = 200 R^{1{,}2} p^{-2}$. Quelle est l'élasticité-prix $\\varepsilon_{D/p}$ ?",
+    options: ["$-2$", "$1{,}2$", "$-400$", "$2$"],
     correct: 0,
-    explication: "$\\varepsilon_{D/p} = \\frac{\\partial D}{\\partial p} \\times \\frac{p}{D} = (-400 R^{1,2} p^{-3}) \\times \\frac{p}{200 R^{1,2} p^{-2}} = -2$."
+    explication: "$\\varepsilon_{D/p} = \\frac{\\partial D}{\\partial p} \\times \\frac{p}{D} = (-400 R^{1{,}2} p^{-3}) \\times \\frac{p}{200 R^{1{,}2} p^{-2}} = -2$."
   },
   {
     chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
-    question: "Pour la même fonction $D(p,R) = 200 R^{1,2} p^{-2}$, quelle est l'élasticité-revenu $\\varepsilon_{D/R}$ ?",
-    options: ["$1,2$", "$-2$", "$240$", "$0,2$"],
+    question: "Pour la même fonction $D(p,R) = 200 R^{1{,}2} p^{-2}$, quelle est l'élasticité-revenu $\\varepsilon_{D/R}$ ?",
+    options: ["$1{,}2$", "$-2$", "$240$", "$0{,}2$"],
     correct: 0,
-    explication: "$\\varepsilon_{D/R} = \\frac{\\partial D}{\\partial R} \\times \\frac{R}{D} = (240 R^{0,2} p^{-2}) \\times \\frac{R}{200 R^{1,2} p^{-2}} = \\frac{240}{200} = 1,2$."
+    explication: "$\\varepsilon_{D/R} = \\frac{\\partial D}{\\partial R} \\times \\frac{R}{D} = (240 R^{0{,}2} p^{-2}) \\times \\frac{R}{200 R^{1{,}2} p^{-2}} = \\frac{240}{200} = 1{,}2$."
   },
   {
     chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
-    question: "Soit $f(x,y) = 100 e^{-0,04x + 0,02y}$. Quelle est son élasticité partielle $\\varepsilon_{f/x}$ ?",
-    options: ["$-0,04x$", "$-0,04$", "$0,02y$", "$-4x$"],
+    question: "Soit $f(x,y) = 100 e^{-0{,}04x + 0{,}02y}$. Quelle est son élasticité partielle $\\varepsilon_{f/x}$ ?",
+    options: ["$-0{,}04x$", "$-0{,}04$", "$0{,}02y$", "$-4x$"],
     correct: 0,
-    explication: "$\\varepsilon_{f/x} = \\frac{\\partial f}{\\partial x} \\times \\frac{x}{f(x,y)} = (-0,04 f(x,y)) \\times \\frac{x}{f(x,y)} = -0,04x$."
+    explication: "$\\varepsilon_{f/x} = \\frac{\\partial f}{\\partial x} \\times \\frac{x}{f(x,y)} = (-0{,}04 f(x,y)) \\times \\frac{x}{f(x,y)} = -0{,}04x$."
   },
   {
     chapitre: "Chapitre 3 : Fonctions de plusieurs variables",
@@ -561,7 +561,7 @@ Q(R`Que peut-on dire de $f(x) = |x - 1|$ en $x = 1$ ?`, ["Continue mais non dér
 Q(R`Quelle est la dérivée de $f(x) = x e^{-x}$ ?`, [R`$(1 - x)e^{-x}$`, R`$-e^{-x}$`, R`$(1 + x)e^{-x}$`, R`$(x - 1)e^{-x}$`], R`$(uv)' = u'v + uv'$ donne $e^{-x} - xe^{-x}$.`);
 Q(R`Quelle est la dérivée de $f(x) = \sqrt{x^2 + 1}$ ?`, [R`$\frac{x}{\sqrt{x^2+1}}$`, R`$\frac{2x}{\sqrt{x^2+1}}$`, R`$\frac{1}{2\sqrt{x^2+1}}$`, R`$\frac{x}{2\sqrt{x^2+1}}$`], R`$(\sqrt{u})' = \frac{u'}{2\sqrt{u}}$ avec $u' = 2x$.`);
 Q(R`Quelle est l'équation de la tangente à la courbe de $f(x) = \ln x$ au point d'abscisse $1$ ?`, [R`$y = x - 1$`, R`$y = x + 1$`, R`$y = x$`, R`$y = 1 - x$`], R`$y = f(1) + f'(1)(x - 1)$ avec $f(1) = 0$ et $f'(1) = 1$.`);
-Q(R`Pour le coût $C(q) = 0,5q^2 + 3q + 50$, quel est le coût marginal en $q = 10$ ?`, [R`$13$`, R`$130$`, R`$8$`, R`$10$`], R`$C'(q) = q + 3$, donc $C'(10) = 13$.`);
+Q(R`Pour le coût $C(q) = 0{,}5q^2 + 3q + 50$, quel est le coût marginal en $q = 10$ ?`, [R`$13$`, R`$130$`, R`$8$`, R`$10$`], R`$C'(q) = q + 3$, donc $C'(10) = 13$.`);
 Q(R`Pour $C(q) = q^2 + 2q + 49$ avec $q > 0$, quelle quantité minimise le coût moyen ?`, [R`$q = 7$`, R`$q = 49$`, R`$q = 1$`, R`$q = 14$`], R`$CM(q) = q + 2 + \frac{49}{q}$ ; $CM'(q) = 1 - \frac{49}{q^2} = 0 \iff q = 7$, et $CM'' > 0$.`);
 Q(R`Pour la demande $D(p) = 100 - 2p$, quelle est l'élasticité-prix en $p = 20$ ?`, [R`$-\frac{2}{3}$`, R`$-2$`, R`$-\frac{3}{2}$`, R`$-40$`], R`$\varepsilon = D'(p)\frac{p}{D(p)} = -2 \times \frac{20}{60} = -\frac{2}{3}$ : la demande est inélastique.`);
 Q(R`Avec la demande inverse $p = 60 - 3q$, quelle quantité maximise la recette totale ?`, [R`$q = 10$`, R`$q = 20$`, R`$q = 30$`, R`$q = 5$`], R`$RT(q) = 60q - 3q^2$ ; $RT'(q) = 60 - 6q = 0 \iff q = 10$.`);
@@ -603,14 +603,14 @@ Q(R`Soit $f(x,y) = x^3 y^2$. Que vaut $f_x(x,y)$ ?`, [R`$3x^2 y^2$`, R`$2x^3 y$`
 Q(R`Soit $f(x,y) = e^{xy}$. Que vaut $f_y(x,y)$ ?`, [R`$x e^{xy}$`, R`$y e^{xy}$`, R`$e^{xy}$`, R`$xy e^{xy}$`], R`$(e^u)_y = u_y e^u$ avec $u_y = x$.`);
 Q(R`Quel est le gradient de $f(x,y) = x^2 + 3xy$ au point $(1,2)$ ?`, [R`$(8, 3)$`, R`$(3, 8)$`, R`$(2, 3)$`, R`$(8, 6)$`], R`$\nabla f = (2x + 3y, 3x)$.`);
 Q(R`Quelle est la différentielle de $f(x,y) = x^2 y$ ?`, [R`$df = 2xy\,dx + x^2 dy$`, R`$df = x^2 dx + 2xy\,dy$`, R`$df = 2x\,dx + dy$`, R`$df = 2xy + x^2$`], R`$df = f_x dx + f_y dy$.`);
-Q(R`Quelle approximation linéaire de $f(x,y) = \sqrt{x^2 + y^2}$ obtient-on pour $f(3,02 ; 3,99)$ à partir de $(3,4)$ ?`, [R`$5,004$`, R`$5,020$`, R`$4,996$`, R`$5,010$`], R`$f(3,4) = 5$, $\nabla f(3,4) = (0,6 ; 0,8)$, d'où $5 + 0,6(0,02) + 0,8(-0,01) = 5,004$.`);
+Q(R`Quelle approximation linéaire de $f(x,y) = \sqrt{x^2 + y^2}$ obtient-on pour $f(3{,}02 ; 3{,}99)$ à partir de $(3,4)$ ?`, [R`$5{,}004$`, R`$5{,}020$`, R`$4{,}996$`, R`$5{,}010$`], R`$f(3,4) = 5$, $\nabla f(3,4) = (0{,}6 ; 0{,}8)$, d'où $5 + 0{,}6(0{,}02) + 0{,}8(-0{,}01) = 5{,}004$.`);
 Q(R`Quel est le plan tangent à $z = x^2 + y^2$ au point $(1,1,2)$ ?`, [R`$z = 2x + 2y - 2$`, R`$z = 2x + 2y$`, R`$z = x + y$`, R`$z = 2x + 2y + 2$`], R`$z = 2 + 2(x-1) + 2(y-1)$.`);
 Q(R`Soit $z = xy$ avec $x = t^2$ et $y = 3t$. Que vaut $\frac{dz}{dt}$ ?`, [R`$9t^2$`, R`$6t$`, R`$3t^2$`, R`$6t^2$`], R`Règle de la chaîne : $y \cdot 2t + x \cdot 3 = 6t^2 + 3t^2 = 9t^2$.`);
 Q(R`Si $F(x,y) = x^2 + y^2 - 25 = 0$, que vaut $\frac{dy}{dx}$ au point $(3,4)$ ?`, [R`$-\frac{3}{4}$`, R`$\frac{3}{4}$`, R`$-\frac{4}{3}$`, R`$\frac{4}{3}$`], R`Théorème des fonctions implicites : $\frac{dy}{dx} = -\frac{F_x}{F_y} = -\frac{6}{8}$ ($F_y \neq 0$).`);
-Q(R`Pour $Q(K,L) = 10 K^{0,3} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Constants", "Croissants", "Décroissants", R`Nuls`], R`$Q(tK,tL) = t^{0,3+0,7}Q(K,L) = tQ(K,L)$ pour $t > 0$.`);
-Q(R`Pour $Q(K,L) = K^{0,6} L^{0,7}$, quels sont les rendements d'échelle ?`, ["Croissants", "Constants", "Décroissants", "Indéterminés"], R`Le degré d'homogénéité est $1,3 > 1$.`);
+Q(R`Pour $Q(K,L) = 10 K^{0{,}3} L^{0{,}7}$, quels sont les rendements d'échelle ?`, ["Constants", "Croissants", "Décroissants", R`Nuls`], R`$Q(tK,tL) = t^{0{,}3+0{,}7}Q(K,L) = tQ(K,L)$ pour $t > 0$.`);
+Q(R`Pour $Q(K,L) = K^{0{,}6} L^{0{,}7}$, quels sont les rendements d'échelle ?`, ["Croissants", "Constants", "Décroissants", "Indéterminés"], R`Le degré d'homogénéité est $1{,}3 > 1$.`);
 Q(R`Si $f$ est de classe $\mathcal{C}^1$ et homogène de degré $3$, que vaut $x f_x + y f_y$ (théorème d'Euler) ?`, [R`$3f(x,y)$`, R`$f(x,y)$`, R`$0$`, R`$f(x,y)^3$`], R`Théorème d'Euler : $x f_x + y f_y = r f(x,y)$ avec $r = 3$.`);
-Q(R`Pour $Q(K,L) = K^{0,5} L^{0,5}$, quelle est la productivité marginale du travail en $(K,L) = (16,4)$ ?`, [R`$1$`, R`$\frac{1}{4}$`, R`$2$`, R`$8$`], R`$Q_L = 0,5 K^{0,5} L^{-0,5} = 0,5 \times 4 \times \frac{1}{2} = 1$.`);
+Q(R`Pour $Q(K,L) = K^{0{,}5} L^{0{,}5}$, quelle est la productivité marginale du travail en $(K,L) = (16,4)$ ?`, [R`$1$`, R`$\frac{1}{4}$`, R`$2$`, R`$8$`], R`$Q_L = 0{,}5 K^{0{,}5} L^{-0{,}5} = 0{,}5 \times 4 \times \frac{1}{2} = 1$.`);
 Q(R`Pour $U(x,y) = x^2 y$, quel est le TMS $= \frac{U_x}{U_y}$ de $y$ à $x$ en $(2,6)$ ?`, [R`$6$`, R`$3$`, R`$\frac{1}{6}$`, R`$12$`], R`$\frac{2xy}{x^2} = \frac{2y}{x} = 6$.`);
 Q(R`Quelle est la matrice hessienne de $f(x,y) = x^2 + 4xy + y^3$ ?`, [R`$\begin{pmatrix} 2 & 4 \\ 4 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2 & 0 \\ 0 & 6y \end{pmatrix}$`, R`$\begin{pmatrix} 2x & 4 \\ 4 & 3y^2 \end{pmatrix}$`, R`$\begin{pmatrix} 6y & 4 \\ 4 & 2 \end{pmatrix}$`], R`$f_{xx} = 2$, $f_{xy} = f_{yx} = 4$, $f_{yy} = 6y$.`);
 Q(R`La demande d'un bien $1$ est $D_1 = 100 - 2p_1 + 3p_2$. Les deux biens sont :`, ["Substituables", "Complémentaires", "Indépendants", "Inférieurs"], R`$\frac{\partial D_1}{\partial p_2} = 3 > 0$ : la hausse de $p_2$ augmente la demande du bien $1$.`);
@@ -632,7 +632,7 @@ Q(R`Quel est le minimum de $x^2 + y^2$ sous $x + y = 4$ ?`, [R`$8$`, R`$16$`, R`
 Q(R`Maximiser $U = xy$ sous $2x + 5y = 100$. Quel est le panier optimal ?`, [R`$(25, 10)$`, R`$(10, 16)$`, R`$(20, 12)$`, R`$(10, 25)$`], R`$\frac{y}{x} = \frac{2}{5}$ et la contrainte donnent $x = 25$, $y = 10$.`);
 Q(R`Dans ce même problème ($\mathcal{L} = xy - \lambda(2x + 5y - 100)$), que vaut $\lambda^*$ ?`, [R`$5$`, R`$2$`, R`$10$`, R`$\frac{1}{5}$`], R`$y - 2\lambda = 0$ avec $y = 10$ donne $\lambda = 5$.`);
 Q(R`Comment interpréter $\lambda^* = 5$ dans ce problème ?`, ["Une unité de revenu en plus augmente l'utilité maximale d'environ 5", "Le prix du bien 2 vaut 5", "L'utilité maximale vaut 5", "Il faut consommer 5 unités de chaque bien"], R`Le multiplicateur mesure la variation marginale de la valeur optimale par rapport au second membre de la contrainte.`);
-Q(R`Pour maximiser $U = x^{1/3} y^{2/3}$ sous $x + 2y = 90$, quel est l'optimum ?`, [R`$(30, 30)$`, R`$(45 ; 22,5)$`, R`$(60, 15)$`, R`$(15 ; 37,5)$`], R`Cobb-Douglas : $p_x x = \frac{1}{3} \times 90 = 30$ et $p_y y = 60$.`);
+Q(R`Pour maximiser $U = x^{1/3} y^{2/3}$ sous $x + 2y = 90$, quel est l'optimum ?`, [R`$(30, 30)$`, R`$(45 ; 22{,}5)$`, R`$(60, 15)$`, R`$(15 ; 37{,}5)$`], R`Cobb-Douglas : $p_x x = \frac{1}{3} \times 90 = 30$ et $p_y y = 60$.`);
 Q(R`Minimiser le coût $2K + 8L$ sous $KL = 100$ ($K, L > 0$). Quelle est la solution ?`, [R`$(K,L) = (20, 5)$`, R`$(K,L) = (10, 10)$`, R`$(K,L) = (5, 20)$`, R`$(K,L) = (25, 4)$`], R`$\frac{L}{K} = \frac{2}{8}$, donc $K = 4L$ et $4L^2 = 100$.`);
 Q(R`Quel est le maximum de $x + y$ sur le cercle $x^2 + y^2 = 2$ ?`, [R`$2$`, R`$\sqrt{2}$`, R`$4$`, R`$2\sqrt{2}$`], R`Par Cauchy-Schwarz, $x + y \le \sqrt{2}\sqrt{x^2+y^2} = 2$, atteint en $(1,1)$.`);
 Q(R`Quel théorème assure qu'une fonction continue sur un ensemble fermé borné non vide de $\mathbb{R}^2$ atteint ses extrema ?`, ["Le théorème de Weierstrass", "Le théorème de Schwarz", "Le théorème d'Euler", "Le théorème de Rolle"], R`Sur un compact non vide, une fonction continue est bornée et atteint ses bornes.`);
@@ -723,7 +723,7 @@ function genererQCM() {
 
     container.innerHTML = "";
 
-    const selection = melanger(BANQUE_QUESTIONS).slice(0, 10);
+    const selection = window.tirerQuestions ? tirerQuestions() : melanger(BANQUE_QUESTIONS).slice(0, 10);
 
     questionsActuelles = selection.map(q => {
 
@@ -869,8 +869,9 @@ window.addEventListener("DOMContentLoaded", genererQCM);
 
 </script>
 
+<script src="qcm-outils.js?v=1"></script>
 <script src="decor.js?v=2"></script>
-<script src="qcm-plus.js?v=3"></script>
+<script src="qcm-plus.js?v=4"></script>
 
 </body>
 </html>
