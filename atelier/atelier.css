@@ -1,0 +1,42 @@
+/* ATELIER DE PROGRAMMATION */
+main.page-atelier { max-width: 1240px; }
+.atelier-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 1.5rem; margin: .4rem 0 1rem; }
+.atelier-tete h2 { margin: 0; color: var(--navy); font: 700 clamp(1.5rem, 3.4vw, 2.05rem)/1.2 'Playfair Display', serif; }
+.atelier-tete p { max-width: 62ch; margin: .4rem 0 0; }
+#choix-tp { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1rem; }
+#choix-tp button, .outils button { min-height: 42px; padding: .45rem 1rem; border: 1px solid #c9d6e2; border-radius: 22px; background: #fff; color: #173653; font: 700 .9rem 'DM Sans', sans-serif; cursor: pointer; }
+#choix-tp button:hover, .outils button:hover { border-color: #c99c45; }
+#choix-tp button[aria-pressed="true"] { background: #e6c477; border-color: #e6c477; color: #14293d; }
+.sujet { margin: 0 0 .8rem; } .sujet h3 { margin: 0; } .sujet p { margin: .2rem 0 0; }
+.etabli { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.panneau { overflow: hidden; border-radius: 12px; background: #0f1b2a; border: 1px solid #2c3f54; color: #dce7f3; }
+.outils { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .6rem; background: #16263a; border-bottom: 1px solid #2c3f54; }
+.outils button { background: #22364d; border-color: #3d556e; color: #e5edf6; }
+.outils #executer { background: #e6c477; border-color: #e6c477; color: #14293d; } .outils #arreter { background: #b3373a; border-color: #b3373a; color: #fff; }
+.outils button[hidden] { display: none; }
+button:focus-visible, #sortie:focus-visible { outline: 3px solid #c99c45; outline-offset: 2px; }
+.editeur { display: flex; align-items: stretch; max-height: 640px; overflow: auto; font: 14.5px/1.55 Consolas, 'DejaVu Sans Mono', Menlo, monospace; }
+#numeros { flex: none; height: max-content; box-sizing: border-box; min-height: 100%; position: sticky; left: 0; z-index: 2; padding: 12px 8px 12px 10px; min-width: 44px; background: #132236; color: #8da2b8; text-align: right; user-select: none; }
+#numeros b { display: block; font-weight: 400; } #numeros b.faute { background: #b3373a; color: #fff; border-radius: 4px; }
+.feuille { position: relative; flex: 1 0 auto; min-width: calc(100% - 44px); }
+#peinture, #code { margin: 0; padding: 12px; border: 0; font: inherit; tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; box-sizing: border-box; width: 100%; }
+.sans-retour #peinture, .sans-retour #code { white-space: pre; }
+#peinture { position: absolute; inset: 0; pointer-events: none; color: #dce7f3; background: none; } #peinture i { font-style: normal; }
+#peinture .c { color: #86b98a; } #peinture .t { color: #e9a4c6; } #peinture .m { color: #7cc4ff; font-weight: 700; } #peinture .n { color: #f0c674; }
+#code { position: relative; display: block; min-height: 320px; resize: none; overflow: hidden; background: none; color: transparent; caret-color: #fff; outline: none; } #code::selection { background: rgba(124, 196, 255, .32); }
+.editeur:focus-within { box-shadow: inset 0 0 0 2px #c99c45; }
+.barre { padding: .5rem .9rem; background: #16263a; border-bottom: 1px solid #2c3f54; font-size: .88rem; color: #c3d0dd; } #etat.actif::before { content: '⏳ '; }
+#sortie { margin: 0; padding: 12px 14px; min-height: 150px; max-height: 420px; overflow: auto; font: 14px/1.5 Consolas, 'DejaVu Sans Mono', Menlo, monospace; white-space: pre; background: none; color: #e5edf6; border: 0; }
+#sortie .erreur { margin-top: .5rem; padding: .6rem .8rem; border-radius: 8px; background: #4a2224; color: #ffd3cf; font: 600 .95rem/1.45 'DM Sans', sans-serif; white-space: normal; }
+#figures figure { margin: 0; padding: 8px 10px 12px; border-top: 1px solid #2c3f54; } #figures svg { display: block; width: 100%; height: auto; }
+#figures text { fill: #c3d0dd; font: 13px 'DM Sans', sans-serif; } #figures .titre { font-size: 15px; font-weight: 700; fill: #f1f6fb; } #figures .gr { stroke: #2f445b; } #figures .cadre { fill: none; stroke: #64809b; }
+#figures figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; justify-content: center; font-size: .88rem; } #figures figcaption i { display: inline-block; width: 18px; height: 4px; margin-right: .45rem; vertical-align: middle; border-radius: 2px; }
+#controles { margin-top: 16px; padding: 1rem 1.2rem; border-radius: 12px; background: #fff; border: 1px solid #d5e0e9; } #controles h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+#liste-controles { margin: 0; padding: 0; list-style: none; } #liste-controles li { margin: .3rem 0; padding: 0; } #liste-controles .bon { font-weight: 700; }
+#bravo { margin: .8rem 0 0; padding: .7rem 1rem; border-radius: 8px; background: #e6f7ed; color: #115737; font-weight: 700; }
+.aide-atelier { margin-top: 16px; padding: .9rem 1.2rem; border-radius: 12px; background: #fff; border: 1px solid #d5e0e9; } .aide-atelier summary { cursor: pointer; font-weight: 700; }
+.aide-atelier code { padding: .1rem .35rem; border-radius: 4px; background: #edf4fa; color: #173653; font-size: .92em; } .aide-atelier table { width: 100%; margin: .8rem 0; border-collapse: collapse; } .aide-atelier td { padding: .4rem .5rem; border-top: 1px solid #dfe7ee; vertical-align: top; } .aide-atelier td:first-child { width: 40%; }
+html[data-theme="dark"] .atelier-tete h2 { color: #f1f6fb; } html[data-theme="dark"] #choix-tp button:not([aria-pressed="true"]) { background: #26364a; border-color: #3f5268; color: #dce9f5; }
+html[data-theme="dark"] #controles, html[data-theme="dark"] .aide-atelier { background: #1b2939; border-color: #344457; } html[data-theme="dark"] .aide-atelier code { background: #26364a; color: #dce9f5; } html[data-theme="dark"] .aide-atelier td { border-color: #344457; } html[data-theme="dark"] #bravo { background: #173f2e; color: #c9f5de; }
+@media (max-width: 900px) { .etabli { grid-template-columns: minmax(0, 1fr); } .editeur { max-height: 460px; } }
+@media (max-width: 600px) { #code, #peinture, #numeros { font-size: 16px; } .outils button { padding: .45rem .8rem; } .aide-atelier td { display: block; width: auto !important; border: 0; padding: .15rem 0; } .aide-atelier tr { display: block; padding: .5rem 0; border-top: 1px solid #8a9bad55; } }

@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "⌨️ Atelier de programmation MATLAB en ligne – Analyse Numérique Matricielle",
+  "href": "./atelier.html"
+ },
+ {
   "title": "📚 Syllabus du module Analyse Numérique Matricielle (PDF) – Finance et Actuariat",
   "href": "./Syllabus_ANM_IFA.pdf"
  },
