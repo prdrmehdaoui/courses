@@ -63,7 +63,7 @@
     const s = total ? n / total : 0, x = 12 + s * (W - 44);
     grimpeur.style.left = x / W * 100 + '%'; grimpeur.style.top = crete(x) / H * 100 + '%';
     const L = 100 * x / W; fait.style.strokeDasharray = L + ' 200';
-    nb.textContent = n + ' / ' + total;
+    nb.textContent = n + (n > 1 ? ' réponses' : ' réponse');
   }
   function message(t) {
     msg.classList.remove('entre'); void msg.offsetWidth; msg.textContent = t; msg.classList.add('entre');
@@ -116,6 +116,7 @@
     else if (avant !== undefined && note > avant) suite = 'Vous gagnez ' + (note - avant) + ' points par rapport à votre dernier essai.';
     else if (record !== null) suite = 'Votre meilleure note reste ' + record + ' / 20. Vous pouvez la dépasser.';
     message(t);
+    nb.textContent = 'Note : ' + note + ' / 20';
 
     const b = document.createElement('div');
     b.id = 'bilan-plus';
@@ -130,8 +131,27 @@
         '</div><small>Vos dernières notes, gardées sur cet appareil seulement</small>' : '') + '</div>';
     document.getElementById('resultat-box').prepend(b);
     if (note >= 16) confettis(note === 20 ? 170 : 100);
+    allerALaNote();
     return r;
   };
+
+  /* Ramène l'étudiant sur sa note, même si les explications et les formules
+     modifient la hauteur de la page pendant le défilement. */
+  function allerALaNote() {
+    const boite = document.getElementById('resultat-box');
+    const cible = () => Math.max(0, scrollY + boite.getBoundingClientRect().top - barre.offsetHeight - 14);
+    const depart = scrollY, debut = performance.now(), duree = calme ? 0 : 800;
+    let actif = true;
+    const stop = () => { actif = false; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, stop, { once: true, passive: true }));
+    boite.tabIndex = -1; boite.style.outline = 'none'; boite.focus({ preventScroll: true });
+    (function avance() {
+      if (!actif) return;
+      const a = performance.now() - debut, u = duree ? Math.min(1, a / duree) : 1, k = u * u * (3 - 2 * u), y = cible();
+      scrollTo({ top: depart + (y - depart) * k, behavior: 'instant' });
+      if (a < duree + 2500) requestAnimationFrame(avance);
+    })();
+  }
 
   function confettis(n) {
     if (calme) return;
