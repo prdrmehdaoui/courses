@@ -8,6 +8,13 @@
   const choix = document.getElementById('voix-active');
   const cle = 'fege-voix-videos';
   let active = null; // lecteur en cours
+  const lecteurs = [];
+
+  // Une seule vidéo à la fois : arrête l'image et la voix de toutes les autres.
+  function seule(v) {
+    lecteurs.forEach(function (l) { if (l.v !== v) l.stop(); });
+    active = v;
+  }
   let jeton = 0;
 
   if (possible && choix) {
@@ -74,11 +81,18 @@
       });
     }
 
+    lecteurs.push({ v: v, stop: function () {
+      if (v.paused && !parle && !attente) return;
+      // L'état est remis à zéro avant la pause, pour ne pas couper la voix de la nouvelle vidéo.
+      if (parle) taire();
+      parle = false; attente = false; etape = -1;
+      v.pause();
+    } });
+
     bouton.addEventListener('click', function () {
       bouton.hidden = true;
       v.controls = true;
-      if (active && active !== v) active.pause();
-      active = v;
+      seule(v);
       v.currentTime = 0;
       dire(0); // dans le clic : exigé par les téléphones
       v.play().catch(function () {});
@@ -86,8 +100,7 @@
     });
 
     v.addEventListener('play', function () {
-      if (active && active !== v) active.pause();
-      active = v;
+      seule(v);
       attente = false;
       if (!parle) { const k = index(); if (k !== etape || v.dataset.repris) { delete v.dataset.repris; dire(k); } }
     });
