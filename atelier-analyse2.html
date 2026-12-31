@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atelier de programmation en syntaxe MATLAB pour le module Analyse 2 (archive 2025/2026).">
+  <meta name="theme-color" content="#173653">
+  <title>Atelier de programmation – Analyse 2 | Pr. M. MEHDAOUI</title>
+<script src="theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261231f">
+  <link rel="stylesheet" href="decor.css?v=8">
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']]},
+      options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --course-accent: #347ba5; }
+    .course-hero {
+      margin: 1.35rem 0 1.5rem;
+      padding: clamp(1.35rem, 4vw, 2.4rem);
+      border-radius: 16px;
+      color: #fff;
+      background: radial-gradient(circle at 90% 10%, rgba(230,196,119,.2), transparent 28%), linear-gradient(130deg,#122c46,#245476);
+      box-shadow: 0 12px 30px rgba(23,54,83,.13);
+      border-bottom: 4px solid #c99c45;
+    }
+    .course-hero .eyebrow { margin: 0 0 .5rem; color: #f0d18b; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .course-hero h2 { margin: 0; color: #fff; font: 700 clamp(1.65rem,4vw,2.45rem)/1.2 'Playfair Display',serif; }
+    .course-hero p { max-width: 760px; margin: .75rem 0 0; color: #e2ebf3; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
+    .hero-meta span { padding: .36rem .7rem; border: 1px solid rgba(255,255,255,.25); border-radius: 25px; color: #fff; font-size: .76rem; }
+    .jump-links { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 1.5rem; }
+    .jump-links a { display:inline-flex; align-items:center; gap:.4rem; padding:.58rem .9rem; border-radius:25px; background:#fff; color:#173653; border:1px solid #dce5ed; text-decoration:none; font-size:.83rem; font-weight:700; }
+    .jump-links a:hover,.jump-links a:focus-visible { background:#173653; color:#fff; outline:2px solid #c99c45; outline-offset:2px; }
+    .section-intro { margin:.25rem 0 1.1rem; color:#627286; font-size:.91rem; }
+    .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:.75rem; margin-top:1rem; }
+    details.topic, details.tp-detail {
+      background:#fafbfd; border:1px solid #e1e8ef; border-radius:10px; overflow:hidden;
+    }
+    details.topic[open],details.tp-detail[open] { background:#fff; box-shadow:0 5px 16px rgba(23,54,83,.055); }
+    details.topic summary,details.tp-detail summary {
+      cursor:pointer; list-style:none; padding:.95rem 1rem; color:#173653; font-weight:700; line-height:1.4;
+    }
+    details.topic summary::-webkit-details-marker,details.tp-detail summary::-webkit-details-marker { display:none; }
+    details.topic summary::after,details.tp-detail summary::after { content:'＋'; float:right; color:#a17a32; font-weight:800; }
+    details.topic[open] summary::after,details.tp-detail[open] summary::after { content:'−'; }
+    .topic-body,.tp-body { padding:0 1rem 1rem; font-size:.9rem; }
+    .topic-body p,.tp-body p { margin:.45rem 0 .7rem; }
+    .topic-body ul,.tp-body ul,.tp-body ol { margin:.35rem 0 .6rem; padding-left:1.25rem; list-style:disc; }
+    .tp-body ol { list-style:decimal; }
+    .topic-body li,.tp-body li { margin:.3rem 0; }
+    .formula {
+      margin:.65rem 0; padding:.7rem .8rem; overflow-x:auto; border-left:3px solid #c99c45; border-radius:6px; background:#f3f6fa; color:#173653; text-align:center;
+    }
+    .key-point { margin:.8rem 0 0; padding:.7rem .85rem; border-radius:7px; background:#edf4fa; border-left:4px solid #347ba5; font-size:.86rem; }
+    .tp-list { display:grid; gap:.85rem; }
+    .tp-card { padding:1rem 1.1rem; border:1px solid #e1e8ef; border-radius:11px; background:#fff; }
+    .tp-card h4 { margin:0 0 .4rem; color:#173653; font-size:1rem; }
+    .tp-card .tp-tag { display:inline-block; margin-bottom:.55rem; padding:.2rem .55rem; border-radius:20px; background:#edf4fa; color:#245476; font-size:.7rem; font-weight:800; }
+    .math-system { margin:.75rem 0; padding:.7rem .85rem; overflow-x:auto; border-radius:8px; background:#f5f7fa; }
+    .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:.8rem; }
+    .project-card { padding:1.05rem; border:1px solid #e1e8ef; border-top:3px solid #c99c45; border-radius:10px; background:#fff; }
+    .project-card h4 { margin:0 0 .55rem; color:#173653; font-size:.96rem; line-height:1.4; }
+    .project-card p { margin:.4rem 0; font-size:.86rem; }
+    .project-card .method { color:#245476; font-size:.78rem; font-weight:800; }
+    .project-card .deliverable { padding:.55rem .7rem; border-radius:6px; background:#fffaf0; font-size:.81rem; }
+    .notice { margin:1rem 0; padding:.85rem 1rem; border:1px solid #f0e2c3; border-left:4px solid #c99c45; border-radius:8px; background:#fffaf0; font-size:.86rem; }
+    .glossary { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.55rem; margin-top:.85rem; }
+    .glossary div { padding:.7rem .8rem; border-radius:8px; background:#f5f7fa; font-size:.83rem; }
+    .glossary strong { display:block; color:#173653; }
+    .back-top { display:inline-block; margin-top:.6rem; color:#347ba5; font-size:.84rem; font-weight:700; text-decoration:none; }
+    html[data-theme="dark"] .course-hero { background:radial-gradient(circle at 90% 10%,rgba(216,182,107,.18),transparent 28%),linear-gradient(130deg,#12243a,#1c4966); }
+    html[data-theme="dark"] .jump-links a,html[data-theme="dark"] details.topic,html[data-theme="dark"] details.tp-detail,html[data-theme="dark"] details.topic[open],html[data-theme="dark"] details.tp-detail[open],html[data-theme="dark"] .tp-card,html[data-theme="dark"] .project-card { background:#1b2939; border-color:#344457; color:#dce5ef; }
+    html[data-theme="dark"] details.topic summary,html[data-theme="dark"] details.tp-detail summary,html[data-theme="dark"] .tp-card h4,html[data-theme="dark"] .project-card h4,html[data-theme="dark"] .glossary strong { color:#e5edf6; }
+    html[data-theme="dark"] .formula,html[data-theme="dark"] .math-system,html[data-theme="dark"] .glossary div { background:#24364a; color:#e4edf6; }
+    html[data-theme="dark"] .key-point { background:#24384a; color:#dce5ef; }
+    html[data-theme="dark"] .notice,html[data-theme="dark"] .project-card .deliverable { background:#302b20; border-color:#655334; color:#e1e7ed; }
+    html[data-theme="dark"] .section-intro { color:#a8b6c7; }
+    @media(max-width:650px) { .hero-meta { gap:.4rem; } .hero-meta span { font-size:.7rem; } .tp-card { padding:.9rem; } }
+    @media print {
+      .utility-bar,.sticky-navigation,.jump-links,footer,.back-top { display:none !important; }
+      body { background:#fff !important; color:#111 !important; }
+      main { max-width:none; padding:0; }
+      section.cours,.course-hero,.tp-card,.project-card { box-shadow:none !important; break-inside:avoid; }
+      details.topic,details.tp-detail { break-inside:avoid; }
+      details.topic > .topic-body,details.tp-detail > .tp-body { display:block !important; }
+    }
+  </style>
+<link rel="stylesheet" href="atelier/atelier.css?v=1">
+</head>
+<body data-decor="integrale">
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span class="utility-label">Espace pédagogique</span>
+    <div class="utility-actions">
+      <button type="button" class="utility-button" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Mode sombre</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header id="top">
+  <div class="header-container">
+    <div class="logo-feg"><img src="./logo.jpg" alt="Logo de la Faculté d’Économie et de Gestion d’Errachidia"></div>
+    <div class="platform-badge">✦ Espace de ressources pédagogiques ✦</div>
+    <div>
+      <h1>Pr. Mohamed <span>MEHDAOUI</span></h1>
+      <p class="affiliation-grade">Maître de Conférences en Mathématiques</p>
+      <p class="affiliation-dept">Département de Sciences Économiques et Gestion</p>
+      <p class="affiliation-fac">Faculté d’Économie et de Gestion d’Errachidia (FEGE) · Université Moulay Ismaïl</p>
+      <div class="social-links" aria-label="Profils académiques et professionnels">
+        <a href="https://www.researchgate.net/profile/Mohamed-Mehdaoui" target="_blank" rel="noopener noreferrer" class="social-btn" title="Profil ResearchGate">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.366 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.401 0 0 1 .014-.938 15.821 15.821 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.056.09-.133.042-.233a3.633 3.633 0 0 0-.897-1.267C21.258.248 20.474 0 19.586 0zm-8.68 4.442c-.936 0-1.994.047-3.173.14-.72.056-1.454.113-2.203.17v13.733c0 .187.047.328.14.422.094.094.234.14.422.14h1.594c.188 0 .328-.046.422-.14.094-.094.14-.235.14-.422v-5.11c.563.047 1.125.07 1.688.07.187 0 .375-.011.562-.035l2.86 5.25c.14.234.351.351.633.351h1.828c.188 0 .317-.058.387-.176.07-.117.058-.257-.035-.421l-3.211-5.649c.937-.328 1.687-.844 2.25-1.547.562-.703.844-1.582.844-2.637 0-1.312-.445-2.343-1.336-3.093-.89-.75-2.168-1.125-3.832-1.125zm-.14 1.922c.984 0 1.71.211 2.18.633.468.422.703 1.02.703 1.793 0 .82-.258 1.453-.774 1.898-.515.445-1.265.668-2.25.668-.562 0-1.101-.023-1.617-.07V6.434c.563-.047 1.148-.07 1.758-.07z"/>
+          </svg>
+          <span>ResearchGate</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/mohamed-mehdaoui-1a2342249/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Profil LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="https://sites.google.com/view/mohamedmehdaoui" target="_blank" rel="noopener noreferrer" class="social-btn" title="Site personnel du Pr. Mohamed Mehdaoui">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path>
+          </svg>
+          <span>Site personnel</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-navigation" id="navigation-rapide">
+  <div class="sticky-navigation-inner">
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="sticky-nav-links">
+      <span aria-hidden="true">☰</span> Navigation
+    </button>
+    <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Navigation principale">
+      <a href="index.html">🏠 Accueil</a>
+      <div class="nav-modules" role="group" aria-label="Modules disponibles">
+        <span class="nav-modules-titre" aria-hidden="true">Modules</span>
+        <a href="mathematiques1.html">Économie S1</a>
+        <a href="mathematiques2.html">Économie S2</a>
+        <a href="mathematiques-gestion.html">Gestion S1</a>
+        <a href="statistique-descriptive.html">Gestion S2</a>
+        <a href="analysenumeriquematricielle.html">ANM (Ingénieur)</a>
+      </div>
+      <a href="index.html#actualites">📢 Actualités</a>
+      <a href="index.html#archives">Archives</a>
+    </nav>
+    <div class="global-search">
+      <label class="sr-only" for="site-search">Rechercher sur cette page</label>
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="site-search" type="search" placeholder="Rechercher un cours, TD, corrigé, QCM…" autocomplete="off">
+      <div class="search-results" id="search-results" role="listbox" aria-label="Résultats de recherche" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="index.html">Accueil</a>
+    <span aria-hidden="true">›</span>
+    <a href="analyse2.html">Analyse 2 (archive 2025/2026)</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">Atelier de programmation</span>
+  </nav>
+</div>
+
+<main class="page-atelier">
+  <p><a href="analyse2.html">← Retour au module</a></p>
+
+  <div class="atelier-tete">
+    <div>
+      <h2>⌨️ Atelier de programmation · Analyse 2</h2>
+      <p>Écrivez et testez vos programmes en <strong>syntaxe MATLAB</strong>, directement ici : rien à installer, aucun compte à créer. Votre travail est gardé dans ce navigateur.</p>
+    </div>
+  </div>
+
+  <div id="choix-tp" role="group" aria-label="Choisir une activité"></div>
+  <div class="sujet"><h3 id="titre-tp"></h3><p id="aide-tp"></p></div>
+
+  <div class="etabli">
+    <section class="panneau" aria-label="Programme">
+      <div class="outils">
+        <button type="button" id="executer">▶ Exécuter</button>
+        <button type="button" id="arreter" hidden>■ Arrêter</button>
+        <button type="button" id="recommencer">↺ Recommencer</button>
+        <button type="button" id="telecharger">💾 Télécharger (.m)</button>
+        <button type="button" id="ouvrir">📂 Ouvrir</button>
+        <input type="file" id="fichier" accept=".m,.txt" hidden>
+      </div>
+      <div class="editeur">
+        <div id="numeros" aria-hidden="true"></div>
+        <div class="feuille sans-retour"><pre id="peinture" aria-hidden="true"></pre><textarea id="code" aria-label="Votre programme. Touche Échap puis Tabulation pour sortir de la zone." spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+      </div>
+    </section>
+
+    <section class="panneau" aria-label="Résultat">
+      <div class="barre" id="etat" role="status">Prêt.</div>
+      <pre id="sortie" tabindex="0">Le résultat s’affichera ici.</pre>
+      <div id="figures"></div>
+    </section>
+  </div>
+
+  <section id="controles" aria-label="Contrôle de l’activité" hidden>
+    <h3>🎯 Contrôle automatique</h3>
+    <ul id="liste-controles"></ul>
+    <p id="bravo" hidden>Bravo ! Tous les contrôles sont validés. Changez maintenant les données pour voir ce qui se passe.</p>
+  </section>
+
+  <details class="aide-atelier">
+    <summary>Aide : instructions utiles et limites de l’atelier</summary>
+    <table>
+      <tr><td><code>x = linspace(a,b,n)</code> &nbsp; <code>x = a:h:b</code></td><td>Créer une suite de points régulière</td></tr>
+      <tr><td><code>x(1)</code> &nbsp; <code>x(end)</code> &nbsp; <code>length(x)</code></td><td>Lire un élément (les indices commencent à 1), nombre d’éléments</td></tr>
+      <tr><td><code>x.*y</code> &nbsp; <code>x./y</code> &nbsp; <code>x.^2</code></td><td>Calculs terme à terme (le point est indispensable)</td></tr>
+      <tr><td><code>sum(x)</code> &nbsp; <code>max(x)</code> &nbsp; <code>abs(x)</code></td><td>Somme, maximum, valeur absolue</td></tr>
+      <tr><td><code>exp</code> &nbsp; <code>log</code> &nbsp; <code>sin</code> &nbsp; <code>sqrt</code></td><td>Fonctions usuelles (<code>log</code> est le logarithme népérien)</td></tr>
+      <tr><td><code>for k = 1:n … end</code> &nbsp; <code>while</code> &nbsp; <code>if … else … end</code></td><td>Boucles et conditions</td></tr>
+      <tr><td><code>f = @(x) x.^2</code> &nbsp; <code>function y = f(x) … end</code></td><td>Définir une fonction</td></tr>
+      <tr><td><code>disp(x)</code> &nbsp; <code>fprintf('%.4f\n', x)</code> &nbsp; <code>format long</code></td><td>Afficher un résultat</td></tr>
+      <tr><td><code>plot</code> &nbsp; <code>loglog</code> &nbsp; <code>xlabel</code> &nbsp; <code>title</code> &nbsp; <code>legend</code> &nbsp; <code>hold on</code></td><td>Tracer un graphique</td></tr>
+    </table>
+    <p>Raccourci : <strong>Ctrl + Entrée</strong> pour exécuter. En cas de boucle infinie, cliquez sur « Arrêter ».</p>
+    <p>L’atelier exécute la syntaxe MATLAB la plus courante, suffisante pour les six activités proposées. Ce n’est pas le logiciel MATLAB : les boîtes à outils, les nombres complexes, les cellules et les structures ne sont pas pris en charge. Vos fichiers <code>.m</code> s’ouvrent aussi dans MATLAB, <a href="https://matlab.mathworks.com" target="_blank" rel="noopener noreferrer">MATLAB Online</a> ou GNU Octave.</p>
+  </details>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <img src="Mohamed-Mehdaoui.jpg" alt="Pr. Mohamed MEHDAOUI" class="footer-photo">
+    <div class="footer-info">
+      <div><strong>Pr. Mohamed MEHDAOUI</strong></div>
+      <div>Département de Sciences Économiques et Gestion</div>
+      <div>Faculté d’Économie et de Gestion d’Errachidia (FEGE)</div>
+      <div>Université Moulay Ismaïl</div>
+      <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a></div>
+      <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
+      <div class="footer-sub">© 2026 – Tous droits réservés</div>
+      <a href="#top" class="top-link">↑ Retour en haut</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=11"></script>
+<script src="decor.js?v=5"></script>
+<script src="atelier/analyse2.js?v=1"></script>
+<script src="atelier/atelier.js?v=2"></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 window.RESSOURCES = [
  {
+  "title": "⌨️ Atelier de programmation MATLAB en ligne – Analyse 2 (Archive 2025/2026)",
+  "href": "./atelier-analyse2.html"
+ },
+ {
+  "title": "⌨️ Atelier de programmation MATLAB en ligne – Analyse Numérique (Archive 2025/2026)",
+  "href": "./atelier-analyse-numerique.html"
+ },
+ {
   "title": "📚 Syllabus Théorie de sondage (PDF) – Archive 2025/2026",
   "href": "./Syllabus_Theorie_Sondage.pdf"
  },

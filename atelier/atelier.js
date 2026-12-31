@@ -6,7 +6,7 @@ const A4 = 'A = [10 -1 2 0; -1 11 -1 3; 2 -1 10 -1; 0 3 -1 8];\nb = [6; 25; -11;
 const A4T = '[10 -1 2 0;-1 11 -1 3;2 -1 10 -1;0 3 -1 8]', B4T = '[6;25;-11;15]';
 /* Chaque TP : un point de départ à compléter, puis des contrôles écrits dans la même syntaxe.
    Les noms de variables attendus sont ceux de la feuille de TP. */
-const SUJETS = [
+let SUJETS = [
 { id: 'libre', nom: 'Essai libre', titre: 'Premiers pas', aide: 'Modifiez ce programme, puis cliquez sur « Exécuter ». Sans point-virgule à la fin d’une ligne, le résultat s’affiche.',
   code: `% Bienvenue dans l'atelier !
 A = [4 1; 2 3]          % une matrice 2 x 2
@@ -176,6 +176,10 @@ fprintf('Reference      %.2e\\n', norm(b - A*x_ref, inf));
 `, tests: ['gauss', 'lu', 'cholesky', 'jacobi', 'seidel'].map(m => ['x_' + m + ' est une solution correcte', `norm(${B4T}-${A4T}*x_${m}(:),inf)<1e-4`]) }
 ];
 
+/* Une page de module peut fournir ses propres activités (window.ATELIER) */
+if (window.ATELIER) SUJETS = window.ATELIER.sujets;
+const DERNIER = window.ATELIER ? 'dernier-' + window.ATELIER.id : 'dernier';
+
 const $ = id => document.getElementById(id), zone = $('code'), peinture = $('peinture'), numeros = $('numeros'), sortie = $('sortie'), figures = $('figures'), etat = $('etat');
 const cle = id => 'fege-atelier-' + id, lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, garder = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let sujet = SUJETS[0], ouvrier = null, texte = '', ligneErreur = 0, minuteur;
@@ -264,7 +268,7 @@ function onglets() {
   $('choix-tp').replaceChildren(...SUJETS.map(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.nom + (lire(cle(s.id) + '-ok') ? ' ✓' : ''); b.setAttribute('aria-pressed', String(s === sujet)); b.onclick = () => ouvrir(s); return b; }));
 }
 function ouvrir(s) {
-  arreter(true); sujet = s; $('titre-tp').textContent = s.titre; $('aide-tp').textContent = s.aide; zone.value = lire(cle(s.id)) || s.code; ligneErreur = 0; peindre(); sortie.textContent = 'Le résultat s’affichera ici.'; figures.replaceChildren(); etat.textContent = 'Prêt.'; controles(null); onglets(); garder(cle('dernier'), s.id);
+  arreter(true); sujet = s; $('titre-tp').textContent = s.titre; $('aide-tp').textContent = s.aide; zone.value = lire(cle(s.id)) || s.code; ligneErreur = 0; peindre(); sortie.textContent = 'Le résultat s’affichera ici.'; figures.replaceChildren(); etat.textContent = 'Prêt.'; controles(null); onglets(); garder(cle(DERNIER), s.id);
 }
 $('executer').onclick = executer; $('arreter').onclick = arreter;
 $('recommencer').onclick = () => { if (zone.value !== sujet.code && !confirm('Revenir au programme de départ ? Votre programme actuel pour « ' + sujet.nom + ' » sera effacé.')) return; garder(cle(sujet.id), sujet.code); ouvrir(sujet); };
@@ -272,6 +276,6 @@ $('telecharger').onclick = () => { const a = document.createElement('a'); a.href
 $('ouvrir').onclick = () => $('fichier').click();
 $('fichier').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { zone.value = t; garder(cle(sujet.id), t); ligneErreur = 0; peindre(); etat.textContent = 'Fichier « ' + f.name + ' » ouvert.'; }); e.target.value = ''; };
 addEventListener('resize', peindre);
-const veut = new URLSearchParams(location.search).get('tp'); ouvrir(SUJETS.find(s => s.id === veut) || SUJETS.find(s => s.id === lire(cle('dernier'))) || SUJETS[0]);
+const veut = new URLSearchParams(location.search).get('tp'); ouvrir(SUJETS.find(s => s.id === veut) || SUJETS.find(s => s.id === lire(cle(DERNIER))) || SUJETS[0]);
 window.SUJETS_ATELIER = SUJETS;
 })();
