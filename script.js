@@ -4,16 +4,8 @@ window.RESSOURCES = [
   "href": "./Syllabus_Mathematiques2.pdf"
  },
  {
-  "title": "🧭 Programme du module – Mathématiques 2 – Économie S2",
-  "href": "mathematiques2.html#programme"
- },
- {
   "title": "📚 Syllabus du module Statistique descriptive (PDF) – Gestion S2",
   "href": "./Syllabus_Statistique_descriptive.pdf"
- },
- {
-  "title": "🧭 Programme du module – Statistique descriptive – Gestion S2",
-  "href": "statistique-descriptive.html#programme"
  },
  {
   "title": "🎬 Petites vidéos explicatives (toutes les notions des fiches) – Mathématiques 1 – Économie S1",

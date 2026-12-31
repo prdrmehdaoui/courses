@@ -37,15 +37,9 @@ ul.chapitres .txt { position: relative; min-height: 74px; padding: .7rem 1rem .8
 ul.chapitres .txt strong { display: block; font-size: 1rem; line-height: 1.3; color: #fff; }
 ul.chapitres .txt span { display: block; margin-top: .15rem; font-size: .84rem; color: #f0d18b; }
 
-/* Programme du module : une illustration animée par chapitre */
-ul.programme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; margin: 1rem 0 1.6rem; list-style: none; }
-ul.programme li { display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; border-radius: 12px; color: #fff; background: linear-gradient(150deg, #122c46, #1f4a6a); }
-.gestion ul.programme li { background: linear-gradient(150deg, #0c3f38, #14705f); }
-ul.programme canvas { display: block; width: 100%; height: 138px; }
-ul.programme .txt { flex: 1; padding: .8rem 1rem 1rem; background: rgba(8, 22, 36, .55); }
-ul.programme .num { display: block; font-size: .84rem; color: #f0d18b; }
-ul.programme strong { display: block; margin: .1rem 0 .45rem; font-size: 1rem; line-height: 1.3; color: #fff; }
-ul.programme p { margin: 0; font-size: .88rem; line-height: 1.5; color: #dce7f0; }
+/* Rubrique dont le contenu n’est pas encore en ligne */
+.a-venir { margin: .6rem 0 1.4rem; color: #8a6420; font-size: .92rem; font-weight: 700; }
+html[data-theme="dark"] .a-venir { color: #f0d18b; }
 
 /* Analyse numérique matricielle */
 .course-hero.avec-scene { position: relative; overflow: hidden; }
@@ -57,12 +51,12 @@ ul.programme p { margin: 0; font-size: .88rem; line-height: 1.5; color: #dce7f0;
   .module-scene canvas { width: 100%; height: 200px; }
   .module-scene .section-title { max-width: none; }
   .module-scene .filiere-icon { display: none; }
-  ul.chapitres, ul.programme { grid-template-columns: 1fr; }
+  ul.chapitres { grid-template-columns: 1fr; }
   .course-hero.avec-scene { padding-top: 190px; }
   .course-hero.avec-scene > canvas { width: 100%; height: 180px; }
   .course-hero.avec-scene > *:not(canvas) { max-width: none; }
 }
-@media print { .decor-fond, .module-scene canvas, ul.chapitres canvas, ul.programme canvas, .course-hero canvas { display: none; } }
+@media print { .decor-fond, .module-scene canvas, ul.chapitres canvas, .course-hero canvas { display: none; } }
 @media (max-width: 1290px) { .decor-fond { opacity: .5; } }
 
 /* Adresse e-mail lisible sur le pied de page foncé */
