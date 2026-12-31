@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261231b">
   <link rel="stylesheet" href="decor.css?v=3">
   <script>
     window.MathJax = {
@@ -145,12 +145,15 @@
       <span aria-hidden="true">☰</span> Navigation
     </button>
     <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="mathematiques1.html">Mathématiques 1</a>
-      <a href="mathematiques-gestion.html">Mathématiques – Gestion</a>
-      <a href="#cours-magistral">Cours magistral</a>
-      <a href="#travaux-pratiques">Travaux pratiques</a>
-      <a href="#mini-projets">Mini-projets</a>
+      <a href="index.html">🏠 Accueil</a>
+      <div class="nav-modules" role="group" aria-label="Modules disponibles">
+        <span class="nav-modules-titre" aria-hidden="true">Modules</span>
+        <a href="mathematiques1.html">Économie S1</a>
+        <a href="mathematiques-gestion.html">Gestion S1</a>
+        <a href="analysenumeriquematricielle.html" aria-current="page">Analyse Numérique Matricielle</a>
+      </div>
+      <a href="index.html#actualites">📢 Actualités</a>
+      <a href="index.html#autres-formations">Autres formations</a>
     </nav>
     <div class="global-search">
       <label class="sr-only" for="site-search">Rechercher sur cette page</label>
