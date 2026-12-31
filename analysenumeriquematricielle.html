@@ -181,7 +181,7 @@
     <canvas data-scene="numerique" aria-hidden="true"></canvas>
     <p class="eyebrow">Cycle d’Ingénieur · Finance et Actuariat</p>
     <h2 id="page-title">Analyse numérique matricielle</h2>
-    <p>Ressources du module : syllabus, cours magistral, travaux dirigés avec solutions détaillées, travaux pratiques et mini-projets autour de la représentation matricielle, de la résolution des systèmes linéaires et des applications en finance et en actuariat.</p>
+    <p>Ressources du module : syllabus, cours magistral, vidéos explicatives, travaux dirigés avec solutions détaillées, travaux pratiques et mini-projets autour de la représentation matricielle, de la résolution des systèmes linéaires et des applications en finance et en actuariat.</p>
     <div class="hero-meta">
       <span>Année universitaire 2026–2027</span>
       <span>Pr. Mohamed MEHDAOUI</span>
@@ -191,6 +191,7 @@
   <nav class="jump-links" aria-label="Accès direct aux ressources">
     <a href="#syllabus">📚 Syllabus</a>
     <a href="#cours-magistral">📖  Cours magistral</a>
+    <a href="#videos">🎬 Vidéos explicatives</a>
     <a href="#travaux-pratiques">💻 Travaux pratiques</a>
     <a href="#atelier">⌨️ Atelier MATLAB</a>
     <a href="#mini-projets">📋 Mini-projets</a>
@@ -217,6 +218,86 @@
             </a>
         </li>
     </ul>
+
+    <h3 id="videos">🎬 Petites vidéos explicatives – Analyse Numérique Matricielle</h3>
+
+    <p class="videos-aide">Choisissez une partie, puis cliquez sur une vidéo.
+        <label class="voix-choix" hidden><input type="checkbox" id="voix-active" checked> 🔊 Voix qui lit les explications</label>
+    </p>
+
+    <details class="videos-chapitre" id="videos-chapitre-1" open>
+        <summary>Partie 1 : Problèmes de grande dimension en finance et en actuariat <span>4 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="anm-modeliser">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-modeliser.jpg" src="./videos/anm/anm-modeliser.mp4" aria-label="Du problème financier au système linéaire"></video>
+                <strong>Du problème financier au système linéaire</strong>
+            </li>
+            <li data-video="anm-grande-dimension">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-grande-dimension.jpg" src="./videos/anm/anm-grande-dimension.mp4" aria-label="Pourquoi des systèmes de grande dimension ?"></video>
+                <strong>Pourquoi des systèmes de grande dimension ?</strong>
+            </li>
+            <li data-video="anm-cout">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-cout.jpg" src="./videos/anm/anm-cout.mp4" aria-label="Mémoire et temps : le prix de la dimension"></video>
+                <strong>Mémoire et temps : le prix de la dimension</strong>
+            </li>
+            <li data-video="anm-directe-iterative">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-directe-iterative.jpg" src="./videos/anm/anm-directe-iterative.mp4" aria-label="Méthode directe ou méthode itérative ?"></video>
+                <strong>Méthode directe ou méthode itérative ?</strong>
+            </li>
+        </ul>
+    </details>
+
+    <details class="videos-chapitre" id="videos-chapitre-2">
+        <summary>Partie 2 : Méthodes directes <span>5 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="anm-triangulaires">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-triangulaires.jpg" src="./videos/anm/anm-triangulaires.mp4" aria-label="Résoudre un système triangulaire"></video>
+                <strong>Résoudre un système triangulaire</strong>
+            </li>
+            <li data-video="anm-gauss">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-gauss.jpg" src="./videos/anm/anm-gauss.mp4" aria-label="L’élimination de Gauss"></video>
+                <strong>L’élimination de Gauss</strong>
+            </li>
+            <li data-video="anm-pivotage">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-pivotage.jpg" src="./videos/anm/anm-pivotage.mp4" aria-label="Pourquoi choisir le bon pivot ?"></video>
+                <strong>Pourquoi choisir le bon pivot ?</strong>
+            </li>
+            <li data-video="anm-lu">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-lu.jpg" src="./videos/anm/anm-lu.mp4" aria-label="La factorisation LU"></video>
+                <strong>La factorisation LU</strong>
+            </li>
+            <li data-video="anm-cholesky">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-cholesky.jpg" src="./videos/anm/anm-cholesky.mp4" aria-label="La factorisation de Cholesky"></video>
+                <strong>La factorisation de Cholesky</strong>
+            </li>
+        </ul>
+    </details>
+
+    <details class="videos-chapitre" id="videos-chapitre-3">
+        <summary>Partie 3 : Méthodes itératives <span>5 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="anm-idee-iterative">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-idee-iterative.jpg" src="./videos/anm/anm-idee-iterative.mp4" aria-label="L’idée des méthodes itératives"></video>
+                <strong>L’idée des méthodes itératives</strong>
+            </li>
+            <li data-video="anm-jacobi">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-jacobi.jpg" src="./videos/anm/anm-jacobi.mp4" aria-label="La méthode de Jacobi"></video>
+                <strong>La méthode de Jacobi</strong>
+            </li>
+            <li data-video="anm-gauss-seidel">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-gauss-seidel.jpg" src="./videos/anm/anm-gauss-seidel.mp4" aria-label="La méthode de Gauss-Seidel"></video>
+                <strong>La méthode de Gauss-Seidel</strong>
+            </li>
+            <li data-video="anm-convergence">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-convergence.jpg" src="./videos/anm/anm-convergence.mp4" aria-label="La méthode converge-t-elle ?"></video>
+                <strong>La méthode converge-t-elle ?</strong>
+            </li>
+            <li data-video="anm-arret">
+                <video controls preload="none" playsinline poster="./videos/anm/anm-arret.jpg" src="./videos/anm/anm-arret.mp4" aria-label="Quand arrêter les itérations ?"></video>
+                <strong>Quand arrêter les itérations ?</strong>
+            </li>
+        </ul>
+    </details>
 
    <h3 id="recueil-td">✍️ Recueil de travaux dirigés</h3>
 
@@ -282,7 +363,9 @@
   </div>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
+<script src="videos/textes.js?v=2"></script>
+<script src="videos/lecteur.js?v=2"></script>
 <script src="decor.js?v=5"></script>
 </body>
 </html>

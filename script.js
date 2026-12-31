@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "🎬 Vidéos explicatives – Analyse Numérique Matricielle : grande dimension, méthodes directes (Gauss, LU, Cholesky), méthodes itératives (Jacobi, Gauss-Seidel)",
+  "href": "./analysenumeriquematricielle.html#videos"
+ },
+ {
   "title": "⌨️ Atelier de programmation MATLAB en ligne – Analyse 2 (Archive 2025/2026)",
   "href": "./atelier-analyse2.html"
  },

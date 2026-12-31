@@ -946,5 +946,369 @@ window.VIDEO_TEXTES = {
 40.04,
 "À retenir : Cramer exige un système carré et un déterminant principal non nul."
 ]
+],
+"anm-modeliser": [
+[
+0,
+"Du problème financier au système linéaire"
+],
+[
+3.0,
+"Un investisseur veut répartir 100 000 dirhams entre trois actions. Combien doit-il placer dans chacune ? Voilà nos trois inconnues."
+],
+[
+12.36,
+"Chaque exigence devient une équation. Le budget total est de 100 000 dirhams. Le gain annuel souhaité est de 6 600 dirhams. Et l'on place le même montant dans les actions A et B."
+],
+[
+27.44,
+"On range les coefficients dans une matrice A, les inconnues dans un vecteur X, et les données dans un vecteur B. Le problème s'écrit alors : A X égale B."
+],
+[
+40.89,
+"La résolution donne 30 000 dirhams dans l'action A, 30 000 dans l'action B, et 40 000 dans l'action C. Les trois exigences sont bien respectées."
+],
+[
+52.7,
+"À retenir : chaque exigence donne une ligne, chaque inconnue donne une colonne, et tout le problème tient dans A X égale B."
+]
+],
+"anm-grande-dimension": [
+[
+0,
+"Pourquoi des systèmes de grande dimension ?"
+],
+[
+3.0,
+"Avec trois actifs, la matrice de covariance est toute petite. Mais un vrai portefeuille contient des centaines d'actifs. Avec 100 actifs seulement, il y a déjà 10 000 coefficients."
+],
+[
+16.04,
+"Pour trouver le portefeuille le moins risqué, on résout un système construit avec la matrice de covariance. On divise ensuite la solution par la somme de ses composantes. Avec 1 000 actifs, cela fait 1 000 équations."
+],
+[
+32.34,
+"En actuariat, un modèle croise plusieurs critères. Par exemple, 80 âges, 10 catégories de risque et 20 années. En comptant une inconnue par case, on arrive à 16 000 inconnues."
+],
+[
+45.78,
+"Pour calculer le prix d'une option, on découpe les prix possibles de l'actif en petits pas. Chaque point donne une équation, qui ne fait intervenir que ses deux voisins. La matrice est grande, mais presque vide."
+],
+[
+61.68,
+"À retenir : en finance et en actuariat, le nombre d'inconnues se compte vite en milliers. Il faut donc des méthodes de calcul adaptées à la machine."
+]
+],
+"anm-cout": [
+[
+0,
+"Mémoire et temps : le prix de la dimension"
+],
+[
+3.0,
+"Un coefficient occupe huit octets en mémoire. Une matrice pleine de taille 1 000 demande 8 mégaoctets. Pour une taille de 100 000, il en faut 80 gigaoctets, plus que la mémoire d'un ordinateur ordinaire."
+],
+[
+18.49,
+"Que se passe-t-il quand la dimension double ? La mémoire est multipliée par 4. Et le nombre de calculs de la méthode de Gauss est multiplié par 8."
+],
+[
+31.11,
+"La méthode de Gauss demande environ deux tiers de n au cube opérations. Pour 1 000 inconnues, c'est instantané. Pour 10 000, environ une minute. Pour 100 000, plus de 18 heures."
+],
+[
+45.38,
+"Et la règle de Cramer ? Avec le développement des déterminants, un système de 20 équations demanderait plus de 160 ans de calcul. La méthode de Gauss le résout en moins d'un millionième de seconde."
+],
+[
+60.86,
+"À retenir : la mémoire augmente comme n au carré, et le temps de Gauss comme n au cube. Le choix de la méthode est donc décisif."
+]
+],
+"anm-directe-iterative": [
+[
+0,
+"Méthode directe ou méthode itérative ?"
+],
+[
+3.0,
+"Il existe deux grandes familles. Une méthode directe arrive à la solution en un nombre fini d'étapes, aux erreurs d'arrondi près. Une méthode itérative part d'une approximation et l'améliore peu à peu."
+],
+[
+17.26,
+"Une matrice creuse contient surtout des zéros. Avec 100 000 lignes et 5 coefficients non nuls par ligne, il suffit d'environ 4 mégaoctets pour les valeurs, au lieu de 80 gigaoctets."
+],
+[
+31.11,
+"Mais une méthode directe peut détruire cet avantage. En éliminant la première colonne de cette matrice, on crée partout de nouveaux coefficients non nuls. C'est le remplissage."
+],
+[
+43.33,
+"Une méthode itérative utilise la matrice sans la modifier. À chaque étape, seuls les coefficients non nuls servent. Il n'y a donc aucun remplissage."
+],
+[
+54.33,
+"À retenir : on préfère en général une méthode directe pour une matrice petite ou moyenne, et une méthode itérative pour une matrice très grande et creuse, à condition qu'elle converge."
+]
+],
+"anm-triangulaires": [
+[
+0,
+"Résoudre un système triangulaire"
+],
+[
+3.0,
+"Un système triangulaire est facile à résoudre. Si la matrice est triangulaire inférieure, on descend. Si elle est triangulaire supérieure, on remonte."
+],
+[
+13.18,
+"Voici une descente. La première ligne donne x 1 égale 2. On remplace dans la deuxième ligne : x 2 égale 1. Puis dans la troisième : x 3 égale 1."
+],
+[
+27.03,
+"Voici une remontée. La dernière ligne donne x 3 égale 2. On remonte : x 2 égale quatre tiers. Enfin, x 1 égale onze sixièmes."
+],
+[
+38.44,
+"Chaque ligne utilise les inconnues déjà trouvées. Au total, il faut environ n au carré opérations. C'est très peu, même pour 10 000 inconnues."
+],
+[
+49.43,
+"À retenir : on descend ou on remonte, à condition que la diagonale ne contienne aucun zéro. Le coût est d'environ n au carré opérations."
+]
+],
+"anm-gauss": [
+[
+0,
+"L’élimination de Gauss"
+],
+[
+3.0,
+"L'idée de Gauss est de créer des zéros sous la diagonale, colonne par colonne. Le pivot, en doré, sert à annuler les coefficients placés en dessous. À la fin, le système est triangulaire."
+],
+[
+17.67,
+"Le premier pivot vaut 2. À la ligne 2, on ajoute une fois et demie la ligne 1. À la ligne 3, on ajoute la ligne 1. La première colonne est prête."
+],
+[
+31.93,
+"Le deuxième pivot vaut 0 virgule 5. À la ligne 3, on retranche quatre fois la ligne 2. La matrice est maintenant triangulaire supérieure."
+],
+[
+42.93,
+"Il reste la remontée. La dernière ligne donne x 3 égale moins 1. Puis x 2 égale 3. Enfin, x 1 égale 2. Le système est résolu."
+],
+[
+55.15,
+"À retenir : on élimine colonne par colonne, puis on remonte. Le coût est d'environ deux tiers de n au cube opérations."
+]
+],
+"anm-pivotage": [
+[
+0,
+"Pourquoi choisir le bon pivot ?"
+],
+[
+3.0,
+"Si le pivot est égal à zéro, le multiplicateur n'existe pas, car on ne peut pas diviser par zéro. On échange alors deux lignes du système. La solution ne change pas."
+],
+[
+16.85,
+"Un pivot très petit est aussi dangereux. La solution de ce système est proche de x égale 1 et y égale 1. Mais si la machine arrondit à trois chiffres, l'élimination donne y égale 1 et x égale 0. C'est complètement faux."
+],
+[
+35.2,
+"Échangeons les deux lignes. Le pivot vaut maintenant 1. Après l'élimination et les mêmes arrondis, on trouve y égale 1, et x égale 1. Le résultat est correct."
+],
+[
+47.82,
+"La règle du pivotage partiel est simple. Dans la colonne, on compare les valeurs absolues, à partir du pivot et en dessous. La plus grande est ici 3. On remonte sa ligne, puis on élimine."
+],
+[
+63.31,
+"À retenir : à chaque étape, on choisit le plus grand coefficient de la colonne en valeur absolue. On évite ainsi la division par zéro, et on limite les erreurs d'arrondi."
+]
+],
+"anm-lu": [
+[
+0,
+"La factorisation LU"
+],
+[
+3.0,
+"La factorisation L U écrit la matrice A comme un produit de deux matrices triangulaires. L est triangulaire inférieure, avec des 1 sur la diagonale. U est la matrice obtenue à la fin de l'élimination de Gauss."
+],
+[
+19.3,
+"Reprenons l'exemple de Gauss. U est la matrice triangulaire obtenue. L contient simplement les multiplicateurs utilisés : moins 1 virgule 5, moins 1, et 4. On ne perd rien du travail déjà fait."
+],
+[
+33.97,
+"Pour résoudre A X égale B, on fait d'abord une descente, qui donne Y égale 8, 1, 1. Puis une remontée, qui donne la solution : 2, 3, moins 1."
+],
+[
+47.42,
+"Voici le grand intérêt en finance. Pour tester 100 scénarios de marché, le second membre change, mais la matrice reste la même. Avec L U, le gros du travail n'est fait qu'une seule fois."
+],
+[
+62.49,
+"À retenir : on factorise une seule fois, puis chaque second membre ne coûte qu'une descente et une remontée."
+]
+],
+"anm-cholesky": [
+[
+0,
+"La factorisation de Cholesky"
+],
+[
+3.0,
+"La méthode de Cholesky demande deux conditions. La matrice doit être symétrique, et définie positive. C'est le cas des matrices de covariance inversibles, très utilisées en finance."
+],
+[
+15.22,
+"Une seule matrice triangulaire suffit. A est égale à L, multipliée par la transposée de L. Voici un exemple."
+],
+[
+24.18,
+"On calcule L colonne par colonne. Première colonne : la racine de 4 donne 2, puis on divise. Deuxième colonne : la racine de 9 donne 3. Troisième colonne : la racine de 4 donne 2. C'est terminé."
+],
+[
+40.89,
+"Cholesky demande deux fois moins de calculs que la factorisation L U, et une seule matrice à garder. Il n'y a pas besoin de pivotage. Et si une racine carrée est impossible, c'est que la matrice n'est pas définie positive."
+],
+[
+58.41,
+"À retenir : quand la matrice est symétrique définie positive, on choisit Cholesky. On résout ensuite avec une descente et une remontée."
+]
+],
+"anm-idee-iterative": [
+[
+0,
+"L’idée des méthodes itératives"
+],
+[
+3.0,
+"Une méthode itérative part d'un point quelconque. Un calcul simple donne un point meilleur. On recommence, et la suite de points s'approche de la solution."
+],
+[
+14.4,
+"On décompose la matrice A en M moins N, où M est facile à inverser. Le système prend alors une nouvelle forme, qui permet de calculer chaque approximation à partir de la précédente. T s'appelle la matrice d'itération."
+],
+[
+31.11,
+"Que devient l'erreur ? À chaque étape, elle est multipliée par la matrice T. Après k étapes, elle est multipliée par T puissance k. Si ces puissances tendent vers zéro, l'erreur disparaît."
+],
+[
+45.38,
+"On découpe A en trois morceaux : la diagonale D, la partie inférieure L, et la partie supérieure U. Si M est la diagonale, on obtient Jacobi. Si M est D plus L, on obtient Gauss-Seidel. Attention, ce L et ce U ne sont pas ceux de la factorisation L U."
+],
+[
+67.39,
+"À retenir : on construit une suite d'approximations. Elle est facile à calculer, mais il faut vérifier qu'elle converge."
+]
+],
+"anm-jacobi": [
+[
+0,
+"La méthode de Jacobi"
+],
+[
+3.0,
+"Première étape : dans chaque équation, on isole une inconnue. De la première équation, on tire x. De la deuxième, y. De la troisième, z."
+],
+[
+14.4,
+"On part de zéro. On remplace dans les trois formules. On trouve 0 virgule 6, puis 2 virgule 27, puis moins 1 virgule 1. Toutes ces valeurs sont calculées à partir des anciennes."
+],
+[
+29.07,
+"On recommence avec les valeurs obtenues. On trouve 1 virgule 05, puis 2 virgule 23, puis moins 0 virgule 99. L'approximation s'améliore."
+],
+[
+39.25,
+"Itération après itération, l'erreur diminue régulièrement. Après 12 itérations, elle est déjà inférieure à un millionième."
+],
+[
+46.98,
+"À retenir : avec Jacobi, toutes les composantes sont calculées à partir des anciennes valeurs. On peut donc les calculer en même temps, sur plusieurs processeurs."
+]
+],
+"anm-gauss-seidel": [
+[
+0,
+"La méthode de Gauss-Seidel"
+],
+[
+3.0,
+"Gauss-Seidel change une seule chose. Pour calculer la deuxième composante, Jacobi utilise les anciennes valeurs. Gauss-Seidel utilise déjà la nouvelle valeur de x, qui est en général meilleure."
+],
+[
+15.63,
+"Reprenons le même système. x vaut 0 virgule 6. Cette nouvelle valeur sert aussitôt pour calculer y : 2 virgule 33. Puis x et y servent pour calculer z : moins 0 virgule 99."
+],
+[
+30.71,
+"Avec deux inconnues, on peut dessiner les deux méthodes. En bleu, Jacobi change les deux composantes en même temps. En doré, Gauss-Seidel change une composante à la fois, et avance en escalier d'une droite à l'autre."
+],
+[
+46.6,
+"Comparons les erreurs sur le système de trois équations. Pour une erreur inférieure à un millionième, il faut 11 itérations avec Jacobi, et 6 avec Gauss-Seidel. C'est fréquent, mais ce n'est pas une règle générale."
+],
+[
+62.09,
+"À retenir : avec Gauss-Seidel, les nouvelles valeurs remplacent aussitôt les anciennes. Un seul vecteur suffit en mémoire, mais le calcul parallèle est plus difficile."
+]
+],
+"anm-convergence": [
+[
+0,
+"La méthode converge-t-elle ?"
+],
+[
+3.0,
+"Attention : une méthode itérative ne converge pas toujours. À gauche, la suite s'approche de la solution. À droite, elle s'en éloigne à chaque étape."
+],
+[
+14.4,
+"Tout dépend du rayon spectral de la matrice d'itération, c'est-à-dire de la plus grande de ses valeurs propres, en module. La méthode converge, quel que soit le point de départ, si et seulement si ce rayon est strictement inférieur à 1."
+],
+[
+32.34,
+"En pratique, on commence par un test simple : la dominance diagonale stricte. Ligne 1 : 10 est plus grand que 3. Ligne 2 : 11 est plus grand que 2. Ligne 3 : 10 est plus grand que 3. Les deux méthodes convergent donc."
+],
+[
+51.91,
+"Si la diagonale est strictement dominante, Jacobi et Gauss-Seidel convergent. Si la matrice est symétrique définie positive, Gauss-Seidel converge, mais Jacobi n'est pas garantie. Dans les autres cas, il faut étudier le rayon spectral."
+],
+[
+66.98,
+"À retenir : la méthode converge si et seulement si le rayon spectral est inférieur à 1. Plus il est petit, plus la convergence est rapide."
+]
+],
+"anm-arret": [
+[
+0,
+"Quand arrêter les itérations ?"
+],
+[
+3.0,
+"Comment savoir quand s'arrêter, puisque la solution exacte est inconnue ? On regarde l'écart entre deux approximations successives. Quand les points se resserrent, on est en général proche de la solution."
+],
+[
+16.85,
+"On fixe une tolérance, notée epsilon. On peut contrôler l'écart entre deux approximations, cet écart comparé à la taille de la solution, ou encore le résidu, qui indique si le système est presque vérifié."
+],
+[
+31.93,
+"L'algorithme est court. On choisit un point de départ, une tolérance, et un nombre maximal d'itérations. On calcule, on teste le critère, et on recommence si nécessaire. Le nombre maximal évite une boucle sans fin."
+],
+[
+47.42,
+"Pour choisir, comparons. Gauss-Seidel est souvent plus rapide et demande moins de mémoire. Jacobi est plus facile à répartir sur plusieurs processeurs."
+],
+[
+57.6,
+"À retenir : on fixe une tolérance et un nombre maximal d'itérations. Et à la fin, on contrôle toujours le résidu. À vous de jouer dans l'atelier de programmation."
+]
 ]
 };
