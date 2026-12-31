@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="decor.css?v=1">
   <script>
     window.MathJax = {
       tex: {inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']]},
@@ -91,7 +92,7 @@
     }
   </style>
 </head>
-<body>
+<body data-decor="numerique">
 <div class="utility-bar">
   <div class="utility-inner">
     <span class="utility-label">Espace pédagogique · Finance et Actuariat</span>
@@ -152,7 +153,8 @@
 <main>
   <p><a href="index.html">← Retour aux modules</a></p>
 
-  <section class="course-hero" aria-labelledby="page-title">
+  <section class="course-hero avec-scene" aria-labelledby="page-title">
+    <canvas data-scene="numerique" aria-hidden="true"></canvas>
     <p class="eyebrow">Cycle d’Ingénieur · Finance et Actuariat</p>
     <h2 id="page-title">Analyse numérique matricielle</h2>
     <p>Ressources du module : cours magistral, travaux pratiques et mini-projets autour de la représentation matricielle, de la résolution des systèmes linéaires et des applications en finance et en actuariat.</p>
@@ -228,5 +230,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="decor.js?v=1"></script>
 </body>
 </html>

@@ -247,11 +247,13 @@ footer {
 }
 
 </style>
+<link rel="stylesheet" href="qcm-plus.css?v=1">
 </head>
 
-<body>
+<body data-decor="gestion" data-qcm="gestion20">
 
 <header>
+    <canvas data-scene="gestion" aria-hidden="true"></canvas><canvas data-scene="fonction" aria-hidden="true"></canvas>
     <a href="./index.html" class="retour">← Retour aux cours</a>
     <h1>QCM — Mathématiques — Gestion S1</h1>
     <p>20 versions uniques • 10 questions par QCM • 2 points par question • Note sur 20</p>
@@ -1948,6 +1950,9 @@ window.addEventListener("DOMContentLoaded", function() {
 });
 
 </script>
+
+<script src="decor.js?v=1"></script>
+<script src="qcm-plus.js?v=1"></script>
 
 </body>
 </html>

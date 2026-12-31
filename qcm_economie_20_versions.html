@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCM – Mathématiques – Gestion S1</title>
+<title>QCM – Mathématiques 1 – Économie S1</title>
 
 <!-- CONFIGURATION MATHJAX CORRIGÉE -->
 <script>
@@ -247,11 +247,13 @@ footer {
 }
 
 </style>
+<link rel="stylesheet" href="qcm-plus.css?v=1">
 </head>
 
-<body>
+<body data-decor="economie" data-qcm="economie20">
 
 <header>
+    <canvas data-scene="economie" aria-hidden="true"></canvas><canvas data-scene="integrale" aria-hidden="true"></canvas>
     <a href="./index.html" class="retour">← Retour aux cours</a>
     <h1>QCM — Mathématiques 1 — Économie S1</h1>
     <p>20 versions différentes • 10 questions par QCM • 2 points par question • Note sur 20</p>
@@ -1133,6 +1135,9 @@ function validerQCM() {
 window.addEventListener("DOMContentLoaded", genererQCM);
 
 </script>
+
+<script src="decor.js?v=1"></script>
+<script src="qcm-plus.js?v=1"></script>
 
 </body>
 </html>

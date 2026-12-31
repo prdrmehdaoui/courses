@@ -10,9 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="decor.css?v=1">
 </head>
 
-<body>
+<body data-decor="gestion">
 
 <!-- BARRE D'OUTILS : indépendante de l'en-tête académique existant -->
 <div class="utility-bar">
@@ -121,12 +122,16 @@
 <p><a href="index.html">← Retour aux modules</a></p>
 <section class="cours gestion" id="gestion">
 
+    <div class="module-scene">
+    <canvas data-scene="gestion" aria-hidden="true"></canvas>
     <div class="section-title">
         <div class="filiere-icon">📈</div>
         <div>
             <h2>Mathématiques – Gestion S1</h2>
             <p>Filière Gestion · Premier semestre</p>
+            <p class="legende">Un système linéaire se résout ligne après ligne, jusqu’à la solution.</p>
         </div>
+    </div>
     </div>
 
   
@@ -153,34 +158,29 @@
 
    <h3>📝  Fiches (Résumés) </h3>
 
-    <ul>
+    <ul class="chapitres">
         <li>
             <a href="./Fiche_Mathematiques_Gestion_Chapitre_1.pdf">
-                📝 Fiche (Résumé) du Chapitre 1 (PDF)
+                <canvas data-scene="fonction" aria-hidden="true"></canvas>
+                <span class="txt"><strong>Chapitre 1 : Étude d’une fonction d’une variable réelle</strong> <span>📝 Fiche (Résumé), PDF</span></span>
             </a>
         </li>
-    </ul>
-
-  <ul>
         <li>
             <a href="./Fiche_Mathematiques_Gestion_Chapitre_2.pdf">
-                📝 Fiche (Résumé) du Chapitre 2 (PDF)
+                <canvas data-scene="integrale" aria-hidden="true"></canvas>
+                <span class="txt"><strong>Chapitre 2 : Intégration d’une fonction d’une variable réelle</strong> <span>📝 Fiche (Résumé), PDF</span></span>
             </a>
         </li>
-    </ul>
-
-  <ul>
         <li>
             <a href="./Fiche_Mathematiques_Gestion_Chapitre_3.pdf">
-                📝 Fiche (Résumé) du Chapitre 3 (PDF)
+                <canvas data-scene="descente" aria-hidden="true"></canvas>
+                <span class="txt"><strong>Chapitre 3 : Optimisation d’une fonction de plusieurs variables réelles</strong> <span>📝 Fiche (Résumé), PDF</span></span>
             </a>
         </li>
-    </ul>
-
-  <ul>
         <li>
             <a href="./Fiche_Mathematiques_Gestion_Chapitre_4.pdf">
-                📝 Fiche (Résumé) du Chapitre 4 (PDF)
+                <canvas data-scene="gestion" aria-hidden="true"></canvas>
+                <span class="txt"><strong>Chapitre 4 : Matrices réelles et systèmes linéaires</strong> <span>📝 Fiche (Résumé), PDF</span></span>
             </a>
         </li>
     </ul>
@@ -386,6 +386,7 @@
 
 
 <script src="script.js"></script>
+<script src="decor.js?v=1"></script>
 </body>
 </html>
 
