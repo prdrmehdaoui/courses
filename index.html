@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Pr. Mohamed MEHDAOUI – Espace de ressources pédagogiques</title>
+<script src="theme.js?v=1"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261231d">
+<link rel="stylesheet" href="style.css?v=20261231f">
 <link rel="stylesheet" href="decor.css?v=7">
 <link rel="stylesheet" href="accueil.css?v=3">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
@@ -445,57 +446,52 @@ header .main-nav a:nth-of-type(7){--i:6}
 </div>
 
 <script>
-/* Défilement automatique des annonces */
+/* Défilement continu des annonces : la liste est doublée pour tourner sans fin */
 (function () {
   var bloc = document.getElementById('actualites');
   var piste = bloc.querySelector('.actu-piste');
-  var cartes = Array.from(piste.children);
   var pause = bloc.querySelector('.actu-pause');
-  var DUREE = 8000, i = 0, minuteur = null;
-  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var arrete = calme, survol = false, focus = false, visible = false;
+  var cartes = Array.from(piste.children);
+  var VITESSE = 45; /* pixels par seconde */
+  var arrete = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var survol = false, focus = false, doigt = false, visible = true, pos = 0, avant = 0, reprise;
+
+  cartes.forEach(function (carte) {
+    var copie = carte.cloneNode(true);
+    copie.classList.add('actu-copie');
+    copie.setAttribute('aria-hidden', 'true');
+    copie.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    piste.appendChild(copie);
+  });
 
   function libelle() { pause.textContent = arrete ? '▶ Reprendre' : '⏸ Pause'; }
   libelle();
   pause.hidden = false;
+  pause.addEventListener('click', function () { arrete = !arrete; libelle(); });
 
-  function aller(n) {
-    n = (n + cartes.length) % cartes.length;
-    piste.scrollTo({ left: cartes[n].offsetLeft - cartes[0].offsetLeft, behavior: calme ? 'auto' : 'smooth' });
-    i = n;
-  }
-  function relancer() {
-    clearTimeout(minuteur);
-    var actif = !arrete && !survol && !focus && visible && !document.hidden;
-    if (!actif) return;
-    minuteur = setTimeout(function () { aller(i + 1); relancer(); }, DUREE);
-  }
-
-  pause.addEventListener('click', function () {
-    arrete = !arrete;
-    libelle();
-    relancer();
+  piste.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') survol = true; });
+  piste.addEventListener('pointerleave', function () { survol = false; });
+  piste.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); });
+  piste.addEventListener('focusout', function () { focus = false; });
+  piste.addEventListener('touchstart', function () { clearTimeout(reprise); doigt = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (nom) {
+    piste.addEventListener(nom, function () { clearTimeout(reprise); reprise = setTimeout(function () { doigt = false; }, 2500); });
   });
-  piste.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { survol = true; relancer(); } });
-  piste.addEventListener('pointerleave', function () { survol = false; relancer(); });
-  piste.addEventListener('focusin', function () { focus = true; relancer(); });
-  piste.addEventListener('focusout', function () { focus = false; relancer(); });
-  document.addEventListener('visibilitychange', relancer);
-
-  /* Glissement au doigt : retenir l'annonce affichée */
-  var fin;
-  piste.addEventListener('scroll', function () {
-    clearTimeout(fin);
-    fin = setTimeout(function () {
-      var n = Math.round(piste.scrollLeft / piste.clientWidth);
-      if (n !== i && cartes[n]) { i = n; relancer(); }
-    }, 150);
-  }, { passive: true });
-  addEventListener('resize', function () { piste.scrollLeft = cartes[i].offsetLeft - cartes[0].offsetLeft; });
-
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; relancer(); }, { threshold: 0.3 }).observe(bloc);
-  } else { visible = true; relancer(); }
+    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(piste);
+  }
+
+  function avancer(t) {
+    requestAnimationFrame(avancer);
+    var ecart = Math.min(t - avant, 100); avant = t;
+    if (arrete || survol || focus || doigt || !visible) return;
+    if (Math.abs(piste.scrollLeft - pos) > 2) pos = piste.scrollLeft; /* déplacé à la main */
+    var tour = piste.children[cartes.length].offsetLeft - cartes[0].offsetLeft;
+    pos += VITESSE * ecart / 1000;
+    if (tour > 0 && pos >= tour) pos -= tour;
+    piste.scrollLeft = pos;
+  }
+  requestAnimationFrame(avancer);
 })();
 </script>
 
@@ -1085,7 +1081,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 })();
 </script>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 <script src="decor.js?v=3"></script>
 <script src="accueil.js?v=1"></script>
 </body>

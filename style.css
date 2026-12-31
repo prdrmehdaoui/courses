@@ -1464,9 +1464,9 @@ footer {
 .actu-pause { flex:none; font:inherit; cursor:pointer; min-height:44px; border-radius:22px; }
 .actu-pause { padding:6px 16px; font-size:.88rem; font-weight:600; color:var(--navy); background:transparent; border:1px solid #b9c6d3; }
 .actu-pause:hover { background:#eef3f8; }
-.actu-piste { position:relative; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:12px; }
+.actu-piste { position:relative; display:flex; gap:16px; overflow-x:auto; scrollbar-width:none; border-radius:12px; }
 .actu-piste::-webkit-scrollbar { display:none; }
-.actu-carte { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; padding:22px 24px; color:#2d3748; background:#fffaf0; border:1px solid #ecd9b0; border-radius:12px; }
+.actu-carte { flex:0 0 min(430px, 88%); min-width:0; box-sizing:border-box; padding:22px 24px; color:#2d3748; background:#fffaf0; border:1px solid #ecd9b0; border-radius:12px; }
 .actu-carte h3 { margin:10px 0 8px; font-size:1.12rem; line-height:1.4; color:#7a4a08; }
 .actu-carte p { margin:0; line-height:1.65; }
 .actu-etiquette { display:inline-block; padding:2px 12px; font-size:.78rem; font-weight:700; color:#fff; background:#a35a00; border-radius:12px; }
@@ -1484,7 +1484,7 @@ html[data-theme="dark"] .actu-carte h3 { color:#f0d18b; }
 html[data-theme="dark"] .actu-importante { background:#3a2325; border-color:#7a4045; }
 html[data-theme="dark"] .actu-importante h3 { color:#ffb4b4; }
 html[data-theme="dark"] .actu-liens a { color:#9fd0f0; }
-@media print { .actu-pause { display:none; } .actu-piste { display:block; } }
+@media print { .actu-pause { display:none; } .actu-piste { display:block; } .actu-copie { display:none; } }
 
 
 /* BARRE DE NAVIGATION : même organisation sur toutes les pages.
@@ -1505,3 +1505,11 @@ html[data-theme="dark"] .actu-liens a { color:#9fd0f0; }
 @media (min-width: 761px) and (max-width: 1199px) { .global-search { flex: 1 1 60%; order: 2; } .sticky-nav-links { order: 3; } }
 @media (min-width: 1200px) { .sticky-navigation-inner { max-width: 1260px; } .global-search { flex: 1 1 230px; max-width: 330px; } }
 @media (min-width: 1200px) and (max-width: 1379px) { .sticky-nav-links { gap: 4px; } .sticky-nav-links a { padding: 8px 9px; font-size: .84rem; } .nav-modules-titre { padding: 0 4px 0 8px; } .global-search { flex: 1 1 150px; min-width: 150px; } }
+
+/* MODE SOMBRE : textes et boutons bien lisibles */
+html[data-theme="dark"] .qcm a { background: #e6c477; color: #14293d; }
+html[data-theme="dark"] .qcm a:hover { background: #f3d998; color: #14293d; }
+html[data-theme="dark"] .projet-card p { color: #e6c477; }
+html[data-theme="dark"] a.back-top { color: #9fd0f0; }
+html[data-theme="dark"] main > p > a { color: #9fd0f0; }
+html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background: #e6c477; }

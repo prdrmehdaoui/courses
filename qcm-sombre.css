@@ -1,0 +1,36 @@
+/* PAGES DE QCM : bouton de thème et couleurs du mode sombre */
+.theme-bouton { position: absolute; top: 12px; right: 12px; z-index: 5; min-height: 40px; margin: 0; padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 20px; background: rgba(10, 25, 40, .55); color: #fff; font: 600 .85rem 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.theme-bouton:hover { background: #d8b66b; color: #14293d; }
+.theme-bouton:focus-visible { outline: 3px solid #d8b66b; outline-offset: 2px; }
+@media (max-width: 700px) { .theme-bouton { position: static; display: block; margin: 0; width: 100%; border-width: 0 0 1px; border-radius: 0; background: #142536; } }
+
+html[data-theme="dark"], html[data-theme="dark"]:has(body[data-decor]) { background: #111b28; }
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body[data-decor] { --clair: #24413f; --teinte: #2f9c86; }
+html[data-theme="dark"] body[data-decor="economie"] { --clair: #24405a; --teinte: #4a90bd; }
+html[data-theme="dark"] body[data-decor] button.btn:not(.btn-secondary) { background: #e6c477; color: #14293d; }
+html[data-theme="dark"] body { color: #dce5ef; background: #111b28; }
+html[data-theme="dark"] body[data-decor] { background: transparent; }
+html[data-theme="dark"] .card, html[data-theme="dark"] fieldset { background: #1b2939; box-shadow: 0 3px 14px rgba(0, 0, 0, .35); }
+html[data-theme="dark"] .question-titre, html[data-theme="dark"] #resultat-box h2 { color: #f1f6fb; }
+html[data-theme="dark"] .badge { background: #21384a; color: #a9dccf; border-color: #4f9c8b; }
+html[data-theme="dark"] body[data-decor="economie"] .badge { color: #a8d3ee; border-color: #4d86ab; }
+html[data-theme="dark"] label.option { border-color: #42566b; background: #213144; }
+html[data-theme="dark"] label.option:hover { background: #2a3e54; border-color: #d8b66b; }
+html[data-theme="dark"] label.option.correct { background: #173f2e; border-color: #48b482; color: #c9f5de; }
+html[data-theme="dark"] label.option.incorrect { background: #4a2224; border-color: #e0716a; color: #ffd3cf; }
+html[data-theme="dark"] .explication { background: #24364a; border-left-color: #d8b66b; color: #dce5ef; }
+html[data-theme="dark"] body #resultat-box { background: #1b2939; border-color: #d8b66b; }
+html[data-theme="dark"] .anneau circle { stroke: #34475c; }
+html[data-theme="dark"] .anneau .arc { stroke: #e6c477; }
+html[data-theme="dark"] .anneau text, html[data-theme="dark"] .bilan-txt strong { fill: #f1f6fb; color: #f1f6fb; }
+html[data-theme="dark"] .anneau .sur { fill: #b5c3d2; }
+html[data-theme="dark"] .histo i { background: #4d6379; }
+html[data-theme="dark"] .histo i.ici { background: #e6c477; }
+html[data-theme="dark"] .histo b, html[data-theme="dark"] .bilan-txt small { color: #c3d0dd; }
+html[data-theme="dark"] .chrono-qcm, html[data-theme="dark"] .chrono-qcm.termine { background: #302b20; border-color: #8a7139; color: #f3e3bd; }
+html[data-theme="dark"] .chrono-qcm strong { color: #f0d18b; }
+html[data-theme="dark"] #progression-qcm { color: #f0d18b !important; }
+html[data-theme="dark"] button.btn-secondary { background: #35597a; }
+html[data-theme="dark"] main a, html[data-theme="dark"] body > p a { color: #9fd0f0; }
+html[data-theme="dark"] footer { color: #a8b6c7; }

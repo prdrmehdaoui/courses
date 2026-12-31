@@ -127,8 +127,8 @@ window.RESSOURCES = [
     if (themeLabel) themeLabel.textContent = dark ? 'Mode clair' : 'Mode sombre';
   }
 
-  let savedTheme = 'light';
-  try { savedTheme = localStorage.getItem(themeKey) || 'light'; } catch (e) {}
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem(themeKey) || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
 
   if (toggle) {
