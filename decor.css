@@ -57,3 +57,11 @@ ul.chapitres .txt span { display: block; margin-top: .15rem; font-size: .84rem; 
 
 /* Adresse e-mail lisible sur le pied de page foncé */
 footer .footer-info a[href^="mailto"] { color: #f0d18b; }
+
+/* Vidéos courtes */
+ul.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; padding: 0; margin: 1rem 0 1.6rem; list-style: none; }
+ul.videos li { margin: 0; padding: 0; }
+ul.videos video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #173653; }
+ul.videos strong { display: block; margin-top: .5rem; line-height: 1.35; }
+ul.videos span { display: block; font-size: .88rem; }
+@media (max-width: 700px) { ul.videos { grid-template-columns: 1fr; } }

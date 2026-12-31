@@ -1,5 +1,13 @@
 window.RESSOURCES = [
  {
+  "title": "🎬 Petites vidéos explicatives : fonction, domaine, limite, continuité, dérivée, variations, branches infinies, intégrale – Mathématiques 1 – Économie S1",
+  "href": "./mathematiques1.html#videos"
+ },
+ {
+  "title": "🎬 Petites vidéos explicatives : fonction, domaine, limite, continuité, dérivée, variations, branches infinies, intégrale – Mathématiques – Gestion S1",
+  "href": "./mathematiques-gestion.html#videos"
+ },
+ {
   "title": "📚 Syllabus du module Mathématiques 1 (PDF) – Mathématiques 1 – Économie S1",
   "href": "./Syllabus_Mathematiques1.pdf"
  },
