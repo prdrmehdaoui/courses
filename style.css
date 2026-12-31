@@ -1513,3 +1513,4 @@ html[data-theme="dark"] .actu-liens a { color:#9fd0f0; }
 }
 @media (min-width: 761px) and (max-width: 1199px) { .global-search { flex: 1 1 60%; order: 2; } .sticky-nav-links { order: 3; } }
 @media (min-width: 1200px) { .sticky-navigation-inner { max-width: 1260px; } .global-search { flex: 1 1 230px; max-width: 330px; } }
+@media (min-width: 1200px) and (max-width: 1379px) { .sticky-nav-links { gap: 4px; } .sticky-nav-links a { padding: 8px 9px; font-size: .84rem; } .nav-modules-titre { padding: 0 4px 0 8px; } .global-search { flex: 1 1 150px; min-width: 150px; } }

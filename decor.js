@@ -3,7 +3,9 @@
    data-decor sur <body>        : décor de fond de la page
    <canvas data-scene="...">    : illustration animée
    Scènes : economie, gestion, numerique,
-            fonction, integrale, surface, descente
+            fonction, integrale, surface, descente,
+            vecteurs, matrice, statistique, population,
+            batons, classes, forme, regression, indices
 ===================================================== */
 (function () {
   'use strict';
@@ -131,8 +133,141 @@
       const T = t % 7, r = 1.05 * Math.exp(-T * .75), a = T * 2.2, q = P(r * cos(a), r * sin(a));
       if (T > 5) point(g, q[0], q[1], 9 + 3 * sin(t * 5), c.halo);
       point(g, q[0], q[1], 5, c.clair);
+    },
+
+    /* Mathématiques 2 : le vecteur w = a·u + b·v, construit bout à bout. */
+    vecteurs(g, w, h, t, c) {
+      const e = Math.min(w * .105, h * .16), O = [w * .28, h * .76], P = (x, y) => [O[0] + x * e, O[1] - y * e];
+      const u = [1.5, .35], v = [.35, 1.25], a = 1.75 + 1.05 * sin(t * .5), b = 1.6 + 1.0 * sin(t * .73 + 1);
+      for (let k = -2; k <= 5; k++) {
+        trait(g, c.fin, 1, 1, s => P(k * u[0] + (s * 7 - 2) * v[0], k * u[1] + (s * 7 - 2) * v[1]));
+        trait(g, c.fin, 1, 1, s => P(k * v[0] + (s * 7 - 2) * u[0], k * v[1] + (s * 7 - 2) * u[1]));
+      }
+      const A = P(a * u[0], a * u[1]), B = P(b * v[0], b * v[1]), W = P(a * u[0] + b * v[0], a * u[1] + b * v[1]);
+      g.fillStyle = c.halo; g.beginPath(); [O, A, W, B].forEach(p => g.lineTo(p[0], p[1])); g.fill();
+      fleche(g, O, A, c.moyen, 2.2); fleche(g, O, B, c.moyen, 2.2);
+      trait(g, c.moyen, 1.2, 1, s => s ? W : A); trait(g, c.moyen, 1.2, 1, s => s ? W : B);
+      fleche(g, O, W, c.fort, 3.2); point(g, O[0], O[1], 4, c.clair);
+    },
+
+    /* Chapitre : une matrice transforme le carré unité ; l'aire obtenue est le déterminant. */
+    matrice(g, w, h, t, c) {
+      const e = Math.min(w * .16, h * .3), T = t % 8, s = adoucir(T < 5 ? T / 2.6 : (8 - T) / 1.6);
+      const m = [[1 + .75 * s, .55 * s], [.3 * s, 1 + .25 * s]], O = [w / 2 - e * .8, h * .8];
+      const P = (x, y) => [O[0] + (m[0][0] * x + m[0][1] * y) * e, O[1] - (m[1][0] * x + m[1][1] * y) * e];
+      for (let k = -4; k <= 6; k++) {
+        trait(g, c.fin, 1, 1, z => P(k / 2, z * 5 - 2)); trait(g, c.fin, 1, 1, z => P(z * 5 - 2, k / 2));
+      }
+      g.fillStyle = c.halo; g.beginPath(); [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(p => g.lineTo(...P(...p))); g.fill();
+      trait(g, c.clair, 1.4, 1, z => z ? P(1, 1) : P(1, 0)); trait(g, c.clair, 1.4, 1, z => z ? P(1, 1) : P(0, 1));
+      fleche(g, P(0, 0), P(1, 0), c.fort, 2.8); fleche(g, P(0, 0), P(0, 1), c.fort, 2.8);
+    },
+
+    /* Statistique : les observations tombent une à une et forment une distribution. */
+    statistique(g, w, h, t, c) {
+      const N = [1, 2, 4, 6, 7, 6, 4, 2, 1], total = 33, u = Math.min(w * .085, h * .098), T = t * 3 % (total + 12);
+      const x0 = w / 2 - 4 * u, y0 = h * .86, n = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      trait(g, c.moyen, 1.6, 1, s => [x0 - u + s * 10 * u, y0 + u * .55]);
+      for (let i = 0, k = 0; k < total; i++) {
+        const j = (i * 5 + 4) % 9; if (n[j] >= N[j]) continue;
+        const haut = n[j]++, s = T - k++; if (s < 0) break;
+        const y = y0 - haut * u, z = Math.min(1, s / 1.6), Yb = -u + (y + u) * z * z;
+        point(g, x0 + j * u, Yb, u * .38, z < 1 ? c.clair : c.fort);
+      }
+      const f = adoucir((T - total - 1) / 3);
+      if (f > 0) trait(g, c.clair, 2.4, 60, s => { const x = -5 + 10 * s * f; return [x0 + 4 * u + x * u, y0 + u * .4 - 7.2 * u * Math.exp(-x * x / 6.4)]; });
+    },
+
+    /* Chapitre : une population dont les individus se rangent par modalité. */
+    population(g, w, h, t, c) {
+      const T = t % 9, s = adoucir(T < 6 ? (T - 1.2) / 2.2 : (9 - T) / 1.8), C = [c.fort, c.clair, c.moyen], q = Math.min(w, h * 1.6);
+      for (let i = 0; i < 27; i++) {
+        const a = i * 2.4, r = Math.sqrt(i / 27) * .34 * h, k = i % 3, l = Math.floor(i / 3);
+        const x1 = w / 2 + r * 1.7 * cos(a + t * .08), y1 = h / 2 + r * 1.15 * sin(a + t * .08);
+        const x2 = w / 2 + (k - 1) * q * .28 + (l % 3 - 1) * q * .062, y2 = h / 2 + (Math.floor(l / 3) - 1) * q * .075;
+        point(g, x1 + (x2 - x1) * s, y1 + (y2 - y1) * s, q * .021, C[k]);
+      }
+      g.globalAlpha = s; g.strokeStyle = c.fin; g.lineWidth = 1.4;
+      for (let k = -1; k < 2; k++) g.strokeRect(w / 2 + k * q * .28 - q * .115, h / 2 - q * .13, q * .23, q * .26);
+      g.globalAlpha = 1;
+    },
+
+    /* Chapitre : diagramme en bâtons et moyenne, point d'équilibre de la série. */
+    batons(g, w, h, t, c) {
+      const X = i => w * .16 + i * w * .136, y0 = h * .84; let S = 0, M = 0;
+      trait(g, c.moyen, 1.4, 1, s => [w * .07 + s * w * .86, y0]);
+      for (let i = 0; i < 6; i++) {
+        const n = .42 + .3 * sin(t * .6 + i * 1.15) + .12 * sin(t * .37 + i * 2.6), y = y0 - n * h * .82;
+        S += n; M += n * i;
+        trait(g, c.fort, 4, 1, s => [X(i), s ? y : y0]); point(g, X(i), y, 5, c.fort);
+      }
+      const x = X(M / S);
+      trait(g, c.clair, 1.4, 1, s => [x, s ? h * .1 : y0]);
+      g.fillStyle = c.clair; g.beginPath(); g.moveTo(x, y0 + 3); g.lineTo(x - 7, y0 + 14); g.lineTo(x + 7, y0 + 14); g.fill();
+    },
+
+    /* Chapitre : histogramme, les classes s'affinent ; les données ne changent pas. */
+    classes(g, w, h, t, c) {
+      const f = x => .95 * Math.exp(-Math.pow((x - .42) / .2, 2)) + .22 * Math.exp(-Math.pow((x - .78) / .1, 2));
+      const X = x => w * .07 + x * w * .86, y0 = h * .86, n = [5, 8, 12, 18][Math.floor(t / 2.2) % 4], s = adoucir(t % 2.2 * 1.8);
+      for (let i = 0; i < n; i++) {
+        const y = y0 - f((i + .5) / n) * h * .74 * (.55 + .45 * s);
+        g.fillStyle = c.halo; g.fillRect(X(i / n), y, w * .86 / n, y0 - y);
+        g.strokeStyle = c.fort; g.lineWidth = 1.5; g.strokeRect(X(i / n), y, w * .86 / n, y0 - y);
+      }
+      trait(g, c.clair, 1.8, 80, z => [X(z), y0 - f(z) * h * .74]);
+    },
+
+    /* Chapitre : la distribution se penche, le diagramme en boîte suit ses quartiles. */
+    forme(g, w, h, t, c) {
+      const a = 3.6 + 1.9 * sin(t * .6), b = 7.2 - a, X = x => w * .07 + x * w * .86, y0 = h * .64, n = 90, D = [];
+      let S = 0, m = 0;
+      for (let i = 0; i <= n; i++) { const x = i / n, d = Math.pow(x, a - 1) * Math.pow(1 - x, b - 1); D.push(d); S += d; m = Math.max(m, d); }
+      const Q = p => { let r = 0; for (let i = 0; i <= n; i++) { r += D[i]; if (r >= p * S) return i / n - (r - p * S) / D[i] / n; } return 1; };
+      const q = [Q(.02), Q(.25), Q(.5), Q(.75), Q(.98)].map(X), y = h * .82, k = h * .075;
+      trait(g, c.fin, 1.2, 1, s => [X(s), y0]);
+      g.fillStyle = c.halo; g.beginPath(); g.moveTo(X(0), y0); D.forEach((d, i) => g.lineTo(X(i / n), y0 - d / m * h * .5)); g.lineTo(X(1), y0); g.fill();
+      trait(g, c.fort, 2.4, n, s => [X(s), y0 - D[Math.round(s * n)] / m * h * .5]);
+      trait(g, c.clair, 1.6, 1, s => [s ? q[1] : q[0], y]); trait(g, c.clair, 1.6, 1, s => [s ? q[4] : q[3], y]);
+      g.strokeStyle = c.clair; g.lineWidth = 1.8; g.strokeRect(q[1], y - k, q[3] - q[1], 2 * k);
+      trait(g, c.fort, 2.8, 1, s => [q[2], s ? y + k : y - k]);
+    },
+
+    /* Chapitre : la droite pivote autour du point moyen jusqu'aux moindres carrés. */
+    regression(g, w, h, t, c) {
+      const P = [[.06, .2], [.14, .34], [.22, .22], [.3, .42], [.38, .36], [.47, .55], [.55, .44], [.64, .68], [.72, .58], [.81, .8], [.9, .74]];
+      const X = x => w * .07 + x * w * .86, Y = y => h * .92 - y * h * .84, n = P.length;
+      let mx = 0, my = 0, xy = 0, xx = 0; P.forEach(p => { mx += p[0] / n; my += p[1] / n; });
+      P.forEach(p => { xy += (p[0] - mx) * (p[1] - my); xx += (p[0] - mx) * (p[0] - mx); });
+      const T = t % 9, a = xy / xx - .95 * Math.exp(-T * .7) * cos(T * 2.1), d = x => my + a * (x - mx);
+      trait(g, c.fin, 1.2, 1, s => [X(s), Y(0)]); trait(g, c.fin, 1.2, 1, s => [X(0), Y(s)]);
+      P.forEach(p => trait(g, c.moyen, 1.1, 1, s => [X(p[0]), Y(s ? d(p[0]) : p[1])]));
+      trait(g, c.clair, 2.4, 1, s => [X(s * .98), Y(d(s * .98))]);
+      P.forEach(p => point(g, X(p[0]), Y(p[1]), 4.2, c.fort));
+      point(g, X(mx), Y(my), 5.5, c.clair);
+    },
+
+    /* Chapitre : un indice, base 100, suivi période après période. */
+    indices(g, w, h, t, c) {
+      const V = [100, 104, 102, 109, 115, 112, 121, 128], X = i => w * .09 + i * w * .11, Y = v => h * .8 - (v - 100) * h * .021;
+      const T = Math.min(7, t * 1.1 % 11), k = Math.floor(T), s = T - k, v = k < 7 ? V[k] + (V[k + 1] - V[k]) * s : V[7];
+      g.setLineDash([5, 5]); trait(g, c.moyen, 1.2, 1, z => [X(0) + z * w * .82, Y(100)]); g.setLineDash([]);
+      g.strokeStyle = c.fort; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i <= k; i++) g.lineTo(X(i), Y(V[i]));
+      g.lineTo(X(T), Y(v)); g.stroke();
+      for (let i = 0; i <= k; i++) point(g, X(i), Y(V[i]), 3.4, c.fort);
+      point(g, X(T), Y(v), 5.5, c.clair);
+      g.fillStyle = c.clair; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 ' + Math.max(12, h * .11) + 'px Georgia, serif';
+      g.fillText(Math.round(v), X(T), Y(v) - 13);
     }
   };
+
+  function fleche(g, A, B, couleur, l) {
+    const a = Math.atan2(B[1] - A[1], B[0] - A[0]), r = 5 + l * 2.4;
+    trait(g, couleur, l, 1, s => s ? [B[0] - r * .7 * cos(a), B[1] - r * .7 * sin(a)] : A);
+    g.fillStyle = couleur; g.beginPath(); g.moveTo(B[0], B[1]);
+    g.lineTo(B[0] - r * cos(a - .42), B[1] - r * sin(a - .42)); g.lineTo(B[0] - r * cos(a + .42), B[1] - r * sin(a + .42)); g.fill();
+  }
 
   function maille(g, w, h, t, c, f) {
     const a = t * .16, A = cos(a), B = sin(a), e = Math.min(w * .3, h * .52);
@@ -151,6 +286,7 @@
     gestion: { fin: 'rgba(24,134,117,.2)', moyen: 'rgba(24,134,117,.3)', fort: 'rgba(201,156,69,.6)', clair: 'rgba(24,134,117,.45)', halo: 'rgba(201,156,69,.16)' },
     numerique: { fin: 'rgba(52,123,165,.24)', moyen: 'rgba(52,123,165,.3)', fort: 'rgba(201,156,69,.62)', clair: 'rgba(23,54,83,.45)', halo: 'rgba(201,156,69,.18)' }
   };
+  PAGE.vecteurs = PAGE.economie; PAGE.statistique = PAGE.gestion;
   const PAGE_SOMBRE = { fin: 'rgba(150,185,215,.17)', moyen: 'rgba(150,185,215,.26)', fort: 'rgba(216,182,107,.5)', clair: 'rgba(215,232,247,.42)', halo: 'rgba(216,182,107,.14)' };
 
   /* Les raccourcis créés par script.js se placent sous le bandeau illustré. */
@@ -189,7 +325,7 @@
       const marge = (w - 950) / 2, m = marge > 170 ? marge : w * .8, H = Math.min(m * 1.05, h * .46);
       const cadre = (x, y, s, dt) => { g.save(); g.translate(x, y); s(g, m, H, t + dt, c); g.restore(); };
       if (marge > 170) {
-        const autres = { economie: ['economie', 'surface', 'integrale', 'descente'], gestion: ['gestion', 'fonction', 'integrale', 'gestion'], numerique: ['numerique', 'gestion', 'descente', 'numerique'] }[nom];
+        const autres = { economie: ['economie', 'surface', 'integrale', 'descente'], gestion: ['gestion', 'fonction', 'integrale', 'gestion'], numerique: ['numerique', 'gestion', 'descente', 'numerique'], vecteurs: ['vecteurs', 'matrice', 'gestion', 'vecteurs'], statistique: ['statistique', 'regression', 'forme', 'classes'] }[nom];
         cadre(0, h * .05, SCENES[autres[0]], 0); cadre(w - m, h * .05, SCENES[autres[1]], 3);
         cadre(0, h * .53, SCENES[autres[2]], 2); cadre(w - m, h * .53, SCENES[autres[3]], 6);
       } else { cadre(w * .1, h * .3, SCENES[nom], 0); }

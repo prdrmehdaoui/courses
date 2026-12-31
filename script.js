@@ -1,5 +1,21 @@
 window.RESSOURCES = [
  {
+  "title": "📚 Syllabus du module Mathématiques 2 (PDF) – Économie S2",
+  "href": "./Syllabus_Mathematiques2.pdf"
+ },
+ {
+  "title": "🧭 Programme du module – Mathématiques 2 – Économie S2",
+  "href": "mathematiques2.html#programme"
+ },
+ {
+  "title": "📚 Syllabus du module Statistique descriptive (PDF) – Gestion S2",
+  "href": "./Syllabus_Statistique_descriptive.pdf"
+ },
+ {
+  "title": "🧭 Programme du module – Statistique descriptive – Gestion S2",
+  "href": "statistique-descriptive.html#programme"
+ },
+ {
   "title": "🎬 Petites vidéos explicatives (toutes les notions des fiches) – Mathématiques 1 – Économie S1",
   "href": "./mathematiques1.html#videos"
  },
@@ -184,10 +200,12 @@ window.RESSOURCES = [
   }
 
   function getSectionLabel(element) {
-    const section = element.closest('#economie, #gestion, #autres-formations, #actualites');
+    const section = element.closest('#economie, #gestion, #economie-s2, #gestion-s2, #autres-formations, #actualites');
     if (!section) return 'Ressource pédagogique';
     if (section.id === 'economie') return 'Économie S1';
     if (section.id === 'gestion') return 'Gestion S1';
+    if (section.id === 'economie-s2') return 'Économie S2';
+    if (section.id === 'gestion-s2') return 'Gestion S2';
     if (section.id === 'actualites') return 'Actualités';
     return 'Autres formations';
   }

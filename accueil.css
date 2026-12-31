@@ -3,7 +3,9 @@
 /* Choix du module */
 .choix-modules { margin: 1.2rem 0 2rem; scroll-margin-top: 90px; }
 .choix-modules h2 { margin: 0 0 1rem; color: var(--navy); font: 700 clamp(1.35rem, 3vw, 1.75rem)/1.25 'Playfair Display', serif; text-align: center; }
-.choix-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.choix-grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.choix-grille > * { grid-column: span 2; }
+.choix-grille > :nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; } /* deux cartes seules : centrées */
 .choix { --fond: linear-gradient(150deg, #122c46, #245476); --accent: #245476; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 5px 20px rgba(23, 54, 83, .11); transition: transform .25s, box-shadow .25s; }
 .choix-gestion { --fond: linear-gradient(150deg, #0c3f38, #188675); --accent: #11695b; }
 .choix-ifa { --fond: linear-gradient(150deg, #2b2350, #5a4a94); --accent: #54458b; }
@@ -14,7 +16,7 @@
 .choix-principal strong { margin: .15rem 0 .9rem; font: 700 1.35rem/1.25 'Playfair Display', serif; }
 .choix-ouvrir { margin-top: auto; padding: .6rem 1rem; border-radius: 25px; background: #e6c477; color: #14293d; font-weight: 700; font-size: .92rem; text-align: center; }
 .choix-principal:hover .choix-ouvrir { background: #fff; }
-.choix-direct { display: flex; flex-wrap: wrap; gap: .45rem; align-content: flex-start; min-height: 108px; padding: .85rem; }
+.choix-direct { display: flex; flex-wrap: wrap; gap: .45rem; align-content: flex-start; min-height: 155px; padding: .85rem; }
 .choix-direct a { display: inline-flex; align-items: center; min-height: 38px; padding: .3rem .75rem; border: 1px solid #d5e0e9; border-radius: 20px; background: #f5f8fb; color: var(--accent); font-size: .86rem; font-weight: 700; text-decoration: none; transition: .2s; }
 .choix-direct a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .choix a:focus-visible, .parcours button:focus-visible { outline: 3px solid #c99c45; outline-offset: 2px; }
@@ -52,6 +54,7 @@ html[data-theme="dark"] .parcours-panneau button { background: #e6c477; color: #
 
 @media (max-width: 820px) {
   .choix-grille { grid-template-columns: 1fr; }
+  .choix-grille > *, .choix-grille > :nth-child(3n+1):nth-last-child(2) { grid-column: auto; }
   .choix-principal { padding: 1.1rem 42% 1.1rem 1.1rem; }
   .choix-principal canvas { top: 0; left: auto; right: 0; width: 42%; height: 100%; }
   .choix-ouvrir { align-self: flex-start; }

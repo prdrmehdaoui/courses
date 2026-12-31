@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261231b">
-<link rel="stylesheet" href="decor.css?v=3">
-<link rel="stylesheet" href="accueil.css?v=2">
+<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="decor.css?v=6">
+<link rel="stylesheet" href="accueil.css?v=3">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
 <style id="escalier-succes">
 /* ===== ESCALIER DU SUCCÈS : navigation en marches, rotation équitable ===== */
@@ -170,8 +170,8 @@ header .main-nav a:nth-of-type(7){--i:6}
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="mathematiques1.html">📊 TC Économie S1</a>
       <a href="mathematiques-gestion.html">📈 TC Gestion S1</a>
-      <a href="#autres-formations">📊 TC Économie S2</a>
-      <a href="#autres-formations">📈 TC Gestion S2</a>
+      <a href="mathematiques2.html">📊 TC Économie S2</a>
+      <a href="statistique-descriptive.html">📈 TC Gestion S2</a>
       <a href="#autres-formations">📉 Licence Économétrie S6</a>
       <a href="analysenumeriquematricielle.html">🧮 Cycle d'Ingénieur en Finance et Actuariat</a>
     </nav>
@@ -193,8 +193,10 @@ header .main-nav a:nth-of-type(7){--i:6}
       <div class="nav-modules" role="group" aria-label="Modules disponibles">
         <span class="nav-modules-titre" aria-hidden="true">Modules</span>
         <a href="mathematiques1.html">Économie S1</a>
+        <a href="mathematiques2.html">Économie S2</a>
         <a href="mathematiques-gestion.html">Gestion S1</a>
-        <a href="analysenumeriquematricielle.html">Analyse Numérique Matricielle</a>
+        <a href="statistique-descriptive.html">Gestion S2</a>
+        <a href="analysenumeriquematricielle.html">Analyse Numérique</a>
       </div>
       <a href="#actualites">📢 Actualités</a>
       <a href="#autres-formations">Autres formations</a>
@@ -326,6 +328,32 @@ header .main-nav a:nth-of-type(7){--i:6}
         </div>
       </article>
 
+      <article class="choix">
+        <a class="choix-principal" href="mathematiques2.html">
+          <canvas data-scene="vecteurs" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Économie · Semestre 2</span>
+          <strong>Mathématiques 2</strong>
+          <span class="choix-ouvrir">Ouvrir le module →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./Syllabus_Mathematiques2.pdf">📚 Syllabus</a>
+          <a href="mathematiques2.html#programme">🧭 Programme</a>
+        </div>
+      </article>
+
+      <article class="choix choix-gestion">
+        <a class="choix-principal" href="statistique-descriptive.html">
+          <canvas data-scene="statistique" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Gestion · Semestre 2</span>
+          <strong>Statistique descriptive</strong>
+          <span class="choix-ouvrir">Ouvrir le module →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./Syllabus_Statistique_descriptive.pdf">📚 Syllabus</a>
+          <a href="statistique-descriptive.html#programme">🧭 Programme</a>
+        </div>
+      </article>
+
       <article class="choix choix-ifa">
         <a class="choix-principal" href="analysenumeriquematricielle.html">
           <canvas data-scene="numerique" aria-hidden="true"></canvas>
@@ -361,6 +389,7 @@ header .main-nav a:nth-of-type(7){--i:6}
   <!-- Titres toujours visibles : un bouton par annonce, dans le même ordre -->
   <div class="actu-onglets" role="group" aria-label="Choisir une annonce" hidden>
     <button type="button">🚫 Consigne d'examen</button>
+    <button type="button">🆕 Deux modules du S2</button>
     <button type="button">🎬 Vidéos explicatives S1</button>
     <button type="button">✅ Solutions du recueil de TD (ANM)</button>
     <button type="button">🎯 Nouvelles questions de QCM</button>
@@ -378,6 +407,13 @@ header .main-nav a:nth-of-type(7){--i:6}
         Dans le cadre des épreuves d'examen des modules <strong>Mathématiques 1</strong> et <strong>Mathématiques</strong>, l'usage des <strong>calculatrices</strong> (ainsi que de tout appareil électronique) est <strong>strictement interdit</strong>.
         Tous les sujets sont conçus de sorte que <strong>l'ensemble des calculs puisse être effectué à la main</strong>.
       </p>
+    </article>
+
+    <article class="actu-carte">
+      <span class="actu-etiquette">Nouveau</span>
+      <h3>Deux nouveaux espaces pour le deuxième semestre</h3>
+      <p>Les espaces des modules <strong>Mathématiques 2</strong> (Économie S2) et <strong>Statistique descriptive</strong> (Gestion S2) sont ouverts, avec le <strong>syllabus</strong> et le programme de chaque module. Les autres ressources seront ajoutées progressivement.</p>
+      <p class="actu-liens"><a href="mathematiques2.html">Mathématiques 2 →</a> <a href="statistique-descriptive.html">Statistique descriptive →</a></p>
     </article>
 
     <article class="actu-carte">
@@ -533,47 +569,7 @@ header .main-nav a:nth-of-type(7){--i:6}
         <article class="projet-card">
             <div class="projet-icon">📊</div>
             <div>
-                <h3>Mathématiques 2 (Économie)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📈</div>
-            <div>
-                <h3>Statistique descriptive (Gestion)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📊</div>
-            <div>
                 <h3>Théorie de Sondage (Économie)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📊</div>
-            <div>
-                <h3>Économie S2</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📈</div>
-            <div>
-                <h3>Gestion S2</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">📉</div>
-            <div>
-                <h3>Économétrie S6</h3>
                 <p>◷ En cours de réalisation</p>
             </div>
         </article>
@@ -1114,8 +1110,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 })();
 </script>
 
-<script src="script.js?v=3"></script>
-<script src="decor.js?v=2"></script>
+<script src="script.js?v=4"></script>
+<script src="decor.js?v=3"></script>
 <script src="accueil.js?v=1"></script>
 </body>
 </html>
