@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css?v=20261231b">
-<link rel="stylesheet" href="decor.css?v=4">
+<link rel="stylesheet" href="decor.css?v=5">
 </head>
 
 <body data-decor="economie">
@@ -165,72 +165,153 @@
 
     <h3 id="videos">🎬 Petites vidéos explicatives – Économie S1</h3>
 
-    <ul class="videos">
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/1-fonction.jpg" aria-label="Vidéo : Qu’est-ce qu’une fonction ?">
-                <source src="./videos/economie/1-fonction.mp4" type="video/mp4">
-                <a href="./videos/economie/1-fonction.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>1. Qu’est-ce qu’une fonction ?</strong>
-            <span>Définition, courbe, test de la droite verticale</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/2-domaine.jpg" aria-label="Vidéo : Le domaine de définition">
-                <source src="./videos/economie/2-domaine.mp4" type="video/mp4">
-                <a href="./videos/economie/2-domaine.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>2. Le domaine de définition</strong>
-            <span>Les trois conditions et un exemple</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/3-limite.jpg" aria-label="Vidéo : Qu’est-ce qu’une limite ?">
-                <source src="./videos/economie/3-limite.mp4" type="video/mp4">
-                <a href="./videos/economie/3-limite.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>3. Qu’est-ce qu’une limite ?</strong>
-            <span>Approche à gauche et à droite, forme 0/0</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/4-continuite.jpg" aria-label="Vidéo : La continuité d’une fonction">
-                <source src="./videos/economie/4-continuite.mp4" type="video/mp4">
-                <a href="./videos/economie/4-continuite.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>4. La continuité d’une fonction</strong>
-            <span>Définition et recollement de deux morceaux</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/5-derivee.jpg" aria-label="Vidéo : Qu’est-ce que la dérivée ?">
-                <source src="./videos/economie/5-derivee.mp4" type="video/mp4">
-                <a href="./videos/economie/5-derivee.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>5. Qu’est-ce que la dérivée ?</strong>
-            <span>Pente, tangente et dérivabilité</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/6-variations.jpg" aria-label="Vidéo : Étudier les variations">
-                <source src="./videos/economie/6-variations.mp4" type="video/mp4">
-                <a href="./videos/economie/6-variations.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>6. Étudier les variations</strong>
-            <span>Signe de f′, tableau, extremums</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/7-branches-infinies.jpg" aria-label="Vidéo : Les branches infinies">
-                <source src="./videos/economie/7-branches-infinies.mp4" type="video/mp4">
-                <a href="./videos/economie/7-branches-infinies.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>7. Les branches infinies</strong>
-            <span>Asymptotes verticale, horizontale, oblique</span>
-        </li>
-        <li>
-            <video controls preload="none" playsinline poster="./videos/economie/8-integrale.jpg" aria-label="Vidéo : Qu’est-ce que l’intégrale ?">
-                <source src="./videos/economie/8-integrale.mp4" type="video/mp4">
-                <a href="./videos/economie/8-integrale.mp4">Télécharger la vidéo</a>
-            </video>
-            <strong>8. Qu’est-ce que l’intégrale ?</strong>
-            <span>Aire, primitive et exemple de calcul</span>
-        </li>
-    </ul>
+    <p class="videos-aide">Choisissez un chapitre, puis cliquez sur une vidéo.
+        <label class="voix-choix" hidden><input type="checkbox" id="voix-active" checked> 🔊 Voix qui lit les explications</label>
+    </p>
+
+    <details class="videos-chapitre" id="videos-chapitre-1" open>
+        <summary>Chapitre 1 : Fonction d’une variable réelle <span>12 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="fonction">
+                <video controls preload="none" playsinline poster="./videos/economie/fonction.jpg" src="./videos/economie/fonction.mp4" aria-label="Qu’est-ce qu’une fonction ?"></video>
+                <strong>Qu’est-ce qu’une fonction ?</strong>
+            </li>
+            <li data-video="domaine">
+                <video controls preload="none" playsinline poster="./videos/economie/domaine.jpg" src="./videos/economie/domaine.mp4" aria-label="Le domaine de définition"></video>
+                <strong>Le domaine de définition</strong>
+            </li>
+            <li data-video="composee">
+                <video controls preload="none" playsinline poster="./videos/economie/composee.jpg" src="./videos/economie/composee.mp4" aria-label="La fonction composée"></video>
+                <strong>La fonction composée</strong>
+            </li>
+            <li data-video="limite">
+                <video controls preload="none" playsinline poster="./videos/economie/limite.jpg" src="./videos/economie/limite.mp4" aria-label="Qu’est-ce qu’une limite ?"></video>
+                <strong>Qu’est-ce qu’une limite ?</strong>
+            </li>
+            <li data-video="formes-indeterminees">
+                <video controls preload="none" playsinline poster="./videos/economie/formes-indeterminees.jpg" src="./videos/economie/formes-indeterminees.mp4" aria-label="Lever une forme indéterminée"></video>
+                <strong>Lever une forme indéterminée</strong>
+            </li>
+            <li data-video="continuite">
+                <video controls preload="none" playsinline poster="./videos/economie/continuite.jpg" src="./videos/economie/continuite.mp4" aria-label="La continuité d’une fonction"></video>
+                <strong>La continuité d’une fonction</strong>
+            </li>
+            <li data-video="derivee">
+                <video controls preload="none" playsinline poster="./videos/economie/derivee.jpg" src="./videos/economie/derivee.mp4" aria-label="Qu’est-ce que la dérivée ?"></video>
+                <strong>Qu’est-ce que la dérivée ?</strong>
+            </li>
+            <li data-video="regles-derivation">
+                <video controls preload="none" playsinline poster="./videos/economie/regles-derivation.jpg" src="./videos/economie/regles-derivation.mp4" aria-label="Les règles de dérivation"></video>
+                <strong>Les règles de dérivation</strong>
+            </li>
+            <li data-video="variations">
+                <video controls preload="none" playsinline poster="./videos/economie/variations.jpg" src="./videos/economie/variations.mp4" aria-label="Étudier les variations"></video>
+                <strong>Étudier les variations</strong>
+            </li>
+            <li data-video="convexite">
+                <video controls preload="none" playsinline poster="./videos/economie/convexite.jpg" src="./videos/economie/convexite.mp4" aria-label="Convexité et point d’inflexion"></video>
+                <strong>Convexité et point d’inflexion</strong>
+            </li>
+            <li data-video="branches-infinies">
+                <video controls preload="none" playsinline poster="./videos/economie/branches-infinies.jpg" src="./videos/economie/branches-infinies.mp4" aria-label="Les branches infinies"></video>
+                <strong>Les branches infinies</strong>
+            </li>
+            <li data-video="etude-complete">
+                <video controls preload="none" playsinline poster="./videos/economie/etude-complete.jpg" src="./videos/economie/etude-complete.mp4" aria-label="Étudier une fonction, étape par étape"></video>
+                <strong>Étudier une fonction, étape par étape</strong>
+            </li>
+        </ul>
+    </details>
+
+    <details class="videos-chapitre" id="videos-chapitre-2">
+        <summary>Chapitre 2 : Intégration et primitives <span>6 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="primitive">
+                <video controls preload="none" playsinline poster="./videos/economie/primitive.jpg" src="./videos/economie/primitive.mp4" aria-label="Qu’est-ce qu’une primitive ?"></video>
+                <strong>Qu’est-ce qu’une primitive ?</strong>
+            </li>
+            <li data-video="integrale">
+                <video controls preload="none" playsinline poster="./videos/economie/integrale.jpg" src="./videos/economie/integrale.mp4" aria-label="Qu’est-ce que l’intégrale ?"></video>
+                <strong>Qu’est-ce que l’intégrale ?</strong>
+            </li>
+            <li data-video="proprietes-integrale">
+                <video controls preload="none" playsinline poster="./videos/economie/proprietes-integrale.jpg" src="./videos/economie/proprietes-integrale.mp4" aria-label="Les propriétés de l’intégrale"></video>
+                <strong>Les propriétés de l’intégrale</strong>
+            </li>
+            <li data-video="integration-par-parties">
+                <video controls preload="none" playsinline poster="./videos/economie/integration-par-parties.jpg" src="./videos/economie/integration-par-parties.mp4" aria-label="L’intégration par parties"></video>
+                <strong>L’intégration par parties</strong>
+            </li>
+            <li data-video="changement-de-variable">
+                <video controls preload="none" playsinline poster="./videos/economie/changement-de-variable.jpg" src="./videos/economie/changement-de-variable.mp4" aria-label="Le changement de variable"></video>
+                <strong>Le changement de variable</strong>
+            </li>
+            <li data-video="choisir-methode">
+                <video controls preload="none" playsinline poster="./videos/economie/choisir-methode.jpg" src="./videos/economie/choisir-methode.mp4" aria-label="Quelle méthode pour une intégrale ?"></video>
+                <strong>Quelle méthode pour une intégrale ?</strong>
+            </li>
+        </ul>
+    </details>
+
+    <details class="videos-chapitre" id="videos-chapitre-3">
+        <summary>Chapitre 3 : Fonctions de plusieurs variables réelles <span>8 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="domaine-deux-variables">
+                <video controls preload="none" playsinline poster="./videos/economie/domaine-deux-variables.jpg" src="./videos/economie/domaine-deux-variables.mp4" aria-label="Le domaine à deux variables"></video>
+                <strong>Le domaine à deux variables</strong>
+            </li>
+            <li data-video="limite-polaires">
+                <video controls preload="none" playsinline poster="./videos/economie/limite-polaires.jpg" src="./videos/economie/limite-polaires.mp4" aria-label="Limite en (0,0) : coordonnées polaires"></video>
+                <strong>Limite en (0,0) : coordonnées polaires</strong>
+            </li>
+            <li data-video="limite-transformer">
+                <video controls preload="none" playsinline poster="./videos/economie/limite-transformer.jpg" src="./videos/economie/limite-transformer.mp4" aria-label="Limite en (0,0) : transformer 0/0"></video>
+                <strong>Limite en (0,0) : transformer 0/0</strong>
+            </li>
+            <li data-video="limite-chemins">
+                <video controls preload="none" playsinline poster="./videos/economie/limite-chemins.jpg" src="./videos/economie/limite-chemins.mp4" aria-label="Quand la limite en (0,0) n’existe pas"></video>
+                <strong>Quand la limite en (0,0) n’existe pas</strong>
+            </li>
+            <li data-video="derivees-partielles">
+                <video controls preload="none" playsinline poster="./videos/economie/derivees-partielles.jpg" src="./videos/economie/derivees-partielles.mp4" aria-label="Dérivées partielles et gradient"></video>
+                <strong>Dérivées partielles et gradient</strong>
+            </li>
+            <li data-video="elasticite">
+                <video controls preload="none" playsinline poster="./videos/economie/elasticite.jpg" src="./videos/economie/elasticite.mp4" aria-label="Les élasticités partielles"></video>
+                <strong>Les élasticités partielles</strong>
+            </li>
+            <li data-video="homogene">
+                <video controls preload="none" playsinline poster="./videos/economie/homogene.jpg" src="./videos/economie/homogene.mp4" aria-label="Les fonctions homogènes"></video>
+                <strong>Les fonctions homogènes</strong>
+            </li>
+            <li data-video="hessienne">
+                <video controls preload="none" playsinline poster="./videos/economie/hessienne.jpg" src="./videos/economie/hessienne.mp4" aria-label="Dérivées d’ordre 2 et hessienne"></video>
+                <strong>Dérivées d’ordre 2 et hessienne</strong>
+            </li>
+        </ul>
+    </details>
+
+    <details class="videos-chapitre" id="videos-chapitre-4">
+        <summary>Chapitre 4 : Optimisation de plusieurs variables réelles <span>4 vidéos</span></summary>
+        <ul class="videos">
+            <li data-video="points-critiques">
+                <video controls preload="none" playsinline poster="./videos/economie/points-critiques.jpg" src="./videos/economie/points-critiques.mp4" aria-label="Optimisation sans contrainte"></video>
+                <strong>Optimisation sans contrainte</strong>
+            </li>
+            <li data-video="extremum-global">
+                <video controls preload="none" playsinline poster="./videos/economie/extremum-global.jpg" src="./videos/economie/extremum-global.mp4" aria-label="Minimum ou maximum global"></video>
+                <strong>Minimum ou maximum global</strong>
+            </li>
+            <li data-video="substitution">
+                <video controls preload="none" playsinline poster="./videos/economie/substitution.jpg" src="./videos/economie/substitution.mp4" aria-label="Sous contrainte : la substitution"></video>
+                <strong>Sous contrainte : la substitution</strong>
+            </li>
+            <li data-video="lagrange">
+                <video controls preload="none" playsinline poster="./videos/economie/lagrange.jpg" src="./videos/economie/lagrange.mp4" aria-label="Sous contrainte : la méthode de Lagrange"></video>
+                <strong>Sous contrainte : la méthode de Lagrange</strong>
+            </li>
+        </ul>
+    </details>
 
    <h3 id="fiches">📝  Fiches (Résumés) </h3>
 
@@ -463,7 +544,9 @@
 </div>
 
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
+<script src="videos/textes.js"></script>
+<script src="videos/lecteur.js"></script>
 <script src="decor.js?v=2"></script>
 </body>
 </html>
