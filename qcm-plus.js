@@ -1,7 +1,7 @@
 /* =====================================================
    ENCOURAGEMENTS PENDANT LES QCM
    - barre d'ascension : un pas par question répondue
-   - messages et voix en français (bouton pour la couper)
+   - messages écrits en français
    - bilan : progression par rapport aux essais précédents
    Aucune bonne ou mauvaise réponse n'est révélée avant la validation.
    Tout reste dans le navigateur de l'étudiant.
@@ -11,7 +11,7 @@
   const conteneur = document.getElementById('quiz-container');
   if (!conteneur || typeof window.validerQCM !== 'function') return;
   const filiere = document.body.dataset.decor || 'qcm';
-  const CLE = 'qcm_plus_' + (document.body.dataset.qcm || filiere), CLE_VOIX = 'qcm_plus_voix';
+  const CLE = 'qcm_plus_' + (document.body.dataset.qcm || filiere);
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lire = (c, d) => { try { return JSON.parse(localStorage.getItem(c)) ?? d; } catch (e) { return d; } };
   const ecrire = (c, v) => { try { localStorage.setItem(c, JSON.stringify(v)); } catch (e) {} };
@@ -29,7 +29,6 @@
     ['Une dernière question, donnez le meilleur de vous-même.', 'Plus qu’une ! Vous y êtes presque.'],
     ['Vous avez répondu à tout. Relisez-vous, puis validez.', 'Toutes les réponses sont là. Un dernier coup d’œil, puis validez.']
   ];
-  const A_VOIX_HAUTE = [1, 5, 9, 10];
   const PAUSE = ['Prenez votre temps. Relisez l’énoncé calmement.', 'Une hésitation ? Passez à la suivante, vous y reviendrez.', 'Reprenez la définition du cours, elle contient souvent la clé.'];
   const BILAN = {
     parfait: ['Vingt sur vingt, c’est parfait ! Quel travail !'],
@@ -38,25 +37,6 @@
     bas: ['Ne vous découragez pas. Chaque erreur corrigée est une notion gagnée.', 'C’est en s’exerçant qu’on progresse. Lisez les explications, puis réessayez.']
   };
   const auHasard = t => t[Math.floor(Math.random() * t.length)];
-
-  /* ---------- Voix (synthèse vocale du navigateur) ---------- */
-  const synthese = 'speechSynthesis' in window ? window.speechSynthesis : null;
-  let voixActive = lire(CLE_VOIX, true);
-  const voixFr = () => {
-    const v = synthese ? synthese.getVoices().filter(x => /^fr/i.test(x.lang)) : [];
-    return v.find(x => /fr[-_]FR/i.test(x.lang) && /natural|google|premium|enhanced/i.test(x.name)) || v.find(x => /fr[-_]FR/i.test(x.lang)) || v[0];
-  };
-  if (synthese) synthese.getVoices();
-  function dire(texte) {
-    if (!synthese || !voixActive) return;
-    const v = voixFr();
-    if (!v && synthese.getVoices().length) return; // pas de voix française sur cet appareil
-    synthese.cancel();
-    const m = new SpeechSynthesisUtterance(texte);
-    m.lang = 'fr-FR'; if (v) m.voice = v; m.rate = .98; m.pitch = 1.04; m.volume = .9;
-    synthese.speak(m);
-  }
-  addEventListener('pagehide', () => synthese && synthese.cancel());
 
   /* ---------- Barre d'ascension ---------- */
   const W = 600, H = 64, crete = x => {
@@ -68,8 +48,7 @@
   barre.innerHTML =
     '<div class="ascension-int">' +
       '<div class="ascension-haut"><p class="ascension-msg" aria-live="polite"></p>' +
-      '<span class="ascension-nb"></span>' +
-      '<button type="button" class="ascension-voix"></button></div>' +
+      '<span class="ascension-nb"></span></div>' +
       '<div class="ascension-piste"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
         '<path class="mont" d="' + chemin + 'L' + W + ' ' + H + 'L0 ' + H + 'Z"/>' +
         '<path class="voie" d="' + chemin + '"/><path class="fait" d="' + chemin + '" pathLength="100"/></svg>' +
@@ -77,20 +56,7 @@
     '</div>';
   document.querySelector('main').before(barre);
   const msg = barre.querySelector('.ascension-msg'), nb = barre.querySelector('.ascension-nb'),
-    fait = barre.querySelector('.fait'), grimpeur = barre.querySelector('.grimpeur'), bouton = barre.querySelector('.ascension-voix');
-
-  function majBouton() {
-    bouton.textContent = (voixActive ? '🔊' : '🔇') + ' '; const mot = document.createElement('span');
-    mot.textContent = voixActive ? 'Voix activée' : 'Voix coupée'; bouton.append(mot);
-    bouton.setAttribute('aria-pressed', String(voixActive));
-    bouton.setAttribute('aria-label', voixActive ? 'Couper la voix d’encouragement' : 'Activer la voix d’encouragement');
-  }
-  if (!synthese) bouton.hidden = true;
-  bouton.onclick = () => {
-    voixActive = !voixActive; ecrire(CLE_VOIX, voixActive); majBouton();
-    if (voixActive) dire('La voix est activée. Bon courage !'); else synthese.cancel();
-  };
-  majBouton();
+    fait = barre.querySelector('.fait'), grimpeur = barre.querySelector('.grimpeur');
 
   let total = 10, repondues = 0, minuterie;
   function placer(n) {
@@ -129,8 +95,7 @@
     if (n > repondues) {
       repondues = n; placer(n);
       const k = total === 10 ? n : Math.max(1, Math.round(n / total * 10));
-      const t = auHasard(PAS[k - 1]); message(t);
-      if (A_VOIX_HAUTE.includes(k)) dire(t);
+      message(auHasard(PAS[k - 1]));
     }
     attente();
   });
@@ -151,8 +116,6 @@
     else if (avant !== undefined && note > avant) suite = 'Vous gagnez ' + (note - avant) + ' points par rapport à votre dernier essai.';
     else if (record !== null) suite = 'Votre meilleure note reste ' + record + ' / 20. Vous pouvez la dépasser.';
     message(t);
-    // Une note faible n'est jamais annoncée à voix haute.
-    dire((note >= 10 ? 'Votre note est de ' + note + ' sur vingt. ' : '') + t + (suite.startsWith('Nouveau') ? ' Nouveau record personnel !' : ''));
 
     const b = document.createElement('div');
     b.id = 'bilan-plus';
