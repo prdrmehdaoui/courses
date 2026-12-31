@@ -74,3 +74,5 @@ body[data-decor="gestion"] .ascension { background: #0b332d; }
 }
 @media (prefers-reduced-motion: reduce) { .ascension *, .anneau .arc { transition: none !important; animation: none !important; } }
 @media print { .ascension, .decor-fond, .confettis { display: none; } }
+@media (max-width: 1100px) { body[data-decor] > header canvas { display: none; } }
+@media (max-width: 1290px) { .decor-fond { opacity: .4; } }

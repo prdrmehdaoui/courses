@@ -53,3 +53,4 @@ ul.chapitres .txt span { display: block; margin-top: .15rem; font-size: .84rem; 
   .course-hero.avec-scene > *:not(canvas) { max-width: none; }
 }
 @media print { .decor-fond, .module-scene canvas, ul.chapitres canvas, .course-hero canvas { display: none; } }
+@media (max-width: 1290px) { .decor-fond { opacity: .5; } }
