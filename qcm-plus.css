@@ -75,4 +75,6 @@ body[data-decor="gestion"] .ascension { background: #0b332d; }
 @media (max-width: 700px) {
   .question-titre, .explication, label.option > span { min-width: 0; overflow-x: auto; overflow-y: hidden; padding-top: 3px; padding-bottom: 3px; }
   .explication { padding-top: .9rem; padding-bottom: .9rem; }
+  label.option > span { padding-right: 4px; }
+  mjx-assistive-mml { max-width: 1px !important; max-height: 1px !important; }
 }
