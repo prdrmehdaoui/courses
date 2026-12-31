@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 <link rel="stylesheet" href="decor.css?v=7">
 <link rel="stylesheet" href="accueil.css?v=3">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
@@ -387,18 +387,7 @@ header .main-nav a:nth-of-type(7){--i:6}
     <button type="button" class="actu-pause" hidden>⏸ Pause</button>
   </div>
 
-  <!-- Titres toujours visibles : un bouton par annonce, dans le même ordre -->
-  <div class="actu-onglets" role="group" aria-label="Choisir une annonce" hidden>
-    <button type="button">🚫 Consigne d'examen</button>
-    <button type="button">🆕 Deux modules du S2</button>
-    <button type="button">🎬 Vidéos explicatives S1</button>
-    <button type="button">✅ Solutions du recueil de TD (ANM)</button>
-    <button type="button">🎯 Nouvelles questions de QCM</button>
-    <button type="button">🧮 Analyse Numérique Matricielle</button>
-    <button type="button">📝 Fiches-résumés S1</button>
-  </div>
-
-  <!-- Pour ajouter une annonce : copier un bloc <article> et ajouter un bouton ci-dessus -->
+  <!-- Pour ajouter une annonce : copier un bloc <article> -->
   <div class="actu-piste" role="region" aria-label="Annonces" tabindex="0">
 
     <article class="actu-carte actu-importante">
@@ -461,44 +450,30 @@ header .main-nav a:nth-of-type(7){--i:6}
   var bloc = document.getElementById('actualites');
   var piste = bloc.querySelector('.actu-piste');
   var cartes = Array.from(piste.children);
-  var groupe = bloc.querySelector('.actu-onglets');
-  var onglets = Array.from(groupe.children);
   var pause = bloc.querySelector('.actu-pause');
   var DUREE = 8000, i = 0, minuteur = null;
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var arrete = calme, survol = false, focus = false, visible = false;
 
-  groupe.hidden = false;
-  pause.hidden = calme;
+  function libelle() { pause.textContent = arrete ? '▶ Reprendre' : '⏸ Pause'; }
+  libelle();
+  pause.hidden = false;
 
-  function marquer(n) {
-    i = n;
-    onglets.forEach(function (b, k) {
-      if (k === n) b.setAttribute('aria-current', 'true');
-      else b.removeAttribute('aria-current');
-    });
-  }
   function aller(n) {
     n = (n + cartes.length) % cartes.length;
     piste.scrollTo({ left: cartes[n].offsetLeft - cartes[0].offsetLeft, behavior: calme ? 'auto' : 'smooth' });
-    marquer(n);
+    i = n;
   }
   function relancer() {
     clearTimeout(minuteur);
     var actif = !arrete && !survol && !focus && visible && !document.hidden;
-    bloc.classList.toggle('actu-defile', false);
     if (!actif) return;
-    void bloc.offsetWidth;
-    bloc.classList.add('actu-defile');
     minuteur = setTimeout(function () { aller(i + 1); relancer(); }, DUREE);
   }
 
-  onglets.forEach(function (b, k) {
-    b.addEventListener('click', function () { aller(k); relancer(); });
-  });
   pause.addEventListener('click', function () {
     arrete = !arrete;
-    pause.textContent = arrete ? '▶ Reprendre' : '⏸ Pause';
+    libelle();
     relancer();
   });
   piste.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { survol = true; relancer(); } });
@@ -507,18 +482,17 @@ header .main-nav a:nth-of-type(7){--i:6}
   piste.addEventListener('focusout', function () { focus = false; relancer(); });
   document.addEventListener('visibilitychange', relancer);
 
-  /* Glissement au doigt : mettre à jour le titre actif */
+  /* Glissement au doigt : retenir l'annonce affichée */
   var fin;
   piste.addEventListener('scroll', function () {
     clearTimeout(fin);
     fin = setTimeout(function () {
       var n = Math.round(piste.scrollLeft / piste.clientWidth);
-      if (n !== i && cartes[n]) { marquer(n); relancer(); }
+      if (n !== i && cartes[n]) { i = n; relancer(); }
     }, 150);
   }, { passive: true });
   addEventListener('resize', function () { piste.scrollLeft = cartes[i].offsetLeft - cartes[0].offsetLeft; });
 
-  marquer(0);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; relancer(); }, { threshold: 0.3 }).observe(bloc);
   } else { visible = true; relancer(); }
