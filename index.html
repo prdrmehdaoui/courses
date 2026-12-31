@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css?v=20261231">
+<link rel="stylesheet" href="decor.css?v=3">
+<link rel="stylesheet" href="accueil.css?v=1">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
 <style id="escalier-succes">
 /* ===== ESCALIER DU SUCCÈS : navigation en marches, rotation équitable ===== */
@@ -171,7 +173,7 @@ header .main-nav a:nth-of-type(7){--i:6}
       <a href="#autres-formations">📊 TC Économie S2</a>
       <a href="#autres-formations">📈 TC Gestion S2</a>
       <a href="#autres-formations">📉 Licence Économétrie S6</a>
-      <a href="#autres-formations">🧮 Cycle d'Ingénieur en Finance et Actuariat</a>
+      <a href="analysenumeriquematricielle.html">🧮 Cycle d'Ingénieur en Finance et Actuariat</a>
     </nav>
 
   </div>
@@ -239,35 +241,68 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 <main>
 
- <!-- MESSAGE IMPORTANT SUR LA VOCATION DE LA PLATEFORME -->
+<!-- CHOIX DU MODULE : le grand bouton ouvre le module, les petits mènent directement à une ressource -->
 
-<aside class="pedagogie-note" role="note" aria-label="Rôle de l'espace de ressources pédagogiques">
+<section class="choix-modules" id="modules" aria-labelledby="choix-titre">
 
-    <h2>
-        <span>🎓</span>
-        Le rôle de cet espace de ressources pédagogiques
-    </h2>
+    <h2 id="choix-titre">🎓 Choisissez le module qui vous concerne</h2>
 
-    <p>
-        Cet espace a pour vocation d'accompagner les étudiant(e)s
-        dans leur parcours universitaire et de favoriser
-        l'approfondissement de leurs connaissances. Il ne se substitue
-        en aucun cas aux enseignements magistraux, ni à l'assiduité
-        et à la participation active aux séances d'enseignement présentiel.
-    </p>
+    <div class="choix-grille">
 
-    <p>
-        En effet, les enseignements magistraux ne se limitent pas au contenu
-        des supports mis à disposition. Ils permettent d'approfondir
-        certaines notions, de développer des raisonnements complémentaires
-        et d'aborder plusieurs aspects qui ne figurent pas nécessairement
-        dans les documents pédagogiques.
-    </p>
+      <article class="choix">
+        <a class="choix-principal" href="mathematiques1.html">
+          <canvas data-scene="economie" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Économie · Semestre 1</span>
+          <strong>Mathématiques 1</strong>
+          <span class="choix-ouvrir">Ouvrir le module →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./COURS_FINAL_Mathematiques1_Economie.pdf">📖 Cours</a>
+          <a href="mathematiques1.html#fiches">📝 Fiches</a>
+          <a href="mathematiques1.html#td">✍️ TD</a>
+          <a href="mathematiques1.html#solutions">✅ Solutions</a>
+          <a href="qcm_economie_20_versions.html">🎯 QCM</a>
+        </div>
+      </article>
 
-</aside>
+      <article class="choix choix-gestion">
+        <a class="choix-principal" href="mathematiques-gestion.html">
+          <canvas data-scene="gestion" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Gestion · Semestre 1</span>
+          <strong>Mathématiques</strong>
+          <span class="choix-ouvrir">Ouvrir le module →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./COURS_FINAL_Mathematiques_GESTION_S1.pdf.pdf">📖 Cours</a>
+          <a href="mathematiques-gestion.html#fiches">📝 Fiches</a>
+          <a href="mathematiques-gestion.html#td">✍️ TD</a>
+          <a href="mathematiques-gestion.html#solutions">✅ Solutions</a>
+          <a href="qcm_gestion_20_versions.html">🎯 QCM</a>
+        </div>
+      </article>
+
+      <article class="choix choix-ifa">
+        <a class="choix-principal" href="analysenumeriquematricielle.html">
+          <canvas data-scene="numerique" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Cycle d’Ingénieur · Finance et Actuariat</span>
+          <strong>Analyse Numérique Matricielle</strong>
+          <span class="choix-ouvrir">Ouvrir le module →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./Cours_ANM_IFA.pdf">📖 Cours</a>
+          <a href="./TD_IFA.pdf">✍️ TD</a>
+          <a href="./TP_IFA.pdf">💻 TP</a>
+          <a href="./Miniprojets_IFA.pdf">📋 Mini-projets</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="choix-bientot">D’autres modules arrivent : <a href="#autres-formations">voir les espaces en préparation ↓</a></p>
+
+</section>
 
 
-      
 <!-- ANNONCES ET ACTUALITES -->
 
 <div class="actualites" id="actualites">
@@ -411,39 +446,32 @@ header .main-nav a:nth-of-type(7){--i:6}
 </div>
 
   
-<!-- NAVIGATION RAPIDE VERS LES FILIERES -->
+<!-- MESSAGE IMPORTANT SUR LA VOCATION DE LA PLATEFORME -->
 
-<div class="navigation-filieres" aria-label="Accès rapide aux filières">
+<aside class="pedagogie-note" role="note" aria-label="Rôle de l'espace de ressources pédagogiques">
 
-    <h2>🎓 Choisissez le module qui vous concerne</h2>
+    <h2>
+        <span>🎓</span>
+        Le rôle de cet espace de ressources pédagogiques
+    </h2>
 
-    <p class="nav-description">
-        Sélectionnez le module pour accéder directement
-        aux ressources pédagogiques correspondantes.
+    <p>
+        Cet espace a pour vocation d'accompagner les étudiant(e)s
+        dans leur parcours universitaire et de favoriser
+        l'approfondissement de leurs connaissances. Il ne se substitue
+        en aucun cas aux enseignements magistraux, ni à l'assiduité
+        et à la participation active aux séances d'enseignement présentiel.
     </p>
 
-    <div class="filieres-links">
+    <p>
+        En effet, les enseignements magistraux ne se limitent pas au contenu
+        des supports mis à disposition. Ils permettent d'approfondir
+        certaines notions, de développer des raisonnements complémentaires
+        et d'aborder plusieurs aspects qui ne figurent pas nécessairement
+        dans les documents pédagogiques.
+    </p>
 
-        <a href="mathematiques1.html">📊 Mathématiques 1 (Économie)</a>
-
-        <a href="mathematiques-gestion.html">📈 Mathématiques (Gestion) </a>
-
-        <a href="analysenumeriquematricielle.html">🧮 Analyse Numérique Matricielle (Cycle d'Ingénieur IFA)</a>
-      
-         <a href="#autres-formations">📊 Mathématiques 2 (Économie)</a>
-
-        <a href="#autres-formations">📈 Statistique descriptive (Gestion)</a>
-        
-        <a href="#autres-formations">📊 Théorie de Sondage (Économie)</a>
-
-
-
-    </div>
-
-</div>
-
-   
-
+</aside>
 
 
 <!-- AUTRES FORMATIONS EN COURS -->
@@ -459,6 +487,30 @@ header .main-nav a:nth-of-type(7){--i:6}
     </div>
 
     <div class="projets-grid">
+
+        <article class="projet-card">
+            <div class="projet-icon">📊</div>
+            <div>
+                <h3>Mathématiques 2 (Économie)</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">📈</div>
+            <div>
+                <h3>Statistique descriptive (Gestion)</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
+
+        <article class="projet-card">
+            <div class="projet-icon">📊</div>
+            <div>
+                <h3>Théorie de Sondage (Économie)</h3>
+                <p>◷ En cours de réalisation</p>
+            </div>
+        </article>
 
         <article class="projet-card">
             <div class="projet-icon">📊</div>
@@ -1021,6 +1073,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 </script>
 
 <script src="script.js"></script>
+<script src="decor.js?v=2"></script>
+<script src="accueil.js?v=1"></script>
 </body>
 </html>
 

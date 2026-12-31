@@ -54,3 +54,6 @@ ul.chapitres .txt span { display: block; margin-top: .15rem; font-size: .84rem; 
 }
 @media print { .decor-fond, .module-scene canvas, ul.chapitres canvas, .course-hero canvas { display: none; } }
 @media (max-width: 1290px) { .decor-fond { opacity: .5; } }
+
+/* Adresse e-mail lisible sur le pied de page foncé */
+footer .footer-info a[href^="mailto"] { color: #f0d18b; }
