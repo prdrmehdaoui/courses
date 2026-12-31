@@ -1,5 +1,21 @@
 window.RESSOURCES = [
  {
+  "title": "📚 Syllabus Théorie de sondage (PDF) – Archive 2025/2026",
+  "href": "./Syllabus_Theorie_Sondage.pdf"
+ },
+ {
+  "title": "📖 Cours Théorie de sondage (PDF) – Archive 2025/2026",
+  "href": "./Cours_Theorie_Sondage_Archive_2025_2026.pdf"
+ },
+ {
+  "title": "📝 Fiche-résumé Théorie de sondage (PDF) – Archive 2025/2026",
+  "href": "./Resume_Theorie_Sondage_Archive_2025_2026.pdf"
+ },
+ {
+  "title": "✍️ TD Théorie de sondage (PDF) – Archive 2025/2026",
+  "href": "./TD_Theorie_Sondage_Archive_2025_2026.pdf"
+ },
+ {
   "title": "📚 Syllabus Analyse 2 (PDF) – Archive 2025/2026",
   "href": "./Syllabus_Analyse2.pdf"
  },
