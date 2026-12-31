@@ -247,6 +247,17 @@
       point(g, X(mx), Y(my), 5.5, c.clair);
     },
 
+    /* Analyse Numérique : le polynôme d'interpolation passe par tous les nœuds. */
+    interpolation(g, w, h, t, c) {
+      const X = [.04, .27, .5, .73, .96], V = X.map((_, i) => .5 + .27 * sin(t * .55 + i * 2.1)), n = X.length;
+      const P = x => { let s = 0; for (let i = 0; i < n; i++) { let l = V[i]; for (let j = 0; j < n; j++) if (j !== i) l *= (x - X[j]) / (X[i] - X[j]); s += l; } return s; };
+      const px = x => w * .06 + x * w * .88, py = y => h * .92 - y * h * .84;
+      trait(g, c.fin, 1.2, 1, s => [px(s), py(0)]); trait(g, c.fin, 1.2, 1, s => [px(0), py(s)]);
+      X.forEach((x, i) => trait(g, c.fin, 1.2, 1, s => [px(x), py(s * V[i])]));
+      trait(g, c.fort, 2.6, 90, s => { const x = X[0] + s * (X[n - 1] - X[0]); return [px(x), py(P(x))]; });
+      X.forEach((x, i) => point(g, px(x), py(V[i]), 5, c.clair));
+    },
+
     /* Chapitre : un indice, base 100, suivi période après période. */
     indices(g, w, h, t, c) {
       const V = [100, 104, 102, 109, 115, 112, 121, 128], X = i => w * .09 + i * w * .11, Y = v => h * .8 - (v - 100) * h * .021;
@@ -286,7 +297,7 @@
     gestion: { fin: 'rgba(24,134,117,.2)', moyen: 'rgba(24,134,117,.3)', fort: 'rgba(201,156,69,.6)', clair: 'rgba(24,134,117,.45)', halo: 'rgba(201,156,69,.16)' },
     numerique: { fin: 'rgba(52,123,165,.24)', moyen: 'rgba(52,123,165,.3)', fort: 'rgba(201,156,69,.62)', clair: 'rgba(23,54,83,.45)', halo: 'rgba(201,156,69,.18)' }
   };
-  PAGE.vecteurs = PAGE.economie; PAGE.statistique = PAGE.gestion;
+  PAGE.vecteurs = PAGE.economie; PAGE.statistique = PAGE.gestion; PAGE.integrale = PAGE.interpolation = PAGE.numerique;
   const PAGE_SOMBRE = { fin: 'rgba(150,185,215,.17)', moyen: 'rgba(150,185,215,.26)', fort: 'rgba(216,182,107,.5)', clair: 'rgba(215,232,247,.42)', halo: 'rgba(216,182,107,.14)' };
 
   /* Les raccourcis créés par script.js se placent sous le bandeau illustré. */
@@ -325,7 +336,7 @@
       const marge = (w - 950) / 2, m = marge > 170 ? marge : w * .8, H = Math.min(m * 1.05, h * .46);
       const cadre = (x, y, s, dt) => { g.save(); g.translate(x, y); s(g, m, H, t + dt, c); g.restore(); };
       if (marge > 170) {
-        const autres = { economie: ['economie', 'surface', 'integrale', 'descente'], gestion: ['gestion', 'fonction', 'integrale', 'gestion'], numerique: ['numerique', 'gestion', 'descente', 'numerique'], vecteurs: ['vecteurs', 'matrice', 'gestion', 'vecteurs'], statistique: ['statistique', 'regression', 'forme', 'classes'] }[nom];
+        const autres = { economie: ['economie', 'surface', 'integrale', 'descente'], gestion: ['gestion', 'fonction', 'integrale', 'gestion'], numerique: ['numerique', 'gestion', 'descente', 'numerique'], vecteurs: ['vecteurs', 'matrice', 'gestion', 'vecteurs'], statistique: ['statistique', 'regression', 'forme', 'classes'], integrale: ['integrale', 'fonction', 'fonction', 'integrale'], interpolation: ['interpolation', 'integrale', 'fonction', 'interpolation'] }[nom];
         cadre(0, h * .05, SCENES[autres[0]], 0); cadre(w - m, h * .05, SCENES[autres[1]], 3);
         cadre(0, h * .53, SCENES[autres[2]], 2); cadre(w - m, h * .53, SCENES[autres[3]], 6);
       } else { cadre(w * .1, h * .3, SCENES[nom], 0); }

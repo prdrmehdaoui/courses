@@ -8,6 +8,11 @@
 .choix-grille > :nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; } /* deux cartes seules : centrées */
 .choix { --fond: linear-gradient(150deg, #122c46, #245476); --accent: #245476; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 5px 20px rgba(23, 54, 83, .11); transition: transform .25s, box-shadow .25s; }
 .choix-gestion { --fond: linear-gradient(150deg, #0c3f38, #188675); --accent: #11695b; }
+.choix-archive { --fond: linear-gradient(150deg, #3b1f2b, #7d4052); --accent: #7d4052; }
+.choix-archives { margin-top: 2rem; }
+.choix-archives h3 { margin: 0 0 1rem; color: var(--navy); font: 700 1.3rem/1.25 'Playfair Display', serif; text-align: center; }
+html[data-theme="dark"] .choix-archives h3 { color: #f1f6fb; }
+.choix-archive .choix-direct { min-height: 0; }
 .choix-ifa { --fond: linear-gradient(150deg, #2b2350, #5a4a94); --accent: #54458b; }
 .choix:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(23, 54, 83, .2); }
 .choix-principal { position: relative; flex: 1; display: flex; flex-direction: column; padding: 158px 1.1rem 1.1rem; color: #fff; text-decoration: none; background: var(--fond); }

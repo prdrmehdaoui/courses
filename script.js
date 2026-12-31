@@ -1,5 +1,29 @@
 window.RESSOURCES = [
  {
+  "title": "📚 Syllabus Analyse 2 (PDF) – Archive 2025/2026",
+  "href": "./Syllabus_Analyse2.pdf"
+ },
+ {
+  "title": "📖 Cours Analyse 2 (PDF) – Archive 2025/2026",
+  "href": "./Cours_Analyse2_Archive_2025_2026.pdf"
+ },
+ {
+  "title": "✍️ TD Analyse 2 (PDF) – Archive 2025/2026",
+  "href": "./TD_Analyse2_Archive_2025_2026.pdf"
+ },
+ {
+  "title": "📚 Syllabus Analyse Numérique (PDF) – Archive 2025/2026",
+  "href": "./Syllabus_Analyse_Numerique.pdf"
+ },
+ {
+  "title": "📖 Cours Analyse Numérique (PDF) – Archive 2025/2026",
+  "href": "./Cours_Analyse_Numerique_Archive_2025_2026.pdf"
+ },
+ {
+  "title": "✍️ TD Analyse Numérique (PDF) – Archive 2025/2026",
+  "href": "./TD_Analyse_Numerique_Archive_2025_2026.pdf"
+ },
+ {
   "title": "⌨️ Atelier de programmation MATLAB en ligne – Analyse Numérique Matricielle",
   "href": "./atelier.html"
  },

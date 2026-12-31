@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css?v=20261231f">
-<link rel="stylesheet" href="decor.css?v=7">
-<link rel="stylesheet" href="accueil.css?v=3">
+<link rel="stylesheet" href="decor.css?v=8">
+<link rel="stylesheet" href="accueil.css?v=5">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
 <style id="escalier-succes">
 /* ===== ESCALIER DU SUCCÈS : navigation en marches, rotation équitable ===== */
@@ -197,10 +197,11 @@ header .main-nav a:nth-of-type(7){--i:6}
         <a href="mathematiques2.html">Économie S2</a>
         <a href="mathematiques-gestion.html">Gestion S1</a>
         <a href="statistique-descriptive.html">Gestion S2</a>
-        <a href="analysenumeriquematricielle.html">Analyse Numérique</a>
+        <a href="analysenumeriquematricielle.html">ANM (Ingénieur)</a>
       </div>
       <a href="#actualites">📢 Actualités</a>
-      <a href="#autres-formations">Autres formations</a>
+      <a href="#archives">Archives</a>
+      <a href="#autres-formations">Autres espaces</a>
     </nav>
 
     <div class="global-search">
@@ -375,6 +376,42 @@ header .main-nav a:nth-of-type(7){--i:6}
 
     </div>
 
+    <div class="choix-archives" id="archives">
+    <h3>🗂️ Archives · Année 2025/2026</h3>
+
+    <div class="choix-grille">
+
+      <article class="choix choix-archive">
+        <a class="choix-principal" href="analyse2.html">
+          <canvas data-scene="integrale" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Informatique Appliquée · Semestre 2</span>
+          <strong>Analyse 2</strong>
+          <span class="choix-ouvrir">Ouvrir l’archive →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./Syllabus_Analyse2.pdf">📚 Syllabus</a>
+          <a href="./Cours_Analyse2_Archive_2025_2026.pdf">📖 Cours</a>
+          <a href="./TD_Analyse2_Archive_2025_2026.pdf">✍️ TD</a>
+        </div>
+      </article>
+
+      <article class="choix choix-archive">
+        <a class="choix-principal" href="analyse-numerique.html">
+          <canvas data-scene="interpolation" aria-hidden="true"></canvas>
+          <span class="choix-filiere">Informatique Appliquée · Semestre 4</span>
+          <strong>Analyse Numérique</strong>
+          <span class="choix-ouvrir">Ouvrir l’archive →</span>
+        </a>
+        <div class="choix-direct">
+          <a href="./Syllabus_Analyse_Numerique.pdf">📚 Syllabus</a>
+          <a href="./Cours_Analyse_Numerique_Archive_2025_2026.pdf">📖 Cours</a>
+          <a href="./TD_Analyse_Numerique_Archive_2025_2026.pdf">✍️ TD</a>
+        </div>
+      </article>
+
+    </div>
+    </div>
+
     <p class="choix-bientot">D’autres modules arrivent : <a href="#autres-formations">voir les espaces en préparation ↓</a></p>
 
 </section>
@@ -406,6 +443,13 @@ header .main-nav a:nth-of-type(7){--i:6}
       <h3>Un atelier pour programmer les TP d'Analyse Numérique Matricielle en ligne</h3>
       <p>Écrivez et testez vos programmes en <strong>syntaxe MATLAB</strong> directement sur la plateforme : rien à installer, aucun compte à créer. Les <strong>six TP</strong> y sont prêts à compléter, avec graphiques et contrôle automatique.</p>
       <p class="actu-liens"><a href="atelier.html">Ouvrir l'atelier →</a></p>
+    </article>
+
+    <article class="actu-carte">
+      <span class="actu-etiquette">Archives</span>
+      <h3>Analyse 2 et Analyse Numérique : les supports 2025/2026</h3>
+      <p>Les supports des modules <strong>Analyse 2</strong> et <strong>Analyse Numérique</strong> (Licence Informatique Appliquée) sont disponibles à titre d'archive : syllabus, cours corrigé et travaux dirigés.</p>
+      <p class="actu-liens"><a href="analyse2.html">Analyse 2 →</a> <a href="analyse-numerique.html">Analyse Numérique →</a></p>
     </article>
 
     <article class="actu-carte">
@@ -553,22 +597,6 @@ header .main-nav a:nth-of-type(7){--i:6}
             </div>
         </article>
 
-
-        <article class="projet-card">
-            <div class="projet-icon">💻</div>
-            <div>
-                <h3>Analyse 2 (Informatique Appliquée)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
-
-        <article class="projet-card">
-            <div class="projet-icon">💻</div>
-            <div>
-                <h3>Analyse Numérique (Informatique Appliquée)</h3>
-                <p>◷ En cours de réalisation</p>
-            </div>
-        </article>
 
     </div>
 
@@ -1089,8 +1117,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 })();
 </script>
 
-<script src="script.js?v=8"></script>
-<script src="decor.js?v=3"></script>
+<script src="script.js?v=9"></script>
+<script src="decor.js?v=5"></script>
 <script src="accueil.js?v=1"></script>
 </body>
 </html>
