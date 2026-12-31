@@ -1,0 +1,49 @@
+/* Le ciel de la promotion : chaque visite du jour allume une étoile. */
+.ciel{max-width:1000px;margin:1.6rem auto 0;padding:0 1.2rem;box-sizing:border-box}
+.ciel-boite{position:relative;overflow:hidden;box-sizing:border-box;padding:1.4rem 1.4rem 1.6rem;text-align:center;color:#e8f1ff;border:1px solid rgba(216,182,107,.6);border-radius:22px;background:radial-gradient(120% 90% at 50% 0,#24508f 0,#143263 45%,#0c1f42 100%);box-shadow:0 14px 34px rgba(12,31,66,.28)}
+html[data-theme="dark"] .ciel-boite{background:radial-gradient(120% 90% at 50% 0,#16305c 0,#0c1b38 50%,#070f22 100%);box-shadow:none}
+.ciel-boite h2{margin:0;padding:0;border:0;background:none;font-size:1.45rem;line-height:1.3;color:#fff;text-align:center}
+.ciel-boite p{margin:0;line-height:1.5;color:#c9dcf8;text-align:center}
+.ciel-sous{font-size:1rem}
+.ciel-boite .ciel-visites{display:inline-flex;align-items:center;gap:.5rem;margin:.7rem 0 .2rem;padding:.3rem .95rem;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.95rem;color:#e8f1ff}
+.ciel-visites strong{font-size:1.2rem;color:#ffd98a;font-variant-numeric:tabular-nums}
+.ciel-point{width:9px;height:9px;border-radius:50%;background:#5ee0a0}
+.ciel svg{display:block;width:100%;max-width:640px;height:auto;margin:.3rem auto 0;overflow:visible}
+.ciel-e{fill:#d3e4ff;opacity:.28;transform-box:fill-box;transform-origin:center;transform:scale(.45);transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .5s;transition-delay:var(--d,0s)}
+.ciel-e.on{opacity:1;transform:scale(1)}
+.ciel-e.on.fort{fill:#ffe9bd;transform:scale(1.45)}
+.ciel-e.loin{opacity:0}.ciel-e.loin.on{opacity:.75;transform:scale(.7)}
+.ciel-l{stroke:#8fbcf5;stroke-width:1.5;opacity:0;transition:opacity .7s;transition-delay:var(--d,0s)}
+.ciel-l.on{opacity:.75}
+.ciel-moi{opacity:0;transition:opacity .6s}
+.ciel-moi.on{opacity:1}
+.ciel-moi-corps{fill:#ffc94d;transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.8,.5,1)}
+.ciel-moi-halo{fill:none;stroke:#ffc94d;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+.ciel-boite .ciel-rang{margin-top:.3rem;font-size:1.2rem;font-weight:700;color:#ffd98a}
+.ciel-boite .ciel-question{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.18)}
+.ciel-boite .ciel-appel{font-size:1.2rem;font-weight:700;color:#fff}
+.ciel-main{display:inline-block;margin-right:.35rem}
+.ciel-boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:.9rem 0}
+.ciel-boutons button{flex:0 1 auto;min-height:52px;padding:.7rem 1.4rem;font:inherit;font-size:1.05rem;font-weight:700;color:#0c1f42;background:#fff;border:2px solid #8fbcf5;border-radius:14px;cursor:pointer;transition:transform .2s,background .3s}
+.ciel-boutons button:hover{transform:translateY(-3px);background:#e3efff}
+.ciel-boutons button:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
+.ciel-boutons button[aria-pressed="true"]{background:#ffd98a;border-color:#ffd98a;color:#3d2a00}
+.ciel-boutons button[aria-pressed="true"]::after{content:" ✓"}
+.ciel-boite .ciel-bilan{font-size:1.08rem;font-weight:700;color:#ffd98a}
+@media(max-width:600px){.ciel{padding:0 .8rem}.ciel-boite{padding:1.1rem .9rem 1.2rem}.ciel-boutons{flex-direction:column}.ciel-boutons button{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+.ciel-moi-halo{animation:ciel-halo 2.4s ease-in-out infinite}
+.ciel-main{animation:ciel-main 1.3s ease-in-out infinite}
+.ciel-point{animation:ciel-clin 1.8s ease-in-out infinite}
+.ciel:not(.fait) .ciel-boutons button{animation:ciel-lueur 2.6s ease-in-out infinite}
+.ciel:not(.fait) .ciel-boutons button:nth-child(2){animation-delay:.35s}
+.ciel:not(.fait) .ciel-boutons button:nth-child(3){animation-delay:.7s}
+.ciel.complet .ciel-figure{animation:ciel-gloire 3s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.ciel *{transition:none!important}}
+.ciel.fait .ciel-main{display:none}
+@keyframes ciel-halo{50%{transform:scale(1.4);opacity:.3}}
+@keyframes ciel-main{50%{transform:translateY(6px)}}
+@keyframes ciel-clin{50%{opacity:.35}}
+@keyframes ciel-lueur{50%{box-shadow:0 0 0 5px rgba(255,217,138,.35)}}
+@keyframes ciel-gloire{50%{filter:drop-shadow(0 0 7px #ffd98a)}}

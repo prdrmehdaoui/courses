@@ -102,6 +102,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 @keyframes st-bob{from{transform:translateY(0)} to{transform:translateY(-1.7px)}}
 </style>
 
+<link rel="stylesheet" href="ciel.css?v=1">
 </head>
 
 <body>
@@ -217,22 +218,26 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 
 
-<!-- COMPTEUR QUOTIDIEN DES VISITES -->
-<section class="daily-visitor-wrap" aria-label="Fréquentation quotidienne">
-  <div class="daily-visitor-card">
-    <div class="visitor-orbit" aria-hidden="true">
-      <span class="visitor-orbit-dot"></span>
-      <span class="visitor-icon">✦</span>
-    </div>
-    <div class="visitor-copy">
-      <h2 id="visitor-title">Bienvenue sur votre espace pédagogique</h2>
-      <p id="visitor-message" aria-live="polite">
-      </p>
-    </div>
-    <div class="visitor-count-panel">
-      <span class="visitor-count-label">VISITES ENREGISTRÉES AUJOURD’HUI</span>
-      <strong id="daily-visitor-count" aria-live="polite">—</strong>
-      <span class="visitor-count-foot"><span class="visitor-live-dot"></span> Compteur quotidien</span>
+<!-- LE CIEL DE LA PROMOTION : visites du jour -->
+<section class="ciel" id="ciel" aria-labelledby="ciel-titre">
+  <div class="ciel-boite">
+    <h2 id="ciel-titre">Le ciel de la promotion</h2>
+    <p class="ciel-sous">Chaque visite allume une étoile. Ensemble, nous dessinons la réussite.</p>
+    <p class="ciel-visites"><span class="ciel-point" aria-hidden="true"></span> <strong id="ciel-nombre">—</strong> <span id="ciel-mot">visites aujourd’hui</span></p>
+    <svg id="ciel-dessin" viewBox="0 0 640 270" role="img" aria-label="Ciel étoilé"></svg>
+    <p class="ciel-rang" id="ciel-rang">&nbsp;</p>
+    <p id="ciel-reste">&nbsp;</p>
+    <div class="ciel-question">
+      <p class="ciel-appel"><span class="ciel-main" aria-hidden="true">👇</span><span id="ciel-appel">Cliquez ici si vous avez travaillé aujourd’hui</span></p>
+      <div class="ciel-boutons">
+        <button type="button" data-activite="cours" aria-pressed="false">📖 J’ai lu le cours</button>
+        <button type="button" data-activite="td" aria-pressed="false">✍️ J’ai fait un TD</button>
+        <button type="button" data-activite="qcm" aria-pressed="false">🎯 J’ai fait un QCM</button>
+      </div>
+      <div aria-live="polite">
+        <p class="ciel-bilan" id="ciel-bilan"></p>
+        <p id="ciel-suite"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -675,22 +680,26 @@ header .main-nav a:nth-of-type(7){--i:6}
       de transmission des résultats à l'enseignant.
     </p>
 
-    <h3>3. Compteur quotidien des visites</h3>
+    <h3>3. Le ciel de la promotion : visites et travail du jour</h3>
 
     <p>
-      Un compteur quotidien est intégré à cette page. Il utilise le service tiers
+      Cette page affiche le nombre de visites du jour et le nombre d'étudiants qui
+      déclarent avoir travaillé. Elle utilise le service tiers
       <a href="https://abacus.jasoncameron.dev/"
          target="_blank" rel="noopener noreferrer">Abacus</a>
-      pour enregistrer et afficher le nombre de visites du jour.
-      Une requête est envoyée à ce service lors de la consultation du compteur.
+      pour enregistrer et afficher ces deux totaux.
+      Une requête est envoyée à ce service à l'ouverture de la page, puis lors du
+      premier clic sur l'un des boutons « J'ai lu le cours », « J'ai fait un TD » ou
+      « J'ai fait un QCM ». Seul le total est augmenté de un : le bouton choisi
+      n'est pas transmis.
     </p>
 
     <p>
       Le navigateur utilise également le stockage local
-      (<code>localStorage</code>) pour conserver un marqueur indiquant qu'une
-      visite a déjà été comptabilisée pour la journée. Ce marqueur est daté
-      et ne contient pas le nom ou l'adresse électronique du visiteur.
-      Il peut être supprimé en effaçant les données du site dans le navigateur.
+      (<code>localStorage</code>) pour retenir, pour la journée, que la visite a déjà été comptée, le numéro
+      de l'étoile et les boutons cliqués. Ces informations restent dans le navigateur
+      et ne contiennent ni nom ni adresse électronique. Elles peuvent être supprimées
+      en effaçant les données du site dans le navigateur.
     </p>
 
     <p>
@@ -762,78 +771,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </div>
 
 
-<script>
-(function () {
-    const countElement = document.getElementById('daily-visitor-count');
-    const messageElement = document.getElementById('visitor-message');
-    const titleElement = document.getElementById('visitor-title');
-
-    if (!countElement || !messageElement || !titleElement) return;
-
-    const now = new Date();
-    const dateKey = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, '0'),
-        String(now.getDate()).padStart(2, '0')
-    ].join('-');
-
-    const base = 'https://abacus.jasoncameron.dev';
-    const path = `prdrmehdaoui-courses/visiteurs-${dateKey}`;
-    const localMarker = `visite-abacus-${dateKey}`;
-
-    // Requête abandonnée après 8 secondes : l'affichage ne reste jamais bloqué.
-    async function request(action) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
-        try {
-            return await fetch(`${base}/${action}/${path}`, {
-                cache: 'no-store',
-                signal: controller.signal
-            });
-        } finally {
-            clearTimeout(timer);
-        }
-    }
-
-    async function updateDailyCounter() {
-        messageElement.textContent = 'Chargement du compteur…';
-        try {
-            let alreadyCounted = false;
-            try {
-                alreadyCounted = localStorage.getItem(localMarker) === '1';
-            } catch (e) { /* stockage bloqué */ }
-
-            let response = await request(alreadyCounted ? 'get' : 'hit');
-            // Compteur du jour introuvable : on le crée.
-            if (alreadyCounted && response.status === 404) response = await request('hit');
-            if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
-
-            const count = Number((await response.json()).value);
-            if (!Number.isFinite(count) || count < 1) throw new Error('Valeur invalide');
-
-            try {
-                localStorage.setItem(localMarker, '1');
-            } catch (e) { /* stockage bloqué */ }
-
-            const total = count.toLocaleString('fr-FR');
-            countElement.textContent = total;
-            titleElement.textContent = count === 1
-                ? 'Vous inaugurez les visites du jour !'
-                : '';
-            messageElement.textContent = count === 1
-                ? 'Vous êtes le premier visiteur enregistré aujourd’hui. Bonne exploration !'
-                : `${total} visites enregistrées aujourd’hui. Bonne consultation !`;
-        } catch (error) {
-            countElement.textContent = '—';
-            messageElement.textContent = '---';
-            console.warn('Compteur quotidien :', error);
-        }
-    }
-
-    updateDailyCounter();
-})();
-                
-</script>
+<script src="ciel.js?v=1"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */
