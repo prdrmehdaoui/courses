@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261231">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
 <style id="escalier-succes">
 /* ===== ESCALIER DU SUCCÈS : navigation en marches, rotation équitable ===== */
@@ -156,12 +156,11 @@ header .main-nav a:nth-of-type(7){--i:6}
           <span>LinkedIn</span>
         </a>
 
-        <a href="https://sites.google.com/view/mohamedmehdaoui" target="_blank" rel="noopener noreferrer" class="social-btn" title="Site de recherche du Pr. Mohamed Mehdaoui">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path>
+        <a href="https://sites.google.com/view/mohamedmehdaoui" target="_blank" rel="noopener noreferrer" class="social-btn" title="Recherche et publications du Pr. Mohamed Mehdaoui">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"></path>
           </svg>
-          <span>Site de recherche</span>
+          <span>Recherche &amp; Publications</span>
         </a>
       </div>
     </div>
@@ -273,150 +272,116 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 <div class="actualites" id="actualites">
 
-  <h2>📢 Annonces et actualités</h2>
+  <div class="actu-entete">
+    <h2>📢 Annonces et actualités</h2>
+    <button type="button" class="actu-pause" hidden>⏸ Pause</button>
+  </div>
 
-  
+  <!-- Titres toujours visibles : un bouton par annonce, dans le même ordre -->
+  <div class="actu-onglets" role="group" aria-label="Choisir une annonce" hidden>
+    <button type="button">🚫 Consigne d'examen</button>
+    <button type="button">🧮 Analyse Numérique Matricielle</button>
+    <button type="button">📝 Fiches-résumés S1</button>
+  </div>
 
+  <!-- Pour ajouter une annonce : copier un bloc <article> et ajouter un bouton ci-dessus -->
+  <div class="actu-piste" role="region" aria-label="Annonces" tabindex="0">
 
-<style>
-@keyframes announcementPulse {
-    0%, 100% {
-        box-shadow: 0 3px 8px rgba(245, 158, 11, 0.12);
-        border-left-color: #f59e0b;
-    }
-    50% {
-        box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
-        border-left-color: #dc2626;
-    }
-}
-
-@keyframes newBadge {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-}
-
-@keyframes attentionIcon {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-12deg); }
-    75% { transform: rotate(12deg); }
-}
-
-.announcement-box {
-    background: linear-gradient(120deg, #fff8e6, #fffdf5);
-    border-left: 5px solid #f59e0b;
-    padding: 18px 20px;
-    margin: 22px 0;
-    border-radius: 8px;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: #1f2937;
-    animation: announcementPulse 3s ease-in-out infinite;
-}
-
-.announcement-header {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.announcement-title {
-    font-weight: 800;
-    font-size: 1.08em;
-    color: #92400e;
-}
-
-.new-badge {
-    background: #dc2626;
-    color: white;
-    font-size: 0.72em;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.6px;
-    animation: newBadge 1.5s ease-in-out infinite;
-}
-
-.announcement-icon {
-    display: inline-block;
-    animation: attentionIcon 1.5s ease-in-out infinite;
-}
-
-.announcement-box p {
-    margin: 0 0 9px;
-    line-height: 1.6;
-}
-
-.announcement-footer {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #f3d69b;
-    font-size: 0.94em;
-    color: #78350f;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .announcement-box,
-    .new-badge,
-    .announcement-icon {
-        animation: none;
-    }
-}
-</style>
-<div class="announcement-box" style="background-color: #fff5f5; border-left: 5px solid #c53030; padding: 15px 20px; margin: 20px 0; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); color: #2d3748; font-family: Georgia, serif;">
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-        <span style="font-size: 1.4rem;">🚫</span>
-        <strong style="color: #9b2c2c; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px;">
-            Consigne importante — Examens (Mathématiques 1 &amp; Mathématiques)
-        </strong>
-    </div>
-    <p style="margin: 0; line-height: 1.5; font-size: 0.98rem;">
-        Dans le cadre des épreuves d'examen des modules <strong>Mathématiques 1</strong> et <strong>Mathématiques</strong>, l'usage des <strong>calculatrices</strong> (ainsi que de tout appareil électronique) est <strong>strictement interdit</strong>. 
+    <article class="actu-carte actu-importante">
+      <span class="actu-etiquette">Important</span>
+      <h3>Consigne importante — Examens (Mathématiques 1 &amp; Mathématiques)</h3>
+      <p>
+        Dans le cadre des épreuves d'examen des modules <strong>Mathématiques 1</strong> et <strong>Mathématiques</strong>, l'usage des <strong>calculatrices</strong> (ainsi que de tout appareil électronique) est <strong>strictement interdit</strong>.
         Tous les sujets sont conçus de sorte que <strong>l'ensemble des calculs puisse être effectué à la main</strong>.
-    </p>
+      </p>
+    </article>
+
+    <article class="actu-carte">
+      <span class="actu-etiquette">Nouveau</span>
+      <h3>Analyse Numérique Matricielle (Cycle d'ingénieur en Finance &amp; Actuariat)</h3>
+      <p>Les supports pédagogiques du module sont désormais disponibles.</p>
+      <p class="actu-liens"><a href="analysenumeriquematricielle.html">Consulter le module →</a></p>
+    </article>
+
+    <article class="actu-carte">
+      <span class="actu-etiquette">Nouveau</span>
+      <h3>Fiches-résumés des 4 chapitres des cours magistraux</h3>
+      <p>Les fiches-résumés sont désormais disponibles pour les deux parcours : <strong>Économie S1</strong> et <strong>Gestion S1</strong>.</p>
+      <p class="actu-liens"><a href="mathematiques1.html">Économie S1 →</a> <a href="mathematiques-gestion.html">Gestion S1 →</a></p>
+    </article>
+
+  </div>
 </div>
 
+<script>
+/* Défilement automatique des annonces */
+(function () {
+  var bloc = document.getElementById('actualites');
+  var piste = bloc.querySelector('.actu-piste');
+  var cartes = Array.from(piste.children);
+  var groupe = bloc.querySelector('.actu-onglets');
+  var onglets = Array.from(groupe.children);
+  var pause = bloc.querySelector('.actu-pause');
+  var DUREE = 8000, i = 0, minuteur = null;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var arrete = calme, survol = false, focus = false, visible = false;
 
- <div class="announcement-box">
-    <div class="announcement-header">
-        <span class="announcement-icon" style="font-size: 1.4em;">📢</span>
+  groupe.hidden = false;
+  pause.hidden = calme;
 
-        <span class="announcement-title">
-            Supports pédagogiques du module Analyse Numérique Matricielle (Cycle d'ingénieur en Finance &amp; Actuariat)
-        </span>
+  function marquer(n) {
+    i = n;
+    onglets.forEach(function (b, k) {
+      if (k === n) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function aller(n) {
+    n = (n + cartes.length) % cartes.length;
+    piste.scrollTo({ left: cartes[n].offsetLeft - cartes[0].offsetLeft, behavior: calme ? 'auto' : 'smooth' });
+    marquer(n);
+  }
+  function relancer() {
+    clearTimeout(minuteur);
+    var actif = !arrete && !survol && !focus && visible && !document.hidden;
+    bloc.classList.toggle('actu-defile', false);
+    if (!actif) return;
+    void bloc.offsetWidth;
+    bloc.classList.add('actu-defile');
+    minuteur = setTimeout(function () { aller(i + 1); relancer(); }, DUREE);
+  }
 
-        <span class="new-badge">✦ NOUVEAU ✦</span>
-    </div>
+  onglets.forEach(function (b, k) {
+    b.addEventListener('click', function () { aller(k); relancer(); });
+  });
+  pause.addEventListener('click', function () {
+    arrete = !arrete;
+    pause.textContent = arrete ? '▶ Reprendre' : '⏸ Pause';
+    relancer();
+  });
+  piste.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { survol = true; relancer(); } });
+  piste.addEventListener('pointerleave', function () { survol = false; relancer(); });
+  piste.addEventListener('focusin', function () { focus = true; relancer(); });
+  piste.addEventListener('focusout', function () { focus = false; relancer(); });
+  document.addEventListener('visibilitychange', relancer);
 
-    <p>
-        <strong>Les supports pédagogiques du module Analyse Numérique Matricielle (Cycle d'ingénieur en Finance &amp; Actuariat)</strong> sont désormais disponibles.
-    </p>
-</div>
+  /* Glissement au doigt : mettre à jour le titre actif */
+  var fin;
+  piste.addEventListener('scroll', function () {
+    clearTimeout(fin);
+    fin = setTimeout(function () {
+      var n = Math.round(piste.scrollLeft / piste.clientWidth);
+      if (n !== i && cartes[n]) { marquer(n); relancer(); }
+    }, 150);
+  }, { passive: true });
+  addEventListener('resize', function () { piste.scrollLeft = cartes[i].offsetLeft - cartes[0].offsetLeft; });
 
-
-</div>
-  
-<div class="announcement-box">
- <div class="announcement-header">
-        <span class="announcement-icon" style="font-size: 1.4em;">📢</span>
-
-        <span class="announcement-title">
-      Fiches-résumés des 4 chapitres des cours magistraux (Économie S1 + Gestion S1) 
-        </span>
-
-        <span class="new-badge">✦ NOUVEAU ✦</span>
-    </div>
-
-    <p>
-        <strong>Les fiches-résumés des 4 chapitres </strong> sont désormais
-        disponible pour les deux parcours :
-        <strong>Économie S1</strong> et <strong>Gestion S1</strong>.
-    </p>
-
-
-</div>
-
-
+  marquer(0);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; relancer(); }, { threshold: 0.3 }).observe(bloc);
+  } else { visible = true; relancer(); }
+})();
+</script>
 
 
   <!-- CONSEILS METHODOLOGIQUES -->
