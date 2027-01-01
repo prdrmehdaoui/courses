@@ -102,8 +102,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 @keyframes st-bob{from{transform:translateY(0)} to{transform:translateY(-1.7px)}}
 </style>
 
-<link rel="stylesheet" href="ciel.css?v=1">
-<link rel="stylesheet" href="classement.css?v=1">
+<link rel="stylesheet" href="classement.css?v=2">
+<link rel="stylesheet" href="visites.css?v=1">
 </head>
 
 <body>
@@ -219,34 +219,13 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 
 
-<!-- LE CIEL DE LA PROMOTION : visites du jour -->
-<section class="ciel" id="ciel" aria-labelledby="ciel-titre">
-  <div class="ciel-boite">
-    <h2 id="ciel-titre">Le ciel de la promotion</h2>
-    <p class="ciel-sous">Chaque visite allume une étoile. Ensemble, nous dessinons la réussite.</p>
-    <p class="ciel-visites"><span class="ciel-point" aria-hidden="true"></span> <strong id="ciel-nombre">—</strong> <span id="ciel-mot">visites aujourd’hui</span></p>
-    <svg id="ciel-dessin" viewBox="0 0 640 270" role="img" aria-label="Ciel étoilé"></svg>
-    <p class="ciel-rang" id="ciel-rang">&nbsp;</p>
-    <p id="ciel-reste">&nbsp;</p>
-    <div class="ciel-question">
-      <p class="ciel-appel"><span class="ciel-main" aria-hidden="true">👇</span><span id="ciel-appel">Cliquez ici si vous avez travaillé aujourd’hui</span></p>
-      <div class="ciel-boutons">
-        <button type="button" data-activite="cours" aria-pressed="false">📖 J’ai lu le cours</button>
-        <button type="button" data-activite="td" aria-pressed="false">✍️ J’ai fait un TD</button>
-        <button type="button" data-activite="qcm" aria-pressed="false">🎯 J’ai fait un QCM</button>
-      </div>
-      <div aria-live="polite">
-        <p class="ciel-bilan" id="ciel-bilan"></p>
-        <p id="ciel-suite"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MEILLEURES NOTES DU JOUR AUX QCM -->
-<section class="records" aria-labelledby="records-titre">
-  <div class="records-boite">
-    <h2 id="records-titre">🏆 Les meilleures notes du jour aux QCM</h2>
+<!-- LES VISITES DU JOUR et les meilleures notes aux QCM -->
+<section class="visites" id="visites" aria-labelledby="visites-titre">
+  <div class="visites-boite">
+    <h2 id="visites-titre">Les visites du jour</h2>
+    <p class="visites-total"><strong id="visites-nombre">—</strong> <span id="visites-mot">visites aujourd’hui</span></p>
+    <svg id="visites-sigma" viewBox="0 0 300 240" role="img" aria-label="Symbole Σ, rempli selon le nombre de visites du jour"></svg>
+    <h3>🏆 Les meilleures notes du jour aux QCM</h3>
     <div class="records-grille">
       <a href="qcm_economie_20_versions.html" data-record="economie20"><span class="records-note">🎯</span><span><strong>Mathématiques 1 · Économie S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
       <a href="qcm_gestion_20_versions.html" data-record="gestion20"><span class="records-note">🎯</span><span><strong>Mathématiques · Gestion S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
@@ -692,15 +671,14 @@ header .main-nav a:nth-of-type(7){--i:6}
     </p>
 
     <h3>2. Totaux anonymes affichés sur le site</h3>
-    <p>Le site affiche trois informations collectives, remises à zéro chaque jour :</p>
+    <p>Le site affiche deux informations collectives, remises à zéro chaque jour :</p>
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
-      <li><strong>Les étudiants déclarant avoir travaillé.</strong> Au premier clic sur « J'ai lu le cours », « J'ai fait un TD » ou « J'ai fait un QCM », le total est augmenté de un. Le bouton choisi n'est pas transmis.</li>
       <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participants et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
     </ul>
     <p>
       Ces totaux sont comptés par appareil et par navigateur. Ils ne permettent ni au professeur
-      ni aux autres visiteurs de savoir qui a visité le site, travaillé ou obtenu une note.
+      ni aux autres visiteurs de savoir qui a visité le site ou obtenu une note.
     </p>
 
     <h3>3. Finalité des scores et du classement</h3>
@@ -717,7 +695,7 @@ header .main-nav a:nth-of-type(7){--i:6}
     </p>
     <ul>
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
-      <li>la visite du jour, le numéro de l'étoile et les boutons cliqués ;</li>
+      <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
     </ul>
@@ -753,9 +731,9 @@ header .main-nav a:nth-of-type(7){--i:6}
 
     <h3>7. Voix des vidéos</h3>
     <p>
-      La lecture des explications utilise la synthèse vocale du navigateur ou de l'appareil.
-      Selon le navigateur, le texte de la vidéo peut être traité par le serveur de son éditeur.
-      Le microphone n'est jamais utilisé. La voix peut être désactivée à tout moment.
+      Les explications des vidéos sont lues par des voix de synthèse, enregistrées à l'avance et
+      diffusées par le site. Le microphone n'est jamais utilisé. La voix peut être désactivée à
+      tout moment.
     </p>
 
     <h3>8. Liens externes</h3>
@@ -783,7 +761,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </div>
 
 
-<script src="ciel.js?v=1"></script>
+<script src="visites.js?v=1"></script>
 <script src="classement.js?v=2"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.

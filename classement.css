@@ -32,9 +32,6 @@ html[data-theme="dark"] .cl-liste li.moi{background:#302b20;border-color:#e6c477
 html[data-theme="dark"] .cl-carte .cl-pied{color:#b5c3d2}
 html[data-theme="dark"] .cl-place{background:#3a3220;color:#f6dfa6}
 /* Accueil */
-.records{max-width:1000px;margin:1.2rem auto 0;padding:0 1.2rem;box-sizing:border-box}
-.records-boite{padding:1.1rem 1.3rem 1.3rem;border:1px solid rgba(216,182,107,.6);border-radius:22px;background:#fffaf0;color:#17243a;text-align:center}
-.records-boite h2{margin:0 0 .8rem;padding:0;border:0;background:none;font-size:1.3rem;color:#153a5b;text-align:center}
 .records-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
 .records-grille a{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border:1px solid #e3cf9d;border-radius:14px;background:#fff;color:inherit;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s}
 .records-grille a:hover{transform:translateY(-3px);border-color:#c99c45}
@@ -43,12 +40,6 @@ html[data-theme="dark"] .cl-place{background:#3a3220;color:#f6dfa6}
 .records-grille strong{display:block}
 .records-grille small{display:block;font-size:.95rem;color:#4b5d70}
 .records-grille em{font-style:normal;font-weight:700;color:#1a5277}
-html[data-theme="dark"] .records-boite{background:#1b2533;color:#dce5ef}
-html[data-theme="dark"] .records-boite h2{color:#f1f6fb}
-html[data-theme="dark"] .records-grille a{background:#213144;border-color:#5d5237}
-html[data-theme="dark"] .records-note{color:#ffd98a}
-html[data-theme="dark"] .records-grille small{color:#b9c7d6}
-html[data-theme="dark"] .records-grille em{color:#9fd0f0}
-@media(max-width:700px){.records{padding:0 .8rem}.records-grille{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.records-grille{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.cl-carte{padding:1.1rem .8rem}.cl-liste li{gap:.5rem;padding:.6rem .5rem}.cl-rang{flex-basis:2rem}.cl-note{flex-basis:4.3rem}}
 @media(prefers-reduced-motion:no-preference){.cl-liste li{animation:cl-entre .45s ease-out backwards;animation-delay:calc(var(--i)*.07s)}@keyframes cl-entre{from{opacity:0;transform:translateY(10px)}}}
