@@ -71,8 +71,10 @@ let r; addEventListener('resize', () => { clearTimeout(r); r = setTimeout(() => 
     const html = await (await fetch(M.page)).text(), d = P.documents(new DOMParser().parseFromString(html, 'text/html')).find(x => x.fichier === fichier);
     if (!d) throw new Error('document inconnu');
     type = d.type; $('lc-titre').textContent = d.titre + ' – ' + M.nom; document.title = d.titre + ' | ' + M.nom;
-    $('lc-pdf').href = encodeURIComponent(fichier); $('lc-pdf').hidden = false;
-    pdf = await pdfjs.getDocument({ url: encodeURIComponent(fichier), isEvalSupported: false }).promise;
+    // Version du fichier demandée au serveur : un PDF corrigé remplace aussitôt celui gardé en mémoire par le navigateur.
+    const version = await fetch(encodeURIComponent(fichier), { method: 'HEAD', cache: 'no-cache' }).then(r => (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/[^\w]/g, '')).catch(() => ''), adresse = encodeURIComponent(fichier) + (version ? '?v=' + version : '');
+    $('lc-pdf').href = adresse; $('lc-pdf').hidden = false;
+    pdf = await pdfjs.getDocument({ url: adresse, isEvalSupported: false }).promise;
     n = pdf.numPages; $('lc-total').textContent = n; $('lc-numero').max = n;
     page = Math.min(n, Math.max(1, +q.get('page') || etat().d || 1));
     afficher();
