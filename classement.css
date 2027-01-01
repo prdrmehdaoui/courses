@@ -1,7 +1,7 @@
 /* Classement anonyme du jour aux QCM (voir classement.js) */
 .cl-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem;max-width:640px;margin:.6rem auto 1.2rem;padding:.6rem 1rem;box-sizing:border-box;text-align:center;border:1px solid #d4a23a;border-radius:.6rem;background:#fff8e8;color:#153a5b}
 .cl-resume a{color:#1a5277;font-weight:700}
-.cl-carte{margin:0 0 2rem;padding:1.4rem 1.4rem 1.2rem;box-sizing:border-box;border-radius:.8rem;border-top:5px solid #d4a23a;background:#fff;color:#17243a;box-shadow:0 3px 12px rgba(0,0,0,.08);scroll-margin-top:130px}
+.cl-carte{margin:0 0 2rem;padding:1.4rem 1.4rem 1.2rem;box-sizing:border-box;border-radius:.8rem;border-top:5px solid #d4a23a;background:#fff;color:#17243a;box-shadow:0 3px 12px rgba(0,0,0,.08);scroll-margin-top:190px}
 .cl-carte h2{margin:0;font-size:1.45rem;color:#153a5b;text-align:center}
 .cl-carte p{margin:.35rem 0 0;text-align:center}
 .cl-jours{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.9rem 0}

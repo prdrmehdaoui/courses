@@ -24,7 +24,7 @@ body[data-decor] label.option:focus-within { outline: 3px solid #d4a23a; outline
 body[data-decor] #resultat-box { background: #fff; border-color: var(--teinte); }
 
 /* Barre d'ascension */
-.ascension { overflow: hidden; position: sticky; top: 0; z-index: 20; background: #0f2a3f; color: #fff; border-bottom: 4px solid #d4a23a; }
+.ascension { overflow: hidden; position: sticky; top: 56px; z-index: 20; background: #0f2a3f; color: #fff; border-bottom: 4px solid #d4a23a; }
 body[data-decor="gestion"] .ascension { background: #0b332d; }
 .ascension-int { max-width: 850px; margin: auto; padding: .55rem 1rem 0; }
 .ascension-haut { display: flex; align-items: center; gap: .9rem; }

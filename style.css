@@ -1532,3 +1532,12 @@ html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background
 @media (prefers-reduced-motion: no-preference) { .annonces-main { animation:annonces-clic 1.6s ease-in-out infinite; } }
 @keyframes annonces-clic { 0%, 60%, 100% { transform:none; } 30% { transform:translateY(-5px) scale(1.12); } 45% { transform:translateY(1px) scale(.9); } }
 @media print { .annonces-rappel { display:none; } }
+
+/* Retour toujours visible dans la barre du haut */
+.retour-fixe { flex:none; display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; padding:6px 14px; border-radius:22px; background:#e6c477; color:#102b43; font-weight:800; font-size:.9rem; text-decoration:none; white-space:nowrap; }
+.retour-fixe:hover { background:#f3d995; color:#102b43; }
+.retour-fixe:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+@media (min-width:1200px) { .sticky-navigation .global-search { flex:1 1 110px; min-width:0; } }
+@media (min-width:1380px) { .sticky-navigation-inner { max-width:1340px; } }
+@media (max-width:760px) { .sticky-navigation-inner { column-gap:6px; } .annonces-rappel > span:first-child { display:none; } .annonces-rappel { padding:4px 10px; gap:4px; } .retour-fixe { padding:6px 11px; } .mobile-nav-toggle { padding-left:10px; padding-right:10px; } }
+@media print { .retour-fixe { display:none; } }

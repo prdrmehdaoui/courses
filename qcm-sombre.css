@@ -34,3 +34,15 @@ html[data-theme="dark"] #progression-qcm { color: #f0d18b !important; }
 html[data-theme="dark"] button.btn-secondary { background: #35597a; }
 html[data-theme="dark"] main a, html[data-theme="dark"] body > p a { color: #9fd0f0; }
 html[data-theme="dark"] footer { color: #a8b6c7; }
+
+/* Barre du haut des QCM, toujours visible : retour, accueil, classement, annonces */
+.qcm-nav { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; height: 56px; box-sizing: border-box; padding: 6px 12px; overflow-x: auto; scrollbar-width: none; background: #102b43; border-bottom: 1px solid rgba(255, 255, 255, .2); font-family: 'DM Sans', system-ui, sans-serif; }
+.qcm-nav::-webkit-scrollbar { display: none; }
+.qcm-nav a, html[data-theme="dark"] .qcm-nav a { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 42px; box-sizing: border-box; padding: 4px 14px; border-radius: 21px; background: rgba(255, 255, 255, .12); color: #fff; font-size: .92rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.qcm-nav a.qcm-retour, html[data-theme="dark"] .qcm-nav a.qcm-retour { background: #e6c477; color: #102b43; }
+.qcm-nav a.qcm-annonces, html[data-theme="dark"] .qcm-nav a.qcm-annonces { background: #c62828; }
+.qcm-nav a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.theme-bouton { top: 68px; }
+@media (max-width: 700px) { .qcm-nav { gap: 6px; padding: 6px 8px; } .qcm-nav a, html[data-theme="dark"] .qcm-nav a { padding: 4px 10px; font-size: .84rem; } }
+@media (max-width: 560px) { .qcm-nav a[href="index.html"]:not(.qcm-retour), .qcm-retour span { display: none; } }
+@media print { .qcm-nav { display: none; } }

@@ -72,7 +72,15 @@
     '<div class="cl-jours"><button type="button" data-recul="0" aria-pressed="true">Aujourd’hui</button><button type="button" data-recul="1" aria-pressed="false">Hier</button><button type="button" data-recul="2" aria-pressed="false">Avant-hier</button></div>' +
     '<div class="cl-corps"></div>' +
     '<p class="cl-pied">Classement anonyme : seule votre meilleure note du jour compte, sans nom. Il recommence chaque jour à minuit.</p>';
-  document.querySelector('main').append(carte);
+  // Arrivée par « Entrer au classement » : le classement est placé en haut et affiché tout de suite.
+  var direct = location.hash === '#classement';
+  if (direct) {
+    document.querySelector('main').prepend(carte);
+    var bouge = false, aller = function () { if (!bouge) carte.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, function () { bouge = true; }, { once: true, passive: true }); });
+    addEventListener('DOMContentLoaded', function () { [0, 150, 500, 1000].forEach(function (d) { setTimeout(aller, d); }); });
+    addEventListener('load', function () { setTimeout(aller, 50); });
+  } else document.querySelector('main').append(carte);
   var corps = carte.querySelector('.cl-corps'), sous = carte.querySelector('.cl-sous'), recul = 0, dernier = 0;
 
   function groupes(ge) { // de la meilleure note à 10
