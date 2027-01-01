@@ -51,7 +51,7 @@
   function documents(doc) {
     var l = [], type = '';
     (doc.querySelector('main') || doc).querySelectorAll('h3, a[href*=".pdf"], a[data-doc]').forEach(function (e) {
-      if (e.tagName === 'H3') { var t = e.textContent; type = /Cours magistral/i.test(t) ? 'cours' : /Solutions/i.test(t) ? 'solution' : /Travaux dirigés/i.test(t) ? 'td' : /Fiches|Résumé/i.test(t) ? 'resume' : /Travaux pratiques/i.test(t) ? 'tp' : /Mini-projets/i.test(t) ? 'projet' : ''; return; }
+      if (e.tagName === 'H3') { var t = e.textContent; type = /Cours magistral/i.test(t) ? 'cours' : /Solutions/i.test(t) ? 'solution' : /Travaux dirigés/i.test(t) ? 'td' : /Fiches|Résumé/i.test(t) ? 'resume' : /Travaux pratiques/i.test(t) ? 'tp' : /Mini-projets/i.test(t) ? 'projet' : /Examen blanc/i.test(t) ? 'examen' : ''; return; }
       if (!type || e.closest('.pg-carte')) return;
       var f = e.dataset.doc || decodeURIComponent(e.getAttribute('href')).replace(/^\.\//, '');
       if (/[\/:?#]/.test(f) || l.some(function (d) { return d.fichier === f; })) return;

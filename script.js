@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "📝 Examen blanc – Analyse Numérique Matricielle : Gauss, Cholesky, Jacobi (PDF)",
+  "href": "./Examen_blanc_ANM_IFA.pdf"
+ },
+ {
   "title": "🕵️ Défis « Trouvez l’erreur » et progression – Économie S1",
   "href": "./mathematiques1.html#defis"
  },
