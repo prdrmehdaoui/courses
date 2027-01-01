@@ -1,8 +1,10 @@
 /* Lecteur page par page du cours, des solutions de TD et des résumés.
    Adresse : lecture.html?m=<module>&doc=<fichier.pdf>. Seuls les documents présents sur la page du module sont ouverts.
    Une page est « lue » si elle reste affichée assez longtemps (DUREE) ; la liste des pages lues reste sur l'appareil. */
-import * as pdfjs from './pdfjs/pdf.min.js';
-pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.js', import.meta.url).href;
+// Garder pdf.js 4.2.67 : les versions suivantes essayées (4.4 à 4.10) s'appuient sur une fonction absente de Safari (canvas filter)
+// et y dessinent une barre noire à la place des ombres des blocs Beamer.
+import * as pdfjs from './pdfjs/pdf-4.2.67.min.js';
+pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker-4.2.67.min.js', import.meta.url).href;
 const DUREE = { cours: 1000, autre: 3000 }; // le cours est formé de diapositives, souvent affichées par étapes
 const P = window.PROGRESSION, $ = i => document.getElementById(i), q = new URLSearchParams(location.search);
 const m = q.get('m'), M = Object.hasOwn(P.modules, m || '') ? P.modules[m] : null, fichier = q.get('doc') || '';
