@@ -24,11 +24,13 @@
   /* Un seul lecteur de son : les téléphones l'autorisent pour toute la page après le premier clic. */
   const son = new Audio(), suivant = new Audio();
   suivant.preload = 'auto';
-  let jeton = 0, garde = 0;
+  let jeton = 0, garde = 0, voulue = false; // voulue : la voix doit être en train de parler
   const adresse = (video, k) => dossier + voix + '/' + video + '-' + k + '.mp3?v=1';
   const voixVoulue = () => !!(choix && choix.checked);
 
-  function taire() { jeton++; clearTimeout(garde); son.pause(); }
+  function taire() { jeton++; voulue = false; clearTimeout(garde); son.pause(); }
+  function suspendre() { voulue = false; son.pause(); } // pause demandée par l'étudiant(e)
+  function reprendreVoix() { voulue = true; son.play().catch(function () {}); }
 
   // Lit l'enregistrement de l'étape k, puis appelle fin().
   function lire(video, k, fin) {
@@ -36,8 +38,12 @@
     const mien = jeton;
     let fini = false;
     const terminer = () => { if (!fini && mien === jeton) { fini = true; clearTimeout(garde); fin(); } };
-    // Si le son reste bloqué (connexion coupée), la vidéo continue sans lui.
-    const surveiller = () => { clearTimeout(garde); garde = setTimeout(() => { if (son.paused && !son.ended && mien === jeton) surveiller(); else terminer(); }, 8000); };
+    /* La voix est bloquée par l'appareil (appel en cours, autre application, connexion coupée) :
+       la vidéo continue sans elle au lieu de rester en pause. */
+    const abandonner = () => { if (mien !== jeton || fini) return; if (voulue) { terminer(); taire(); } else surveiller(); };
+    const surveiller = () => { clearTimeout(garde); garde = setTimeout(abandonner, 5000); };
+    voulue = true;
+    son.onpause = () => setTimeout(() => { if (son.paused && !son.ended && voulue) abandonner(); }, 250);
     son.onended = terminer;
     son.onerror = terminer;
     son.ontimeupdate = surveiller;
@@ -46,7 +52,7 @@
     son.defaultPlaybackRate = son.playbackRate = RYTHMES[rythme];
     surveiller();
     const p = son.play();
-    if (p) p.catch(function (e) { if (e.name !== 'AbortError') terminer(); });
+    if (p) p.catch(function (e) { if (e.name !== 'AbortError') terminer(); else abandonner(); });
     if ((textes[video] || [])[k + 1]) suivant.src = adresse(video, k + 1);
   }
 
@@ -93,6 +99,7 @@
     cadre.append(v, bouton);
     li.classList.add('avec-titre');
     v.controls = false;
+    v.muted = true; // l'image n'a pas de son : elle ne dépend pas de la voix
     v.defaultPlaybackRate = v.playbackRate = RYTHMES[rythme] * 1.1;
 
     const index = () => { let k = 0; etapes.forEach((e, i) => { if (v.currentTime >= e[0] - 0.02) k = i; }); return k; };
@@ -127,14 +134,16 @@
 
     v.addEventListener('play', function () {
       seule(v);
+      // Clic sur lecture pendant que l'image attend la voix : on avance tout de suite.
+      if (attente && parle) { taire(); parle = false; attente = false; return; }
       attente = false;
-      if (parle) { if (son.paused && !son.ended) son.play().catch(function () {}); return; } // reprise après une pause
+      if (parle) { if (son.paused && !son.ended) reprendreVoix(); return; } // reprise après une pause
       const k = index();
       if (k !== etape) dire(k);
     });
     v.addEventListener('pause', function () {
       if (attente || v.ended || v.seeking) return;
-      if (parle) son.pause();
+      if (parle) suspendre();
     });
     v.addEventListener('seeked', function () {
       if (v.paused && !attente) { taire(); parle = false; etape = -1; return; }
