@@ -1,5 +1,5 @@
 /* Classement anonyme du temps de travail du jour.
-   Sur chaque page d'activité (module, vidéos, atelier, QCM, défis), le temps actif est mesuré sur l'appareil.
+   Sur chaque page d'activité (module avec ses vidéos et ses défis, atelier, QCM), le temps actif est mesuré sur l'appareil.
    Chaque jour, le service Abacus garde seulement le nombre d'appareils ayant atteint chaque palier
    (par exemple 15 min, 30 min, 1 h). Aucun nom ni aucune durée exacte n'est transmis.
    Pour changer les paliers, modifiez la liste PALIERS (en minutes). */

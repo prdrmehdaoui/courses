@@ -1,11 +1,35 @@
 window.RESSOURCES = [
  {
-  "title": "🕵️ Mini-défis « Trouvez l’erreur » – calcul et MATLAB",
-  "href": "./defis.html"
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Économie S1",
+  "href": "./mathematiques1.html#defis"
  },
  {
-  "title": "📈 Ma progression : maîtrise par chapitre, badges et récapitulatif",
-  "href": "./progression.html"
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Gestion S1",
+  "href": "./mathematiques-gestion.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Économie S2",
+  "href": "./mathematiques2.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Gestion S2",
+  "href": "./statistique-descriptive.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Analyse Numérique Matricielle",
+  "href": "./analysenumeriquematricielle.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Théorie de sondage",
+  "href": "./theorie-sondage.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Analyse 2",
+  "href": "./analyse2.html#defis"
+ },
+ {
+  "title": "🕵️ Défis « Trouvez l’erreur » et progression – Analyse Numérique",
+  "href": "./analyse-numerique.html#defis"
  },
  {
   "title": "🎬 Vidéos explicatives – Analyse Numérique Matricielle : grande dimension, méthodes directes (Gauss, LU, Cholesky), méthodes itératives (Jacobi, Gauss-Seidel)",

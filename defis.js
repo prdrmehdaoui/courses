@@ -1,54 +1,68 @@
-/* Mini-défis « Trouvez l'erreur ».
-   Pour ajouter un défi : lignes = le raisonnement, faux = numéro de la première ligne fausse (à partir de 1).
-   Si le nombre de défis change, mettre à jour NB_DEFIS dans progression.js. */
-(function () {
-  'use strict';
-  var DEFIS = [
-    { id: 'ln', theme: 'Dérivée', titre: 'Dériver f(x) = ln(x² + 1)', lignes: ['On pose u(x) = x² + 1', 'u′(x) = 2x', 'f′(x) = 1 / u(x)', 'f′(x) = 1 / (x² + 1)'], faux: 3, juste: 'f′(x) = u′(x) / u(x) = 2x / (x² + 1)', pourquoi: 'La dérivée de ln(u) est u′/u : on a oublié u′.' },
-    { id: 'limite', theme: 'Limite', titre: 'Limite de (x² − 4)/(x − 2) quand x → 2', lignes: ['x² − 4 → 0 et x − 2 → 0', 'C’est la forme indéterminée 0/0', 'Donc la limite n’existe pas'], faux: 3, juste: '(x² − 4)/(x − 2) = x + 2 → 4', pourquoi: 'Une forme indéterminée ne permet pas de conclure : il faut transformer l’expression, ici en factorisant.' },
-    { id: 'ipp', theme: 'Intégration', titre: 'Calculer I = ∫₀¹ x eˣ dx par parties', lignes: ['u = x et v′ = eˣ', 'u′ = 1 et v = eˣ', 'I = [x eˣ]₀¹ + ∫₀¹ eˣ dx', 'I = e + (e − 1) = 2e − 1'], faux: 3, juste: 'I = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1', pourquoi: 'Dans la formule d’intégration par parties, l’intégrale restante est précédée du signe moins.' },
-    { id: 'domaine', theme: 'Domaine', titre: 'Domaine de f(x) = ln(6 − 2x)', lignes: ['Il faut 6 − 2x > 0', '−2x > −6', 'x > 3', 'D = ]3, +∞['], faux: 3, juste: 'x < 3, donc D = ]−∞, 3[', pourquoi: 'En divisant une inégalité par un nombre négatif, on change son sens.' },
-    { id: 'elasticite', theme: 'Économie', titre: 'Élasticité-prix de q(p) = 100 − 2p en p = 20', lignes: ['q(20) = 100 − 40 = 60', 'q′(p) = −2', 'E = q′(p) × q / p', 'E = −2 × 60 / 20 = −6'], faux: 3, juste: 'E = q′(p) × p / q = −2 × 20 / 60 = −2/3', pourquoi: 'L’élasticité est q′(p) multiplié par p/q, et non par q/p.' },
-    { id: 'partielles', theme: 'Deux variables', titre: 'Dérivées de f(x, y) = x²y + 3y²', lignes: ['∂f/∂x = 2xy', '∂f/∂y = x² + 6y', '∂²f/∂x² = 2y', '∂²f/∂x∂y = 2x + 6'], faux: 4, juste: '∂²f/∂x∂y = 2x', pourquoi: 'On dérive ∂f/∂y = x² + 6y par rapport à x : le terme 6y est alors constant, sa dérivée est 0.' },
-    { id: 'selle', theme: 'Optimisation', titre: 'Extremum de f(x, y) = x² − y²', lignes: ['Le seul point critique est (0, 0)', 'r = 2, s = 0, t = −2', 'rt − s² = −4', 'rt − s² < 0, donc (0, 0) est un maximum local'], faux: 4, juste: 'rt − s² < 0, donc (0, 0) est un point selle', pourquoi: 'Quand rt − s² est négatif, il n’y a ni maximum ni minimum local.' },
-    { id: 'determinant', theme: 'Matrices', titre: 'A a pour lignes (2, 3) et (4, 1)', lignes: ['det(A) = 2 × 1 − 3 × 4 = −10', 'det(A) ≠ 0, donc A est inversible', 'det(2A) = 2 × det(A) = −20'], faux: 3, juste: 'det(2A) = 2² × det(A) = −40', pourquoi: 'Pour une matrice d’ordre n, det(kA) = kⁿ det(A), car chaque ligne est multipliée par k.' },
-    { id: 'carre', code: 1, theme: 'MATLAB', titre: 'Tracer y = x² sur [0, 1]', lignes: ['x = linspace(0, 1, 50);', 'y = x^2;', 'plot(x, y)', 'grid on'], faux: 2, juste: 'y = x.^2;', pourquoi: 'x est un vecteur : le point est nécessaire pour élever chaque élément au carré.' },
-    { id: 'moyenne', code: 1, theme: 'MATLAB', titre: 'Moyenne des éléments de x', lignes: ['n = length(x);', 's = 0;', 'for i = 1:n', '    s = x(i);', 'end', 'm = s / n'], faux: 4, juste: '    s = s + x(i);', pourquoi: 'Sans « s + », la somme est remplacée à chaque tour : il ne reste que le dernier élément.' },
-    { id: 'remontee', code: 1, theme: 'MATLAB', titre: 'Résoudre Ux = y, avec U triangulaire supérieure', lignes: ['n = length(y);', 'x = zeros(n,1);', 'for i = 1:n', '    x(i) = (y(i) - U(i,i+1:n)*x(i+1:n)) / U(i,i);', 'end'], faux: 3, juste: 'for i = n:-1:1', pourquoi: 'x(i) dépend de x(i+1), …, x(n) : on commence par la dernière équation et on remonte.' },
-    { id: 'arret', code: 1, theme: 'MATLAB', titre: 'Approcher √2 par itérations', lignes: ['x = 1;  tol = 1e-6;', 'err = 1;', 'while err < tol', '    xn = (x + 2/x) / 2;', '    err = abs(xn - x);', '    x = xn;', 'end'], faux: 3, juste: 'while err > tol', pourquoi: 'On continue tant que l’erreur est trop grande. Ici, err = 1 au départ : la boucle ne serait jamais exécutée.' },
-    { id: 'jacobi', code: 1, theme: 'MATLAB', titre: 'Une itération de Jacobi pour Ax = b', lignes: ['for i = 1:n', '    s = A(i,:)*x - A(i,i)*x(i);', '    xn(i) = (b(i) + s) / A(i,i);', 'end', 'x = xn;'], faux: 3, juste: '    xn(i) = (b(i) - s) / A(i,i);', pourquoi: 's regroupe les autres termes de la ligne : en les passant à droite de l’égalité, ils changent de signe.' }
-  ];
-  var P = window.PROGRESSION, zone = document.getElementById('defis'), etat = document.getElementById('defis-etat');
-  function reussis() { return P.lire('defis-reussis', []); }
-  function compter() {
-    var n = reussis().length;
-    etat.textContent = n + ' / ' + DEFIS.length + (n > 1 ? ' défis réussis' : ' défi réussi') + (n === DEFIS.length ? ' · Badge « Œil de lynx » obtenu ! 🕵️' : '');
-  }
-  DEFIS.forEach(function (d, k) {
-    var s = document.createElement('section');
-    s.className = 'df-carte' + (d.code ? ' df-code' : ''); s.id = 'defi-' + d.id;
-    s.innerHTML = '<p class="df-theme"></p><h3></h3><p>Touchez la première ligne fausse.</p><ol></ol><p class="df-retour" aria-live="polite"></p>';
-    s.querySelector('.df-theme').textContent = 'Défi ' + (k + 1) + ' · ' + d.theme;
-    s.querySelector('h3').textContent = d.titre;
-    var ol = s.querySelector('ol'), retour = s.querySelector('.df-retour');
-    if (reussis().indexOf(d.id) >= 0) s.classList.add('deja');
-    d.lignes.forEach(function (l, i) {
-      var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.textContent = l;
-      b.addEventListener('click', function () {
-        if (i + 1 !== d.faux) { b.classList.add('non'); retour.textContent = i + 1 < d.faux ? 'Cette ligne est correcte. Cherchez encore.' : 'Une erreur s’est glissée plus haut. Cherchez encore.'; return; }
-        b.classList.add('oui');
-        ol.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
-        retour.textContent = '';
-        var f = document.createElement('strong'), c = document.createElement(d.code ? 'code' : 'span'), e = document.createElement('span');
-        f.textContent = '✅ Trouvé ! Il fallait écrire : '; c.textContent = d.juste.trim(); e.textContent = ' ' + d.pourquoi;
-        c.className = 'df-juste'; retour.append(f, c, e);
-        var r = reussis(); if (r.indexOf(d.id) < 0) { r.push(d.id); P.ecrire('defis-reussis', r); }
-        s.classList.add('deja'); compter();
-      });
-      li.append(b); ol.append(li);
-    });
-    zone.append(s);
-  });
-  compter();
-})();
+/* Mini-défis « Trouvez l'erreur », séparés par module. Affichage : progression.js.
+   Un défi : [identifiant, thème, titre, lignes, numéro de la première ligne fausse (à partir de 1), ligne correcte, explication, 1 si c'est du code]. */
+window.DEFIS = {
+  economie: [
+    ['ln', 'Dérivée', 'Dériver f(x) = ln(x² + 1)', ['On pose u(x) = x² + 1', 'u′(x) = 2x', 'f′(x) = 1 / u(x)', 'f′(x) = 1 / (x² + 1)'], 3, 'f′(x) = u′(x) / u(x) = 2x / (x² + 1)', 'La dérivée de ln(u) est u′/u : on a oublié u′.'],
+    ['limite', 'Limite', 'Limite de (x² − 4)/(x − 2) quand x → 2', ['x² − 4 → 0 et x − 2 → 0', 'C’est la forme indéterminée 0/0', 'Donc la limite n’existe pas'], 3, '(x² − 4)/(x − 2) = x + 2 → 4', 'Une forme indéterminée ne permet pas de conclure : il faut transformer l’expression, ici en factorisant.'],
+    ['ipp', 'Intégration', 'Calculer I = ∫₀¹ x eˣ dx par parties', ['u = x et v′ = eˣ', 'u′ = 1 et v = eˣ', 'I = [x eˣ]₀¹ + ∫₀¹ eˣ dx', 'I = e + (e − 1) = 2e − 1'], 3, 'I = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1', 'Dans la formule d’intégration par parties, l’intégrale restante est précédée du signe moins.'],
+    ['partielles', 'Plusieurs variables', 'Dérivées de f(x, y) = x²y + 3y²', ['∂f/∂x = 2xy', '∂f/∂y = x² + 6y', '∂²f/∂x² = 2y', '∂²f/∂x∂y = 2x + 6'], 4, '∂²f/∂x∂y = 2x', 'On dérive ∂f/∂y = x² + 6y par rapport à x : le terme 6y est alors constant, sa dérivée est 0.'],
+    ['elasticite', 'Élasticité', 'Élasticité-prix de q(p) = 100 − 2p en p = 20', ['q(20) = 100 − 40 = 60', 'q′(p) = −2', 'E = q′(p) × q / p', 'E = −2 × 60 / 20 = −6'], 3, 'E = q′(p) × p / q = −2 × 20 / 60 = −2/3', 'L’élasticité est q′(p) multiplié par p/q, et non par q/p.'],
+    ['lagrange', 'Optimisation', 'Maximiser U = xy sous la contrainte 2x + y = 12', ['L = xy + λ(12 − 2x − y)', 'y − 2λ = 0 et x − λ = 0', 'Donc y = 2x', '2x + 2x = 12, donc x = 3 et y = 3'], 4, 'x = 3 et y = 2x = 6', 'On vérifie toujours la contrainte : 2 × 3 + 6 = 12, alors que 2 × 3 + 3 = 9.']
+  ],
+  gestion: [
+    ['domaine', 'Domaine', 'Domaine de f(x) = ln(6 − 2x)', ['Il faut 6 − 2x > 0', '−2x > −6', 'x > 3', 'D = ]3, +∞['], 3, 'x < 3, donc D = ]−∞, 3[', 'En divisant une inégalité par un nombre négatif, on change son sens.'],
+    ['benefice', 'Optimisation', 'Bénéfice maximal de B(q) = −q² + 40q − 300', ['B′(q) = −2q + 40', 'B′(q) = 0 pour q = 20', 'B″(q) = −2 < 0 : c’est un maximum', 'B(20) = −400 + 800 = 400'], 4, 'B(20) = −400 + 800 − 300 = 100', 'Le coût fixe 300 disparaît dans la dérivée, mais pas dans le bénéfice.'],
+    ['primitive', 'Intégration', 'Primitive de f(x) = 1/(2x + 5) sur ]−5/2, +∞[', ['u(x) = 2x + 5 et u′(x) = 2', 'f = u′ / u', 'F(x) = ln(2x + 5) + C'], 2, 'f = ½ × u′ / u, donc F(x) = ½ ln(2x + 5) + C', 'u′/u vaut 2/(2x + 5) : il faut compenser le facteur 2.'],
+    ['selle', 'Plusieurs variables', 'Extremum de f(x, y) = x² − y²', ['Le seul point critique est (0, 0)', 'r = 2, s = 0, t = −2', 'rt − s² = −4', 'rt − s² < 0, donc (0, 0) est un maximum local'], 4, 'rt − s² < 0, donc (0, 0) est un point selle', 'Quand rt − s² est négatif, il n’y a ni maximum ni minimum local.'],
+    ['determinant', 'Matrices', 'A a pour lignes (2, 3) et (4, 1)', ['det(A) = 2 × 1 − 3 × 4 = −10', 'det(A) ≠ 0, donc A est inversible', 'det(2A) = 2 × det(A) = −20'], 3, 'det(2A) = 2² × det(A) = −40', 'Pour une matrice d’ordre n, det(kA) = kⁿ det(A), car chaque ligne est multipliée par k.'],
+    ['produit', 'Matrices', 'A de format (2, 3) et B de format (3, 2)', ['Le produit AB existe', 'AB est de format (2, 2)', 'BA est de format (3, 3)', 'AB et BA existent, donc AB = BA'], 4, 'AB ≠ BA', 'Les deux produits n’ont même pas le même format. En général, le produit de matrices n’est pas commutatif.']
+  ],
+  economie2: [
+    ['famille', 'Vecteurs', 'u = (1, 2), v = (2, 4), w = (0, 1) dans ℝ²', ['v = 2u', 'La famille (u, v) est liée', 'La famille (u, v, w) est liée', '(u, v, w) n’engendre donc pas ℝ²'], 4, '(u, v, w) engendre ℝ²', 'u et w ne sont pas colinéaires : ils forment une base de ℝ². Une famille liée peut être génératrice.'],
+    ['transposee', 'Matrices', 'A de format (2, 3) et B de format (3, 4)', ['AB est de format (2, 4)', '(AB)ᵀ est de format (4, 2)', '(AB)ᵀ = Aᵀ Bᵀ'], 3, '(AB)ᵀ = Bᵀ Aᵀ', 'La transposée inverse l’ordre du produit. Ici, le produit Aᵀ Bᵀ n’est même pas défini.'],
+    ['inverse', 'Inverse', 'Inverse de A, de lignes (3, 1) et (5, 2)', ['det(A) = 3 × 2 − 1 × 5 = 1', 'A est inversible', 'A⁻¹ a pour lignes (3, −1) et (−5, 2)'], 3, 'A⁻¹ a pour lignes (2, −1) et (−5, 3)', 'On échange les éléments de la diagonale et on change le signe des deux autres. Vérifiez que A A⁻¹ = I.'],
+    ['determinant', 'Déterminant', 'A est d’ordre 3 et det(A) = 5', ['A est inversible', 'det(Aᵀ) = 5', 'det(A⁻¹) = 1/5', 'det(2A) = 2 × 5 = 10'], 4, 'det(2A) = 2³ × 5 = 40', 'Chacune des trois lignes est multipliée par 2.'],
+    ['cramer', 'Cramer', 'Résoudre x + y = 5 et 2x − y = 1', ['Δ = 1 × (−1) − 1 × 2 = −3', 'Δₓ = 5 × (−1) − 1 × 1 = −6', 'x = −6 / −3 = 2', 'y = 5 + 2 = 7'], 4, 'y = 5 − 2 = 3', 'La première équation donne y = 5 − x. On vérifie : 2 × 2 − 3 = 1.'],
+    ['gauss', 'Gauss', 'Résoudre x + 2y = 4 et 3x + 8y = 14', ['On fait L₂ ← L₂ − 3L₁', '(8 − 6)y = 14 − 4', 'y = 5', 'x = 4 − 10 = −6'], 2, '(8 − 6)y = 14 − 12, donc y = 1 et x = 2', 'Le second membre est aussi transformé : on retire 3 × 4 = 12.']
+  ],
+  statistique: [
+    ['moyenne', 'Moyenne', 'Valeurs 8, 10 et 14, d’effectifs 2, 3 et 5', ['N = 2 + 3 + 5 = 10', 'Σ nᵢxᵢ = 16 + 30 + 70 = 116', 'x̄ = (8 + 10 + 14) / 3 ≈ 10,67'], 3, 'x̄ = 116 / 10 = 11,6', 'La moyenne tient compte des effectifs : on divise Σ nᵢxᵢ par N.'],
+    ['mediane', 'Médiane', 'Médiane de la série 7, 3, 9, 5, 11', ['N = 5 est impair', 'La médiane est la 3e valeur de la série ordonnée', 'La 3e valeur est 9, donc Me = 9'], 3, 'Série ordonnée : 3, 5, 7, 9, 11, donc Me = 7', 'Il faut ranger les valeurs avant de chercher celle du milieu.'],
+    ['variance', 'Dispersion', 'Variance de la série 2, 4, 6', ['x̄ = 4', 'Écarts à la moyenne : −2, 0 et 2', 'V = (−2 + 0 + 2) / 3 = 0'], 3, 'V = (4 + 0 + 4) / 3 ≈ 2,67', 'On additionne les carrés des écarts : la somme des écarts est toujours nulle.'],
+    ['modale', 'Classes', 'Classes [0 ; 10[ d’effectif 20 et [10 ; 30[ d’effectif 30', ['Les amplitudes sont 10 et 20', 'Les densités sont 2 et 1,5', 'La classe modale est [10 ; 30[, car son effectif est le plus grand'], 3, 'La classe modale est [0 ; 10[', 'Quand les amplitudes sont différentes, on compare les densités et non les effectifs.'],
+    ['regression', 'Régression', 'Droite de y en x : x̄ = 2, ȳ = 5, V(x) = 4, V(y) = 16, cov(x, y) = 6', ['On cherche y = ax + b', 'a = cov(x, y) / V(y) = 0,375', 'b = ȳ − a x̄ = 4,25'], 2, 'a = cov(x, y) / V(x) = 1,5, puis b = 5 − 1,5 × 2 = 2', 'Pour expliquer y par x, on divise la covariance par la variance de x.'],
+    ['indice', 'Indices', 'Un prix augmente de 10 %, puis baisse de 10 %', ['Indice de départ : 100', 'Après la hausse : 100 × 1,10 = 110', 'Après la baisse, on revient à 100'], 3, '110 × 0,90 = 99', 'La baisse s’applique à 110 et non à 100 : les deux variations ne se compensent pas.']
+  ],
+  anm: [
+    ['remontee', 'Systèmes triangulaires', 'Résoudre Ux = y, avec U triangulaire supérieure', ['n = length(y);', 'x = zeros(n,1);', 'for i = 1:n', '    x(i) = (y(i) - U(i,i+1:n)*x(i+1:n)) / U(i,i);', 'end'], 3, 'for i = n:-1:1', 'x(i) dépend de x(i+1), …, x(n) : on commence par la dernière équation et on remonte.', 1],
+    ['lu', 'Factorisation LU', 'Résoudre Ax = b avec A = LU', ['Ax = b s’écrit L(Ux) = b', 'On pose y = Ux et on résout Ly = b', 'Puis on résout Ux = b'], 3, 'Puis on résout Ux = y', 'Le second système utilise la solution y du premier.'],
+    ['cholesky', 'Cholesky', 'Factoriser A, de lignes (4, 2) et (2, 2)', ['A est symétrique définie positive', 'l₁₁ = √4 = 2', 'l₂₁ = 2 / 2 = 1', 'l₂₂ = √2'], 4, 'l₂₂ = √(2 − l₂₁²) = √(2 − 1) = 1', 'On retire d’abord le carré de l₂₁. On vérifie ensuite que L Lᵀ = A.'],
+    ['jacobi', 'Jacobi', 'Une itération de Jacobi pour Ax = b', ['for i = 1:n', '    s = A(i,:)*x - A(i,i)*x(i);', '    xn(i) = (b(i) + s) / A(i,i);', 'end', 'x = xn;'], 3, 'xn(i) = (b(i) - s) / A(i,i);', 's regroupe les autres termes de la ligne : en passant de l’autre côté de l’égalité, ils changent de signe.', 1],
+    ['dominance', 'Convergence', 'Jacobi pour A, de lignes (2, 3) et (1, 4)', ['Ligne 1 : |2| < |3|', 'A n’est pas à diagonale strictement dominante', 'Donc la méthode de Jacobi diverge'], 3, 'On ne peut pas conclure ainsi : il faut calculer ρ(J)', 'La dominance diagonale est suffisante, pas nécessaire. Ici, ρ(J) = √(3/8) ≈ 0,61 < 1 : Jacobi converge.'],
+    ['arret', 'Critère d’arrêt', 'Itérer jusqu’à la précision tol', ['x = 1;  tol = 1e-6;', 'err = 1;', 'while err < tol', '    xn = (x + 2/x) / 2;', '    err = abs(xn - x);', '    x = xn;', 'end'], 3, 'while err > tol', 'On continue tant que l’erreur est trop grande. Ici, err = 1 au départ : la boucle ne serait jamais exécutée.', 1]
+  ],
+  analyse2: [
+    ['escalier', 'Fonction en escalier', 'f vaut 3 sur [0, 2[ et −1 sur [2, 5]', ['Les longueurs sont 2 et 3', '∫₀⁵ f(x) dx = 3 × 2 + 1 × 3', '∫₀⁵ f(x) dx = 9'], 2, '∫₀⁵ f(x) dx = 3 × 2 + (−1) × 3 = 3', 'L’intégrale tient compte du signe de f : ce n’est pas toujours une aire.'],
+    ['riemann', 'Sommes de Riemann', 'Limite de Sₙ = Σ k²/n³, pour k de 1 à n', ['Sₙ = (1/n) Σ (k/n)²', 'C’est une somme de Riemann de x² sur [0, 1]', 'Sₙ → ∫₀¹ x² dx', 'Sₙ → 1/2'], 4, 'Sₙ → 1/3', 'Une primitive de x² est x³/3.'],
+    ['tfa', 'Théorème fondamental', 'Dériver F(x) = ∫₀^(x²) cos(t) dt', ['On pose G(x) = ∫₀ˣ cos(t) dt, donc G′(x) = cos(x)', 'F(x) = G(x²)', 'F′(x) = cos(x²)'], 3, 'F′(x) = 2x cos(x²)', 'F est une fonction composée : on multiplie par la dérivée de x².'],
+    ['variable', 'Changement de variable', 'Calculer I = ∫₀² 2x (x² + 1)³ dx', ['u = x² + 1 et du = 2x dx', 'I = ∫₀² u³ du', 'I = 2⁴ / 4 = 4'], 2, 'I = ∫₁⁵ u³ du = (625 − 1) / 4 = 156', 'Les bornes changent aussi : u = 1 pour x = 0 et u = 5 pour x = 2.'],
+    ['ippln', 'Intégration par parties', 'Calculer I = ∫₁ᵉ ln(x) dx', ['u = ln(x) et v′ = 1', 'u′ = 1/x et v = x', 'I = [x ln(x)]₁ᵉ − ∫₁ᵉ 1 dx', 'I = e − e = 0'], 4, 'I = e − (e − 1) = 1', 'L’intégrale de 1 sur [1, e] vaut e − 1, et non e.'],
+    ['gauche', 'MATLAB', 'Somme de Riemann à gauche de f sur [a, b], avec n intervalles', ['h = (b - a) / n;', 'x = a:h:b;', 'S = h * sum(f(x))'], 3, 'S = h * sum(f(x(1:n)))', 'x contient n + 1 points. La somme à gauche utilise seulement les n premiers.', 1]
+  ],
+  numerique: [
+    ['lagrange', 'Interpolation de Lagrange', 'Points d’abscisses x₀ = 1 et x₁ = 3', ['L₀(x) = (x − 3) / (1 − 3)', 'L₁(x) = (x − 1) / (3 − 1)', 'P(x) = y₀ L₀(x) + y₁ L₁(x)', 'P(1) = 0'], 4, 'P(1) = y₀', 'L₀(1) = 1 et L₁(1) = 0 : le polynôme passe par les points donnés.'],
+    ['newton', 'Différences divisées', 'Points (0, 1), (1, 3) et (2, 9)', ['f[0, 1] = (3 − 1) / (1 − 0) = 2', 'f[1, 2] = (9 − 3) / (2 − 1) = 6', 'f[0, 1, 2] = 6 − 2 = 4', 'P(x) = 1 + 2x + 4x(x − 1)'], 3, 'f[0, 1, 2] = (6 − 2) / (2 − 0) = 2', 'On divise par l’écart entre les abscisses extrêmes. On vérifie : 1 + 4 + 2 × 2 × 1 = 9.'],
+    ['centree', 'Dérivation numérique', 'Approcher f′(1) pour f(x) = x², formule centrée, h = 0,1', ['f(1,1) = 1,21 et f(0,9) = 0,81', 'f(1,1) − f(0,9) = 0,40', 'f′(1) ≈ 0,40 / 0,1 = 4'], 3, 'f′(1) ≈ 0,40 / (2 × 0,1) = 2', 'Dans la formule centrée, l’écart entre les deux points est 2h.'],
+    ['trapezes', 'Intégration numérique', 'Trapèzes pour ∫₀² x² dx, avec 2 intervalles', ['h = 1', 'f(0) = 0, f(1) = 1, f(2) = 4', 'T = h × (0 + 1 + 4) = 5'], 3, 'T = h × (0/2 + 1 + 4/2) = 3', 'Les deux valeurs extrêmes sont divisées par 2.'],
+    ['euler', 'Euler explicite', 'Résoudre y′ = f(t, y) avec le pas h', ['y(1) = y0;', 'for k = 1:n', '    y(k+1) = y(k) + f(t(k), y(k));', 'end'], 3, 'y(k+1) = y(k) + h*f(t(k), y(k));', 'La pente doit être multipliée par le pas h.', 1],
+    ['implicite', 'Euler implicite', 'Schéma implicite pour y′ = −2y', ['yₖ₊₁ = yₖ − 2h yₖ₊₁', '(1 + 2h) yₖ₊₁ = yₖ', 'yₖ₊₁ = (1 + 2h) yₖ'], 3, 'yₖ₊₁ = yₖ / (1 + 2h)', 'On divise par 1 + 2h. La solution numérique décroît, comme la solution exacte.']
+  ],
+  sondage: [
+    ['nombre', 'Dénombrement', 'Échantillons de taille 2 dans une population de 5, sans remise', ['L’ordre ne compte pas', 'Il y a 5² = 25 échantillons possibles', 'Chacun a la probabilité 1/25'], 2, 'Il y a 10 échantillons possibles (5 × 4 / 2)', 'Sans remise et sans ordre, on compte les combinaisons. Chaque échantillon a donc la probabilité 1/10.'],
+    ['inclusion', 'Probabilités d’appartenance', 'Sondage aléatoire simple sans remise, N = 100 et n = 20', ['P(i choisi) = 20 / 100 = 0,2', 'P(j choisi) = 0,2', 'P(i et j choisis) = 0,2 × 0,2 = 0,04'], 3, 'P(i et j choisis) = (20 × 19) / (100 × 99) ≈ 0,038', 'Sans remise, les deux événements ne sont pas indépendants.'],
+    ['total', 'Estimation d’un total', 'N = 500, n = 50 et moyenne de l’échantillon 12', ['La moyenne de la population est estimée par 12', 'Le total est égal à N fois la moyenne', 'Le total est estimé par 50 × 12 = 600'], 3, 'Le total est estimé par 500 × 12 = 6 000', 'On multiplie par la taille N de la population, et non par celle de l’échantillon.'],
+    ['corrigee', 'Variance corrigée', 'Échantillon 4, 6, 8', ['La moyenne est 6', 'La somme des carrés des écarts est 4 + 0 + 4 = 8', 'La variance corrigée est 8 / 3 ≈ 2,67'], 3, 'La variance corrigée est 8 / (3 − 1) = 4', 'La variance corrigée de l’échantillon se calcule en divisant par n − 1.'],
+    ['confiance', 'Intervalle de confiance', 'Moyenne estimée 20, écart-type de l’estimateur 0,5, niveau 95 %', ['Le quantile de la loi normale est 1,96', 'L’intervalle est centré en 20', 'IC = [20 − 0,5 ; 20 + 0,5]'], 3, 'IC = [20 − 1,96 × 0,5 ; 20 + 1,96 × 0,5] = [19,02 ; 20,98]', 'L’écart-type de l’estimateur est multiplié par le quantile.'],
+    ['taille', 'Taille d’échantillon', 'Estimer une proportion à ± 0,10 au niveau 95 %, dans une très grande population', ['Proportion inconnue : on prend p = 0,5', 'n ≥ 1,96² × 0,25 / 0,10² = 96,04', 'On prend donc n = 96'], 3, 'On prend n = 97', 'On arrondit à l’entier supérieur : avec 96, la précision demandée n’est pas atteinte.']
+  ]
+};

@@ -1,0 +1,30 @@
+/* Lecteur page par page (voir lecture.js) */
+*{box-sizing:border-box}
+:root{--fond:#e9eef4;--texte:#24384d;--barre:#fff;--trait:#c9d4df;--accent:#173653;--or:#c99c45;--vert:#188675}
+html[data-theme="dark"]{--fond:#0c141e;--texte:#dce5ef;--barre:#15212f;--trait:#34475c;--accent:#e6c477;--or:#e6c477;--vert:#65c6ad;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--fond);color:var(--texte);font:16px/1.4 'DM Sans',system-ui,sans-serif}
+.theme-bouton{position:fixed;left:-9999px}
+.lc-haut,.lc-bas{flex:none;background:var(--barre);padding:.5rem .9rem}
+.lc-haut{display:flex;align-items:center;gap:.9rem;border-bottom:3px solid var(--or)}
+.lc-haut h1{flex:1;min-width:0;margin:0;font-size:1.05rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a{color:var(--accent);font-weight:700}
+.lc-haut a{padding:.5rem 0;text-decoration:none;white-space:nowrap}
+.lc-scene{flex:1;min-height:0;display:flex;align-items:stretch}
+.lc-page{flex:1;min-width:0;overflow:auto;padding:.6rem;text-align:center;outline:none;touch-action:pan-x pan-y pinch-zoom}
+.lc-page canvas{display:block;margin:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.lc-page p{margin:3rem 1rem;font-size:1.1rem}
+[hidden]{display:none!important}
+.lc-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lc-fleche{flex:none;width:3.6rem;border:0;background:transparent;color:var(--accent);font-size:3.4rem;line-height:1;cursor:pointer}
+.lc-fleche:hover:enabled{background:rgba(201,156,69,.18)}
+.lc-fleche:disabled{opacity:.2;cursor:default}
+.lc-bas{border-top:1px solid var(--trait)}
+.lc-barre{height:.6rem;border-radius:99px;background:var(--trait);overflow:hidden}
+.lc-barre i{display:block;height:100%;width:0;background:var(--vert);transition:width .3s}
+.lc-outils{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin-top:.45rem}
+.lc-outils input{width:4.6rem;min-height:40px;padding:.2rem .4rem;font:inherit;text-align:center;color:inherit;background:var(--fond);border:1px solid var(--trait);border-radius:8px}
+.lc-outils button{min-width:44px;min-height:40px;font:700 1.1rem/1 inherit;font-family:inherit;color:inherit;background:var(--fond);border:1px solid var(--trait);border-radius:8px;cursor:pointer}
+.lc-bas p{margin:.35rem 0 0;font-size:.82rem;text-align:center}
+:is(a,button,input,.lc-page):focus-visible{outline:3px solid var(--or);outline-offset:-2px}
+@media(max-width:640px){.lc-fleche{position:fixed;top:45%;z-index:2;width:2.7rem;height:4.2rem;border-radius:10px;background:rgba(23,54,83,.72);color:#fff;font-size:2.4rem}#lc-avant{left:.2rem}#lc-apres{right:.2rem}.lc-haut{gap:.5rem;padding:.3rem .6rem}.lc-haut h1{font-size:.92rem}.lc-page{padding:.3rem}}
