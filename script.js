@@ -1,5 +1,13 @@
 window.RESSOURCES = [
  {
+  "title": "🕵️ Mini-défis « Trouvez l’erreur » – calcul et MATLAB",
+  "href": "./defis.html"
+ },
+ {
+  "title": "📈 Ma progression : maîtrise par chapitre, badges et récapitulatif",
+  "href": "./progression.html"
+ },
+ {
   "title": "🎬 Vidéos explicatives – Analyse Numérique Matricielle : grande dimension, méthodes directes (Gauss, LU, Cholesky), méthodes itératives (Jacobi, Gauss-Seidel)",
   "href": "./analysenumeriquematricielle.html#videos"
  },

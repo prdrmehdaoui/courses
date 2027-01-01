@@ -12,6 +12,7 @@
 
 <link rel="stylesheet" href="style.css?v=20270101a">
 <link rel="stylesheet" href="decor.css?v=9">
+<link rel="stylesheet" href="progression.css?v=1">
 </head>
 
 <body data-decor="economie">
@@ -460,28 +461,27 @@
     </p>
 
     <h3>2. Totaux anonymes affichés sur le site</h3>
-    <p>Le site affiche trois informations collectives, remises à zéro chaque jour :</p>
+    <p>Le site affiche des informations collectives. Les trois premières sont remises à zéro chaque jour, la dernière chaque semaine :</p>
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
       <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participant(e)s et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
-      <li><strong>Le classement de l'activité.</strong> Il porte sur le temps passé, le nombre de participations et la plus longue activité de la journée. Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le sondage sur les TD.</strong> Le vote pour l'exercice le plus difficile, facultatif, augmente de un le total de cet exercice. Le professeur voit le nombre de votes, mais pas leurs auteurs.</li>
     </ul>
     <p>
       Ces totaux sont comptés par appareil et par navigateur. Ils ne permettent ni au professeur
       ni aux autres visiteurs de savoir qui a visité le site, obtenu une note ou passé du temps sur une activité.
     </p>
     <p>
-      Le temps est mesuré sur l'appareil, uniquement lorsqu'une page de module, d'atelier ou de QCM
+      Le temps est mesuré sur l'appareil, uniquement lorsqu'une page de module, d'atelier, de QCM ou de défis
       est affichée à l'écran. Il s'arrête après trois minutes sans aucun geste, sauf pendant la lecture
-      d'une vidéo. Une participation correspond à un QCM validé avec au moins une réponse, à une vidéo
-      regardée jusqu'à la fin ou à un exercice d'atelier exécuté ; une même vidéo ou un même exercice
-      ne compte qu'une fois par jour.
+      d'une vidéo.
     </p>
 
     <h3>3. Finalité des scores et des classements</h3>
     <p>
       Les scores et les classements sont affichés uniquement à titre de motivation et
-      d'autoévaluation. La note et le temps d'activité d'un(e) étudiant(e) ne sont pas associés à
+      d'autoévaluation. La note et le temps de travail d'un(e) étudiant(e) ne sont pas associés à
       son identité et ne sont pas communiqués au professeur.
     </p>
 
@@ -494,13 +494,16 @@
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
       <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
-      <li>pour le classement de l'activité : le temps passé par page, les participations et les paliers atteints dans la journée, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour le classement du temps de travail : le temps de la journée et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour la progression personnelle : les questions de QCM réussies ou ratées, le nombre d'erreurs corrigées, les vidéos vues et les défis réussis, qui servent à la révision, à la maîtrise par chapitre et aux badges ;</li>
+      <li>pour le sondage sur les TD : le vote de la semaine, pour ne le compter qu'une fois ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
     </ul>
     <p>
       Ces informations restent sur l'appareil et ne sont pas envoyées au professeur. Seuls les
       totaux anonymes décrits au point 2 sont transmis au service de comptage. Les informations enregistrées sur l'appareil sont conservées jusqu'à leur suppression par l'utilisateur, en effaçant les données du site dans
-      les réglages du navigateur. Sur un ordinateur partagé, elles sont visibles par les autres
+      les réglages du navigateur. La page « Ma progression » permet aussi d'effacer la progression personnelle ;
+      son récapitulatif est fabriqué sur l'appareil et n'est envoyé à personne. Sur un ordinateur partagé, elles sont visibles par les autres
       utilisateurs du même navigateur : il est conseillé de les effacer après usage.
     </p>
 
@@ -559,11 +562,13 @@
 </div>
 
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 <script src="videos/textes.js?v=3"></script>
 <script src="videos/lecteur.js?v=6"></script>
 <script src="decor.js?v=5"></script>
-<script src="engagement.js?v=1"></script>
+<script src="engagement.js?v=2"></script>
+<script src="progression.js?v=1"></script>
+<script src="sondage.js?v=1"></script>
 </body>
 </html>
 

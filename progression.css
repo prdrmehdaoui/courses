@@ -1,0 +1,66 @@
+/* Progression, défis, sondage, séance et QR codes */
+.pg-carte,.sd-boite,.df-carte{margin:1rem 0 1.4rem;padding:1.1rem 1.2rem;border:1px solid #d9c492;border-radius:14px;background:#fffaf0;color:#24384d}
+.pg-carte h3,.sd-boite h4,.df-carte h3{margin:0 0 .6rem;padding:0;border:0;background:none;font-size:1.15rem;color:#173653}
+.pg-carte p,.sd-boite p,.df-carte p{margin:.5rem 0 0}
+.pg-carte a{color:#1a5277;font-weight:700}
+.pg-liste{list-style:none;margin:0 0 .8rem;padding:0}
+main .pg-liste li{display:grid;grid-template-columns:minmax(0,1fr) 12rem 8.5rem;gap:.3rem .9rem;align-items:center;margin:0;padding:.4rem 0;border:0;background:none;box-shadow:none}
+main .pg-liste li::before,main .pg-badges li::before,main .sd-liste li::marker{content:none}
+.pg-barre{height:.8rem;border-radius:99px;background:#dbe4ec;overflow:hidden}
+.pg-barre i{display:block;height:100%;border-radius:99px;background:#188675}
+.pg-pct{font-weight:700;white-space:nowrap}
+.pg-note{font-size:.88rem;color:#56677a}
+.pg-cible{outline:4px solid #c99c45;outline-offset:6px;border-radius:12px}
+.pg-badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+main .pg-badges li{display:flex;flex-direction:column;gap:.15rem;margin:0;padding:.9rem;border:1px dashed #b9c8d6;border-radius:12px;background:none;color:inherit}
+main .pg-badges li.obtenu{border:2px solid #c99c45;background:#fff6df;color:#24384d}
+.pg-icone{font-size:1.7rem;line-height:1.2;filter:grayscale(1);opacity:.6}.obtenu .pg-icone{filter:none;opacity:1}
+.pg-badges em{font-style:normal;font-weight:700}
+.pg-actions,.sd-choix{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1rem 0}
+.pg-actions button,.sd-choix button{min-height:44px;padding:.5rem 1.1rem;font:inherit;font-weight:700;color:#fff;background:#173653;border:0;border-radius:99px;cursor:pointer}
+.pg-actions button.leger{color:#173653;background:#e6edf4}
+.sd-choix button:disabled{opacity:.6;cursor:default}
+.pg-actions label,.sd-choix label{max-width:100%}
+.pg-actions select{display:block}
+.pg-actions select,.sd-choix select{min-height:44px;max-width:100%;padding:.3rem .6rem;font:inherit;color:#24384d;background:#fff;border:1px solid #b9c8d6;border-radius:8px}
+.sd-liste{list-style:none;margin:.6rem 0 0;padding:0}
+main .sd-liste li{display:flex;justify-content:space-between;margin:.35rem 0;padding:.5rem .8rem;border:1px solid #d9c492;border-radius:8px;color:inherit;background:linear-gradient(90deg,rgba(201,156,69,.32) var(--part),transparent var(--part))}
+.df-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:1rem;align-items:start}
+.df-carte{margin:0}.df-carte.deja{border-color:#188675}
+.df-theme{font-weight:700;color:#186b5e}.deja .df-theme::after{content:" ✓"}
+.df-carte ol{list-style:none;margin:.7rem 0 0;padding:0}
+main .df-carte li{margin:.4rem 0;padding:0;border:0;background:none}main .df-carte li::before{content:none}
+.df-carte li button{width:100%;min-height:46px;padding:.5rem .8rem;text-align:left;font:inherit;color:#24384d;background:#fff;border:1px solid #b9c8d6;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+.df-code li button,.df-juste{font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.df-carte li button:hover:enabled{border-color:#c99c45}
+.df-carte li button.non{background:#eef1f4;color:#5b6b7b}
+.df-carte li button.oui{background:#fbe3e0;border:2px solid #b9483d;color:#5c1a13;text-decoration:line-through}
+.df-juste{font-weight:700;color:#186b5e}
+.se-zone{margin:1rem 0;padding:1.4rem;border:1px solid #d9c492;border-radius:14px;font-size:clamp(1.2rem,2.3vw,1.9rem);line-height:1.5}
+.se-zone ol{list-style:upper-alpha;margin:1rem 0 0;padding-left:2.2em}
+main .se-zone li{margin:.5rem 0;padding:.5rem .9rem;border:1px solid #b9c8d6;border-radius:10px;background:none;color:inherit}
+main .se-zone li.bonne{border:3px solid #188675;background:rgba(24,134,117,.18);font-weight:700}
+.se-chap{margin:0;font-size:1rem;color:var(--muted)}.se-enonce{margin:.4rem 0 0;font-weight:700}.se-expl{font-size:.8em}
+#se-temps{font-size:1.4rem;font-weight:800}
+.se-deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.4rem}
+.qr-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.1rem}
+.qr-grille figure{margin:0;padding:.9rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;border:1px solid #b9c8d6;border-radius:12px;background:#fff;color:#111;break-inside:avoid}
+.qr-grille img{width:100%;max-width:190px;height:auto;image-rendering:pixelated}
+.qr-grille figcaption{font-weight:700}.qr-grille a{color:#1a5277;font-size:.8rem;overflow-wrap:anywhere}.qr-grille .qr-png{font-size:.95rem;font-weight:700}
+:is(.pg-carte,.sd-boite,.df-carte,.pg-actions) :is(a,button,select):focus-visible{outline:3px solid #c99c45;outline-offset:2px}
+html[data-theme="dark"] :is(.pg-carte,.sd-boite,.df-carte){background:#1b2939;border-color:#6f6138;color:#dce5ef}
+html[data-theme="dark"] .df-carte.deja{border-color:#65c6ad}
+html[data-theme="dark"] :is(.pg-carte h3,.sd-boite h4,.df-carte h3){color:#f1f6fb}
+html[data-theme="dark"] .pg-carte a{color:#9fd0f0}
+html[data-theme="dark"] .pg-note{color:#b5c3d2}
+html[data-theme="dark"] .pg-barre{background:#34475c}html[data-theme="dark"] .pg-barre i{background:#65c6ad}
+html[data-theme="dark"] main .pg-badges li.obtenu{background:#302b20;color:#f3e3bd;border-color:#e6c477}
+html[data-theme="dark"] :is(.pg-actions,.sd-choix) button{background:#e6c477;color:#14293d}
+html[data-theme="dark"] .pg-actions button.leger{background:#24364a;color:#dce5ef}
+html[data-theme="dark"] :is(.pg-actions,.sd-choix) select{background:#213144;color:#dce5ef;border-color:#42566b}
+html[data-theme="dark"] .df-carte li button{background:#213144;color:#dce5ef;border-color:#42566b}
+html[data-theme="dark"] .df-carte li button.non{background:#18222e;color:#a8b6c7}
+html[data-theme="dark"] .df-carte li button.oui{background:#4a2224;border-color:#e0716a;color:#ffd3cf}
+html[data-theme="dark"] :is(.df-theme,.df-juste){color:#7fd8c0}
+@media(max-width:640px){main .pg-liste li{grid-template-columns:minmax(0,1fr) auto}.pg-nom{grid-column:1/-1}}
+@media print{.utility-bar,header,.sticky-navigation,.breadcrumb-wrap,.pg-actions,footer,.qr-png,.sans-impression,canvas{display:none!important}html,body,main{background:#fff!important;color:#000!important}main *{color:#000!important}main{box-shadow:none!important}.pg-barre,.pg-barre i,.pg-badges li{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

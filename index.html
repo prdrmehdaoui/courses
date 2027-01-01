@@ -103,7 +103,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </style>
 
 <link rel="stylesheet" href="classement.css?v=2">
-<link rel="stylesheet" href="visites.css?v=2">
+<link rel="stylesheet" href="visites.css?v=3">
 </head>
 
 <body>
@@ -231,15 +231,18 @@ header .main-nav a:nth-of-type(7){--i:6}
       <a href="qcm_gestion_20_versions.html" data-record="gestion20"><span class="records-note">🎯</span><span><strong>Mathématiques · Gestion S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
     </div>
     <div id="activite">
-      <h3>⏱️ Les plus actifs et actives du jour</h3>
-      <div class="cl-jours" role="group" aria-label="Critère du classement">
-        <button type="button" data-critere="temps" aria-pressed="true">Temps passé</button>
-        <button type="button" data-critere="participations" aria-pressed="false">Participations</button>
-        <button type="button" data-critere="longue" aria-pressed="false">Plus longue activité</button>
-      </div>
-      <div class="act-corps" aria-live="polite"></div>
+      <h3>⏱️ Temps de travail du jour</h3>
+      <table class="act-table">
+        <thead><tr><th scope="col">Étudiant(e)s</th><th scope="col">Temps de travail</th></tr></thead>
+        <tbody aria-live="polite"></tbody>
+      </table>
       <p class="act-moi"></p>
-      <p class="act-pied">Classement anonyme, sans nom, remis à zéro chaque jour à minuit. Une participation : un QCM validé, une vidéo regardée jusqu’à la fin ou un exercice d’atelier exécuté.</p>
+      <p class="act-pied">Classement anonyme, sans nom, remis à zéro chaque jour à minuit.</p>
+    </div>
+    <h3>🎯 S’entraîner et progresser</h3>
+    <div class="records-grille">
+      <a href="defis.html"><span class="records-note" aria-hidden="true">🕵️</span><span><strong>Trouvez l’erreur</strong><small>13 mini-défis de moins de 3 minutes, en calcul et en MATLAB</small><em>Relever un défi →</em></span></a>
+      <a href="progression.html"><span class="records-note" aria-hidden="true">📈</span><span><strong>Ma progression</strong><small>Maîtrise par chapitre, badges et récapitulatif</small><em>Voir mes badges →</em></span></a>
     </div>
   </div>
 </section>
@@ -618,6 +621,7 @@ header .main-nav a:nth-of-type(7){--i:6}
             <div>Université Moulay Ismaïl</div>
             <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a> <div>
             <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
+            <div class="footer-sub">Pour l’enseignant : <a href="seance.html">page à projeter en séance</a> · <a href="qr-codes.html">QR codes</a></div>
             <div class="footer-sub">© 2026 – Tous droits réservés</div>
             <a href="#top" class="top-link">↑ Retour en haut</a>
         </div>
@@ -682,28 +686,27 @@ header .main-nav a:nth-of-type(7){--i:6}
     </p>
 
     <h3>2. Totaux anonymes affichés sur le site</h3>
-    <p>Le site affiche trois informations collectives, remises à zéro chaque jour :</p>
+    <p>Le site affiche des informations collectives. Les trois premières sont remises à zéro chaque jour, la dernière chaque semaine :</p>
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
       <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participant(e)s et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
-      <li><strong>Le classement de l'activité.</strong> Il porte sur le temps passé, le nombre de participations et la plus longue activité de la journée. Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le sondage sur les TD.</strong> Le vote pour l'exercice le plus difficile, facultatif, augmente de un le total de cet exercice. Le professeur voit le nombre de votes, mais pas leurs auteurs.</li>
     </ul>
     <p>
       Ces totaux sont comptés par appareil et par navigateur. Ils ne permettent ni au professeur
       ni aux autres visiteurs de savoir qui a visité le site, obtenu une note ou passé du temps sur une activité.
     </p>
     <p>
-      Le temps est mesuré sur l'appareil, uniquement lorsqu'une page de module, d'atelier ou de QCM
+      Le temps est mesuré sur l'appareil, uniquement lorsqu'une page de module, d'atelier, de QCM ou de défis
       est affichée à l'écran. Il s'arrête après trois minutes sans aucun geste, sauf pendant la lecture
-      d'une vidéo. Une participation correspond à un QCM validé avec au moins une réponse, à une vidéo
-      regardée jusqu'à la fin ou à un exercice d'atelier exécuté ; une même vidéo ou un même exercice
-      ne compte qu'une fois par jour.
+      d'une vidéo.
     </p>
 
     <h3>3. Finalité des scores et des classements</h3>
     <p>
       Les scores et les classements sont affichés uniquement à titre de motivation et
-      d'autoévaluation. La note et le temps d'activité d'un(e) étudiant(e) ne sont pas associés à
+      d'autoévaluation. La note et le temps de travail d'un(e) étudiant(e) ne sont pas associés à
       son identité et ne sont pas communiqués au professeur.
     </p>
 
@@ -716,13 +719,16 @@ header .main-nav a:nth-of-type(7){--i:6}
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
       <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
-      <li>pour le classement de l'activité : le temps passé par page, les participations et les paliers atteints dans la journée, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour le classement du temps de travail : le temps de la journée et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour la progression personnelle : les questions de QCM réussies ou ratées, le nombre d'erreurs corrigées, les vidéos vues et les défis réussis, qui servent à la révision, à la maîtrise par chapitre et aux badges ;</li>
+      <li>pour le sondage sur les TD : le vote de la semaine, pour ne le compter qu'une fois ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
     </ul>
     <p>
       Ces informations restent sur l'appareil et ne sont pas envoyées au professeur. Seuls les
       totaux anonymes décrits au point 2 sont transmis au service de comptage. Les informations enregistrées sur l'appareil sont conservées jusqu'à leur suppression par l'utilisateur, en effaçant les données du site dans
-      les réglages du navigateur. Sur un ordinateur partagé, elles sont visibles par les autres
+      les réglages du navigateur. La page « Ma progression » permet aussi d'effacer la progression personnelle ;
+      son récapitulatif est fabriqué sur l'appareil et n'est envoyé à personne. Sur un ordinateur partagé, elles sont visibles par les autres
       utilisateurs du même navigateur : il est conseillé de les effacer après usage.
     </p>
 
@@ -783,7 +789,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 <script src="visites.js?v=1"></script>
 <script src="classement.js?v=3"></script>
-<script src="engagement.js?v=1"></script>
+<script src="engagement.js?v=2"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */
@@ -1062,7 +1068,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 })();
 </script>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 <script src="decor.js?v=5"></script>
 <script src="accueil.js?v=1"></script>
 </body>

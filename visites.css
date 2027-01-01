@@ -19,14 +19,12 @@ html[data-theme="dark"] .visites-boite{background:linear-gradient(160deg,#16305c
 .visites .records-grille em{color:#9fd0f0}
 @media(max-width:600px){.visites{padding:0 .8rem}.visites-boite{padding:1.1rem .9rem 1.2rem}.visites svg{max-width:300px}}
 @media(prefers-reduced-motion:reduce){.visites *{transition:none!important}}
-/* Classement de l'activité (voir engagement.js) */
-.visites .cl-liste{text-align:left}
-.visites .cl-liste li,html[data-theme="dark"] .visites .cl-liste li{background:rgba(255,255,255,.07);border-color:rgba(216,182,107,.45);color:#f1f6ff}
-.visites .cl-liste li.moi,html[data-theme="dark"] .visites .cl-liste li.moi{background:rgba(255,217,138,.14);border-color:#ffd98a}
-.visites .cl-note{flex:0 0 10rem;font-size:1.05rem;color:#ffd98a}
-.visites .cl-jours button,html[data-theme="dark"] .visites .cl-jours button{background:rgba(255,255,255,.08);border-color:rgba(216,182,107,.45);color:#f1f6ff}
-.visites .cl-jours button[aria-pressed="true"],html[data-theme="dark"] .visites .cl-jours button[aria-pressed="true"]{background:#ffd98a;border-color:#ffd98a;color:#14293d}
+/* Temps de travail du jour (voir engagement.js) */
+.visites .act-table{width:100%;max-width:520px;margin:.9rem auto 0;border-collapse:collapse;color:#f1f6ff;background:none}
+.visites .act-table :is(th,td){padding:.55rem .8rem;border:0;border-bottom:1px solid rgba(216,182,107,.35);background:none;color:inherit;text-align:left}
+.visites .act-table :is(th,td):nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.visites .act-table td[colspan]{text-align:center}
+.visites .act-table th{color:#ffd98a}
+.visites .act-table .moi td{background:rgba(255,217,138,.16);font-weight:700}
 .visites #activite p{margin:.8rem 0 0;color:#e8f1ff;text-align:center}
-.visites #activite .act-moi{font-weight:700}
 .visites #activite .act-pied{font-size:.88rem;color:#c9dcf8}
-@media(max-width:480px){.visites .cl-note{flex:0 0 5.4rem;font-size:.95rem;white-space:normal}.visites .cl-nb{min-width:0;font-size:.95rem}.visites .cl-vous{padding:.15rem .5rem;font-size:.8rem}}

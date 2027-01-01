@@ -213,7 +213,6 @@ function occupe(oui) { $('executer').hidden = oui; $('arreter').hidden = !oui; e
 function executer() {
   if (ouvrier) arreter(true);
   texte = ''; sortie.textContent = ''; figures.replaceChildren(); ligneErreur = 0; peindre(); garder(cle(sujet.id), zone.value); occupe(true); etat.textContent = 'Calcul en cours…';
-  document.dispatchEvent(new CustomEvent('atelier-execution', { detail: sujet.id })); // voir engagement.js
   const d = performance.now(); ouvrier = new Worker('atelier/moteur.js?v=' + VERSION);
   ouvrier.onmessage = e => {
     if (e.data.sortie) { texte += e.data.sortie; const k = texte.lastIndexOf('\f'); if (k >= 0) texte = texte.slice(k + 1); sortie.textContent = texte; sortie.scrollTop = sortie.scrollHeight; return; }
