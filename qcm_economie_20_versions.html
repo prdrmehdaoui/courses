@@ -1036,7 +1036,7 @@ function genererQCM() {
 }
 
 /* Réinitialisation volontaire de la série des 20 QCM.
-   À appeler uniquement si l'enseignant souhaite recommencer une nouvelle série. */
+   À appeler uniquement si le professeur souhaite recommencer une nouvelle série. */
 function reinitialiserSerieQCM() {
     if (!confirm("Voulez-vous vraiment effacer la progression et recommencer les 20 QCM ?")) return;
     localStorage.removeItem("qcm_economie_versions_v1");
