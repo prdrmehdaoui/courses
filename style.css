@@ -1526,4 +1526,9 @@ html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background
 .annonces-rappel:focus-visible { outline:3px solid #fff; outline-offset:2px; }
 #actualites { scroll-margin-top:90px; }
 @media (max-width:760px) { .annonces-rappel { margin-left:auto; } #actualites { scroll-margin-top:125px; } }
+.annonces-rappel { line-height:1.1; padding:4px 12px; }
+.annonces-rappel small { display:block; margin-top:2px; font-size:.74rem; font-weight:600; }
+.annonces-main { font-size:1.35rem; }
+@media (prefers-reduced-motion: no-preference) { .annonces-main { animation:annonces-clic 1.6s ease-in-out infinite; } }
+@keyframes annonces-clic { 0%, 60%, 100% { transform:none; } 30% { transform:translateY(-5px) scale(1.12); } 45% { transform:translateY(1px) scale(.9); } }
 @media print { .annonces-rappel { display:none; } }

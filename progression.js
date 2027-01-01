@@ -51,14 +51,15 @@
   function documents(doc) {
     var l = [], type = '';
     (doc.querySelector('main') || doc).querySelectorAll('h3, a[href*=".pdf"], a[data-doc]').forEach(function (e) {
-      if (e.tagName === 'H3') { var t = e.textContent; type = /Cours magistral/i.test(t) ? 'cours' : /Solutions/i.test(t) ? 'solution' : /Travaux dirigés/i.test(t) ? 'td' : /Fiches|Résumé/i.test(t) ? 'resume' : ''; return; }
+      if (e.tagName === 'H3') { var t = e.textContent; type = /Cours magistral/i.test(t) ? 'cours' : /Solutions/i.test(t) ? 'solution' : /Travaux dirigés/i.test(t) ? 'td' : /Fiches|Résumé/i.test(t) ? 'resume' : /Travaux pratiques/i.test(t) ? 'tp' : /Mini-projets/i.test(t) ? 'projet' : ''; return; }
       if (!type || e.closest('.pg-carte')) return;
       var f = e.dataset.doc || decodeURIComponent(e.getAttribute('href')).replace(/^\.\//, '');
       if (/[\/:?#]/.test(f) || l.some(function (d) { return d.fichier === f; })) return;
       var c = e.closest('li'), chap = type === 'resume' && c && (c.textContent.match(/Chapitre \d+/) || [])[0];
       l.push({ type: type, fichier: f, lien: e, titre: chap ? 'Résumé du ' + chap.toLowerCase() : (e.firstChild && e.dataset.titre || e.textContent).replace(/[^\p{L}\p{N}«(]*([\s\S]*)/u, '$1').replace(/\s*\(PDF\)/, '').replace(/\s+/g, ' ').trim() });
     });
-    if (l.some(function (d) { return d.type === 'solution'; })) l = l.filter(function (d) { return d.type !== 'td'; }); // on suit les solutions ; sans solution, on suit l'énoncé
+    if (l.some(function (d) { return d.type === 'solution'; })) l.forEach(function (d) { if (d.type === 'td') d.type = 'enonce'; }); // la progression suit alors les solutions ; sans solution, elle suit l'énoncé
+    l.forEach(function (d) { var p = { enonce: 'Énoncé : ', tp: 'Travaux pratiques : ', projet: 'Mini-projets : ' }[d.type]; if (p) d.titre = p + d.titre; });
     return l;
   }
   function lecture(m, f) { var e = lire('lecture-' + m, {})[f] || {}; return { n: e.n || (window.PAGES || {})[f] || 0, p: e.p || '', d: e.d || 0 }; } // n : pages, p : « 1 » pour chaque page lue, d : dernière page ouverte
@@ -87,7 +88,7 @@
       }
       var fini = function (types) { var x = lues(module, DOCS.filter(function (d) { return types.indexOf(d.type) >= 0; })); return Math.floor(x.pct); };
       if (DOCS.some(function (d) { return d.type === 'cours'; })) l.push(['📖', 'Cours parcouru', 'Lire tout le cours (en %)', fini(['cours']), 100]);
-      if (DOCS.some(function (d) { return d.type !== 'cours' && d.type !== 'resume'; })) l.push(['✍️', 'TD étudiés', 'Lire tous les documents de TD suivis (en %)', fini(['solution', 'td']), 100]);
+      if (DOCS.some(function (d) { return d.type === 'solution' || d.type === 'td'; })) l.push(['✍️', 'TD étudiés', 'Lire tous les documents de TD suivis (en %)', fini(['solution', 'td']), 100]);
       if (M.tp) l.push(['⌨️', 'Pilote MATLAB', M.nomTp, [1, 2, 3, 4, 5, 6].filter(function (i) { return existe('fege-atelier-' + M.tp + i + '-ok'); }).length, 6]);
       if (M.videos) l.push(['🎬', 'Marathon vidéo', 'Regarder les ' + M.videos + ' vidéos', videosVues(module).length, M.videos]);
       var d = reussis().length;
@@ -110,7 +111,7 @@
     };
     var remplir = function () {
       var r = M.qcm ? ratees(M.qcm).length : 0, b = badges(), n = b.filter(function (x) { return x[3] >= x[4]; }).length, liens = [];
-      var R = [rubrique(['cours'], '📖', 'Cours'), rubrique(['solution', 'td'], '✍️', DOCS.some(function (d) { return d.type === 'solution'; }) ? 'Solutions des TD' : 'Travaux dirigés'), rubrique(['resume'], '📝', 'Résumés')].filter(Boolean);
+      var R = [rubrique(['cours'], '📖', 'Cours'), rubrique(['solution', 'td'], '✍️', DOCS.some(function (d) { return d.type === 'solution'; }) ? 'Solutions des TD' : 'Travaux dirigés'), rubrique(['tp'], '💻', 'Travaux pratiques'), rubrique(['resume'], '📝', 'Résumés')].filter(Boolean);
       if (M.qcm) {
         var q = M.chapitres.map(function (c, i) { return maitrise(M.qcm, i + 1); }), moy = Math.round(q.reduce(function (a, x) { return a + x.pct; }, 0) / q.length);
         R.push({ pct: moy, html: ligne('🎯 QCM (examen blanc)', '<a href="' + M.lien + '">Faire un QCM</a>' + (r ? ' · <a href="' + M.lien + '?revision=1">🔁 ' + (r > 1 ? 'Refaire mes ' + r + ' questions ratées' : 'Refaire ma question ratée') + '</a>' : ''), moy, q.some(function (x) { return x.vues; })) });
