@@ -1,0 +1,37 @@
+/* Boutons « Partager », fenêtre de partage et politique de partage (voir partage.js) */
+.pt-bouton{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;margin:.45rem 0 0;padding:.3rem .9rem;font:700 .88rem/1.2 'DM Sans',system-ui,sans-serif;color:#173653;background:#eef3f8;border:1px solid #b9c8d6;border-radius:99px;cursor:pointer}
+.pt-bouton:hover{background:#dfe9f2}
+.pt-lien{display:inline;min-width:0;min-height:0;margin:0;padding:0;font:inherit;font-weight:700;color:inherit;background:none;border:0;border-radius:3px;text-decoration:underline;cursor:pointer}
+:is(.pt-bouton,.pt-lien,.pt-choix button,.pt-fermer):focus-visible{outline:3px solid #c99c45;outline-offset:2px}
+html[data-theme="dark"] .pt-bouton{color:#e6eef7;background:#213144;border-color:#4a6078}
+html[data-theme="dark"] .pt-bouton:hover{background:#2c4058}
+.pt-fenetre{width:min(calc(100% - 24px),560px);max-width:none;max-height:88vh;margin:auto;padding:0;border:1px solid #d5e0ea;border-radius:17px;overflow:hidden;color:#34465a;background:#fff;font:400 1rem/1.6 'DM Sans',system-ui,sans-serif;text-align:left}
+#politique-partage{width:min(calc(100% - 24px),760px)}
+.pt-fenetre::backdrop{background:rgba(8,20,34,.72)}
+.pt-panneau{max-height:88vh;overflow:auto;padding:26px;box-sizing:border-box}
+.pt-fenetre h2{margin:0 48px .8rem 0;padding:0;border:0;background:none;color:#173653;font:700 1.45rem/1.3 'Playfair Display',Georgia,serif;text-align:left}
+.pt-fenetre h3{margin:1.2rem 0 .3rem;padding:0;border:0;background:none;color:#173653;font:700 1.02rem/1.4 'DM Sans',system-ui,sans-serif}
+.pt-fenetre p{margin:.5rem 0;font-size:.95rem;text-align:left;color:inherit}
+.pt-fenetre ul{display:block;margin:.4rem 0;padding:0 0 0 1.3rem;list-style:disc}
+.pt-fenetre li{display:list-item;margin:.3rem 0;padding:0;border:0;background:none;box-shadow:none;font-size:.95rem}
+.pt-fenetre a{color:#17608f}
+.pt-fermer{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;font-size:1.5rem;line-height:1;color:#173653;background:#eef3f8;border:0;border-radius:50%;cursor:pointer}
+.pt-fenetre .pt-contenu{font-weight:700}
+.pt-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1rem 0}
+.pt-choix button{min-height:50px;padding:.5rem .7rem;font:700 .96rem/1.2 'DM Sans',system-ui,sans-serif;color:#173653;background:#eef3f8;border:1px solid #b9c8d6;border-radius:12px;cursor:pointer}
+.pt-choix button:hover{background:#dfe9f2;border-color:#c99c45}
+.pt-etat{min-height:1.5em;font-weight:700;overflow-wrap:anywhere}
+.pt-fenetre .pt-regles,.pt-signature{padding:.8rem 1rem;border-left:4px solid #c99c45;background:#f3f6fa;font-size:.92rem}
+.pt-signature{margin-top:1.2rem}
+.pt-fenetre .pt-date{font-size:.86rem;opacity:.85}
+html[data-theme="dark"] .pt-fenetre{color:#dce5ef;background:#1b2939;border-color:#40546a}
+html[data-theme="dark"] .pt-fenetre :is(h2,h3){color:#e5edf6}
+html[data-theme="dark"] .pt-fenetre a{color:#8ec5ee}
+html[data-theme="dark"] :is(.pt-fermer,.pt-choix button){color:#e6eef7;background:#26384b;border-color:#4a6078}
+html[data-theme="dark"] .pt-choix button:hover{background:#31475e}
+html[data-theme="dark"] :is(.pt-fenetre .pt-regles,.pt-signature){background:#26384b}
+@media print{.pt-bouton,.pt-fenetre{display:none}}
+.lc-outils .pt-bouton{margin:0}
+li:has(> a > .txt){display:flex;flex-direction:column;align-items:flex-start}
+li:has(> a > .txt) > a{flex:1 1 auto;width:100%;height:auto;box-sizing:border-box}
+.qcm > .pt-bouton{display:flex;margin-inline:auto}
