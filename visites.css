@@ -47,3 +47,24 @@ html[data-theme="dark"] .visites-boite{background:linear-gradient(160deg,#16305c
 .visites .cls-carte .act-moi{margin:.7rem 0 0;color:#e8f1ff;text-align:center;font-weight:700}
 :is(.cls-pause,.cls-piste):focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
 @media print{.cls-copie,.cls-pause{display:none}.cls-piste{display:block}}
+
+/* Classement complet du temps de travail */
+.visites .act-tout{width:100%;max-width:420px;min-height:48px;padding:.6rem 1rem;font:inherit;font-weight:700;color:#2b1e00;background:#ffd98a;border:0;border-radius:12px;cursor:pointer}
+.visites .act-tout[hidden]{display:none}
+.visites .act-tout:hover{background:#ffe6b0}
+.visites .act-tout:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.visites .cls-carte p:has(.act-tout){margin:.8rem 0 0;text-align:center}
+#temps-modal .temps-total{margin:.4rem 0 .9rem}
+.temps-filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.temps-filtres button{min-height:42px;padding:.35rem 1rem;font:inherit;font-size:.92rem;font-weight:700;color:#173653;background:#eef3f8;border:1px solid #b9c8d6;border-radius:99px;cursor:pointer}
+.temps-filtres button[aria-pressed="true"]{color:#fff;background:#173653;border-color:#173653}
+.temps-filtres button:focus-visible{outline:3px solid #c99c45;outline-offset:2px}
+.temps-table{width:100%;border-collapse:collapse;background:none}
+.temps-table :is(th,td){padding:.6rem .5rem;border:0;border-bottom:1px solid rgba(140,160,185,.35);background:none;color:inherit;text-align:left}
+.temps-table th{color:#8a5b00}
+.temps-table :is(th,td):first-child{width:4rem;font-weight:700}
+.temps-table :is(th,td):last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.temps-table .moi td{background:rgba(201,156,69,.2);font-weight:700}
+html[data-theme="dark"] .temps-filtres button{color:#e6eef7;background:#213144;border-color:#42566b}
+html[data-theme="dark"] .temps-filtres button[aria-pressed="true"]{color:#2b1e00;background:#ffd98a;border-color:#ffd98a}
+html[data-theme="dark"] .temps-table th{color:#ffd98a}

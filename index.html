@@ -103,7 +103,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </style>
 
 <link rel="stylesheet" href="classement.css?v=3">
-<link rel="stylesheet" href="visites.css?v=4">
+<link rel="stylesheet" href="visites.css?v=5">
 </head>
 
 <body>
@@ -242,6 +242,7 @@ header .main-nav a:nth-of-type(7){--i:6}
         <thead><tr><th scope="col">Étudiant(e)s</th><th scope="col">Temps de travail</th></tr></thead>
         <tbody aria-live="polite"></tbody>
       </table>
+      <p><button type="button" class="act-tout" hidden>👆 Cliquez pour voir tout le classement</button></p>
       <p class="act-moi"></p>
     </div>
     </div>
@@ -631,7 +632,7 @@ header .main-nav a:nth-of-type(7){--i:6}
             <div>Université Moulay Ismaïl</div>
             <div>✉️ <a href="mailto:m.mehdaoui@umi.ac.ma">m.mehdaoui@umi.ac.ma</a> <div>
             <div class="footer-sub">Espace de ressources pédagogiques : Cours magistraux, TD et QCM d’autoévaluation</div>
-            <div class="footer-sub">Pour l’enseignant : <a href="seance.html">page à projeter en séance</a> · <a href="qr-codes.html">QR codes</a></div>
+            <div class="footer-sub">Pour le professeur : <a href="seance.html">page à projeter en séance</a> · <a href="qr-codes.html">QR codes</a></div>
             <div class="footer-sub">© 2026 – Tous droits réservés</div>
             <a href="#top" class="top-link">↑ Retour en haut</a>
         </div>
@@ -663,6 +664,22 @@ header .main-nav a:nth-of-type(7){--i:6}
   </div>
 </div>
 
+
+<!-- Fenêtre : classement complet du temps de travail du jour (remplie par engagement.js) -->
+<div class="site-modal" id="temps-modal" role="dialog" aria-modal="true" aria-labelledby="temps-titre" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel modal-panel-wide">
+    <button type="button" class="modal-close" aria-label="Fermer" data-close-modal>×</button>
+    <h2 id="temps-titre">⏱️ Classement du temps de travail du jour</h2>
+    <p class="temps-total" aria-live="polite"></p>
+    <div class="temps-filtres" role="group" aria-label="Choisir une filière"></div>
+    <table class="temps-table">
+      <thead><tr><th scope="col">Rang</th><th scope="col">Filière</th><th scope="col">Temps de travail</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<button type="button" id="temps-ouvrir" data-open-modal="temps-modal" hidden></button>
 
 <!-- Fenêtre Confidentialité -->
 <div class="site-modal" id="privacy-modal" role="dialog" aria-modal="true"
@@ -799,8 +816,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 <script src="visites.js?v=1"></script>
 <script src="classement.js?v=4"></script>
-<script src="engagement.js?v=3"></script>
-<script src="defilement.js?v=1"></script>
+<script src="engagement.js?v=4"></script>
+<script src="defilement.js?v=2"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */

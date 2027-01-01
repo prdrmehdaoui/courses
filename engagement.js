@@ -101,23 +101,46 @@
   var corps = tableau.querySelector('tbody'), moi = tableau.querySelector('.act-moi');
   function duree(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''); }
   function message(t) { corps.innerHTML = '<tr><td colspan="2">' + t + '</td></tr>'; }
+  var bouton = tableau.querySelector('.act-tout'), liste = [], choixFiliere = '';
   function afficher(tous) { // tous : pour chaque filière, le nombre d'étudiant(e)s ayant atteint chaque palier
-    var e = etat(), total = 0, lignes = [], i;
-    tous.forEach(function (ge) { for (i = ge.length - 2; i >= 0; i--) ge[i] = Math.max(ge[i], ge[i + 1]); total += ge[0]; });
+    var e = etat(), i;
+    liste = [];
+    tous.forEach(function (ge) { for (i = ge.length - 2; i >= 0; i--) ge[i] = Math.max(ge[i], ge[i + 1]); });
     for (i = PALIERS.length - 1; i >= 0; i--) {
       var texte = i === PALIERS.length - 1 ? duree(PALIERS[i]) + ' et plus' : duree(PALIERS[i]) + ' à ' + duree(PALIERS[i + 1]);
       FILIERES.forEach(function (f, x) {
         var n = tous[x][i] - (tous[x][i + 1] || 0), m = minutesDe(e, f[0]), ici = m >= PALIERS[i] && !(m >= PALIERS[i + 1]);
-        for (var k = 0; k < n && lignes.length < LIGNES; k++) { // à égalité de palier, l'ordre ne compte pas
-          var moi = ici && k === 0;
-          lignes.push('<tr' + (moi ? ' class="moi"' : '') + '><td>Étudiant(e) ' + (lignes.length + 1) + (moi ? ' (vous)' : '') + '<small>' + f[1] + '</small></td><td>' + texte + '</td></tr>');
-        }
+        for (var k = 0; k < n; k++) liste.push({ filiere: f[1], palier: i, temps: texte, moi: ici && k === 0 }); // à égalité de palier, l'ordre ne compte pas
       });
     }
-    if (!lignes.length) { message('Personne au classement pour le moment aujourd’hui.'); return; }
-    if (total > lignes.length) lignes.push('<tr><td colspan="2">et ' + (total - lignes.length) + ' autre' + (total - lignes.length > 1 ? 's' : '') + '</td></tr>');
-    corps.innerHTML = lignes.join('');
+    bouton.hidden = !liste.length;
+    if (!liste.length) { message('Personne au classement pour le moment aujourd’hui.'); return; }
+    bouton.textContent = '👆 Cliquez pour voir tout le classement (' + liste.length + ')';
+    corps.innerHTML = liste.slice(0, LIGNES).map(function (l, k) {
+      return '<tr' + (l.moi ? ' class="moi"' : '') + '><td>Étudiant(e) ' + (k + 1) + (l.moi ? ' (vous)' : '') + '<small>' + l.filiere + '</small></td><td>' + l.temps + '</td></tr>';
+    }).join('');
   }
+
+  /* ---------- Classement complet, dans une fenêtre ---------- */
+  var fenetre = document.getElementById('temps-modal');
+  function complet() {
+    var noms = FILIERES.map(function (f) { return f[1]; }).filter(function (f) { return liste.some(function (l) { return l.filiere === f; }); });
+    if (noms.indexOf(choixFiliere) < 0) choixFiliere = '';
+    var l = liste.filter(function (x) { return !choixFiliere || x.filiere === choixFiliere; }), rang = 0;
+    fenetre.querySelector('.temps-total').textContent = l.length + (l.length > 1 ? ' étudiant(e)s' : ' étudiant(e)') + ' au classement aujourd’hui. Même rang pour un même palier de temps.';
+    fenetre.querySelector('.temps-filtres').innerHTML = (noms.length > 1 ? [''].concat(noms) : []).map(function (f) {
+      return '<button type="button" data-filiere="' + f + '" aria-pressed="' + (f === choixFiliere) + '">' + (f || 'Toutes les filières') + '</button>';
+    }).join('');
+    fenetre.querySelector('tbody').innerHTML = l.map(function (x, k) {
+      if (!k || x.palier !== l[k - 1].palier) rang = k + 1; // même palier : même rang
+      return '<tr' + (x.moi ? ' class="moi"' : '') + '><td>' + (rang === 1 ? '1er' : rang + 'e') + '</td><td>' + x.filiere + (x.moi ? ' (vous)' : '') + '</td><td>' + x.temps + '</td></tr>';
+    }).join('');
+  }
+  document.addEventListener('click', function (e) { // les copies de la carte défilante ouvrent aussi la fenêtre
+    if (e.target.closest('.act-tout')) { choixFiliere = ''; complet(); document.getElementById('temps-ouvrir').click(); return; }
+    var b = e.target.closest('.temps-filtres button');
+    if (b) { choixFiliere = b.dataset.filiere; complet(); var s = fenetre.querySelector('.temps-filtres [aria-pressed="true"]'); if (s) s.focus(); }
+  });
   // Pour ménager le service : d'abord le premier palier de chaque filière, puis la suite seulement s'il y a du monde.
   function totaux(j, f) {
     var ge = PALIERS.map(function () { return 0; });

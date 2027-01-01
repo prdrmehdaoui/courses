@@ -11,7 +11,7 @@
 
   function nettoyer(c) {
     c.querySelectorAll('[id],[data-record],[aria-live]').forEach(function (e) { ['id', 'data-record', 'aria-live'].forEach(function (a) { e.removeAttribute(a); }); });
-    c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    c.querySelectorAll('a,button').forEach(function (a) { a.tabIndex = -1; });
   }
   function tourComplet() { return copies.length ? copies[0].offsetLeft - cartes[0].offsetLeft : 0; }
   function copier() { // assez de copies pour remplir toute la largeur, même sur un grand écran
