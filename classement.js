@@ -1,8 +1,8 @@
 /* Classement anonyme du jour aux QCM.
-   Pour chaque QCM et chaque jour, le service Abacus garde sept totaux : le nombre d'étudiants
+   Pour chaque QCM et chaque jour, le service Abacus garde sept totaux : le nombre d'étudiant(e)s
    dont la meilleure note du jour atteint 0 (participants), 10, 12, 14, 16, 18 et 20.
-   Ces totaux ne font qu'augmenter : si un étudiant progresse de 12 à 16, on ajoute 1 aux seuils 14 et 16.
-   Rang = nombre d'étudiants au-dessus + 1. Aucun nom n'est demandé ni transmis. */
+   Ces totaux ne font qu'augmenter : si un(e) étudiant(e) progresse de 12 à 16, on ajoute 1 aux seuils 14 et 16.
+   Rang = nombre d'étudiant(e)s au-dessus + 1. Aucun nom n'est demandé ni transmis. */
 (function () {
   'use strict';
   var SEUILS = [0, 10, 12, 14, 16, 18, 20];
@@ -30,21 +30,21 @@
   }
   var nb = function (n) { return n.toLocaleString('fr-FR'); };
   var pl = function (n, mot) { return nb(n) + ' ' + mot + (n > 1 ? 's' : ''); };
-  var rangTexte = function (n) { return n === 1 ? '1er' : nb(n) + 'e'; };
+  var rangTexte = function (n) { return n === 1 ? '1re' : nb(n) + 'e'; };
 
   /* ---------- Accueil : meilleure note du jour de chaque QCM ---------- */
   var records = document.querySelectorAll('[data-record]');
   function record(a) {
     var qcm = a.dataset.record, note = a.querySelector('.records-note'), txt = a.querySelector('small'), j = jour(0);
     requete('get', qcm, j, 0).then(function (p) {
-      if (!p) { txt.textContent = 'Aucun QCM validé pour le moment aujourd’hui. Soyez le premier !'; return; }
+      if (!p) { txt.textContent = 'Aucun QCM validé pour le moment aujourd’hui. La première place est à prendre !'; return; }
       var i = SEUILS.length - 1;
       return (function descendre() {
         if (i === 0) return 0;
         return requete('get', qcm, j, SEUILS[i]).then(function (n) { if (n) return SEUILS[i]; i--; return descendre(); });
       })().then(function (m) {
         note.textContent = m ? m + '/20' : '🎯';
-        txt.textContent = (m ? 'Meilleure note du jour · ' : 'La première place est à prendre · ') + pl(p, 'participant');
+        txt.textContent = (m ? 'Meilleure note du jour · ' : 'La première place est à prendre · ') + pl(p, 'participant(e)');
       });
     }).catch(function (e) { txt.textContent = 'Entraînez-vous et entrez au classement.'; console.warn('Classement :', e); });
   }
@@ -86,19 +86,19 @@
   function normaliser(ge) { for (var i = ge.length - 2; i >= 0; i--) ge[i] = Math.max(ge[i], ge[i + 1]); return ge; }
   function afficher(ge, r) {
     var g = groupes(ge), p = ge[0], m = moi(jour(r)).note;
-    sous.textContent = p ? pl(p, 'participant') : '';
+    sous.textContent = p ? pl(p, 'participant(e)') : '';
     if (!g.length) {
-      corps.innerHTML = '<p class="cl-vide">' + (r ? 'Aucune note au classement ce jour-là.' : p ? 'La première place est à prendre : elle s’ouvre dès 10/20.' : 'Aucun QCM validé pour le moment aujourd’hui.<br><strong>Soyez le premier !</strong>') + '</p>';
+      corps.innerHTML = '<p class="cl-vide">' + (r ? 'Aucune note au classement ce jour-là.' : p ? 'La première place est à prendre : elle s’ouvre dès 10/20.' : 'Aucun QCM validé pour le moment aujourd’hui.<br><strong>La première place est à prendre !</strong>') + '</p>';
     } else {
       var max = Math.max.apply(null, g.map(function (x) { return x.n; }));
       corps.innerHTML = '<ol class="cl-liste">' + g.map(function (x, i) {
         var ici = x.note === m;
         return '<li class="' + (ici ? 'moi' : '') + '" style="--part:' + Math.round(x.n / max * 100) + '%;--i:' + i + '">' +
           '<span class="cl-rang' + (i < 3 ? ' medaille" role="img" aria-label="' + rangTexte(x.rang) + ' place' : '') + '">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : rangTexte(x.rang)) + '</span>' +
-          '<span class="cl-note">' + x.note + '/20</span><span class="cl-nb">' + pl(x.n, 'étudiant') + '</span>' + (ici ? '<span class="cl-vous">Vous</span>' : '') + '</li>';
+          '<span class="cl-note">' + x.note + '/20</span><span class="cl-nb">' + pl(x.n, 'étudiant(e)') + '</span>' + (ici ? '<span class="cl-vous">Vous</span>' : '') + '</li>';
       }).join('') + '</ol>';
     }
-    if (!r) resume.firstChild.textContent = '🏆 ' + (g.length ? 'Meilleure note du jour : ' + g[0].note + '/20 · ' + pl(p, 'participant') : 'Soyez le premier au classement du jour');
+    if (!r) resume.firstChild.textContent = '🏆 ' + (g.length ? 'Meilleure note du jour : ' + g[0].note + '/20 · ' + pl(p, 'participant(e)') : 'La première place du jour est à prendre');
   }
   function charger(r, note) {
     var j = jour(r), tour = ++dernier, garde = r ? lire('classement-passe-' + QCM + '-' + j) : null;
@@ -154,7 +154,7 @@
       if (i < 1) { place.textContent = '🏆 Vous entrez au classement dès 10/20. Encore un essai !'; return; }
       var dessus = i + 1 < ge.length ? ge[i + 1] : 0, egaux = ge[i] - dessus;
       place.innerHTML = '🏆 ' + (ge[0] < 2 ? 'Vous ouvrez le classement du jour avec ' + note + '/20 !'
-        : 'Vous êtes ' + rangTexte(dessus + 1) + (egaux > 1 ? ' ex æquo' : '') + ' sur ' + nb(ge[0]) + ' aujourd’hui' + (+m[1] < note ? ', avec votre meilleure note : ' + note + '/20' : '')) +
+        : 'Vous êtes à la ' + rangTexte(dessus + 1) + ' place' + (egaux > 1 ? ' ex æquo' : '') + ' sur ' + nb(ge[0]) + ' aujourd’hui' + (+m[1] < note ? ', avec votre meilleure note : ' + note + '/20' : '')) +
         ' <a href="#classement" style="color:inherit">Voir le classement</a>';
     }).catch(function (e) { place.remove(); indisponible(e); });
     return retour;

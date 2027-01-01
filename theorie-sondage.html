@@ -257,31 +257,39 @@
     <h3>1. Principe général</h3>
     <p>
       La consultation du site est libre : elle ne nécessite ni inscription, ni compte, ni mot
-      de passe. Le professeur ne collecte aucune information personnelle sur l'étudiant : ni nom,
+      de passe. Le professeur ne collecte aucune information personnelle sur l'étudiant(e) : ni nom,
       ni prénom, ni numéro d'étudiant, ni adresse électronique. Le site ne comporte aucun
-      formulaire. Il ne dépose lui-même aucun cookie et ne contient ni publicité ni outil de mesure
-      d'audience individuelle.
+      formulaire. Il ne dépose lui-même aucun cookie et ne contient ni publicité ni outil
+      permettant au professeur de suivre individuellement un(e) étudiant(e).
     </p>
 
     <h3>2. Totaux anonymes affichés sur le site</h3>
-    <p>Le site affiche deux informations collectives, remises à zéro chaque jour :</p>
+    <p>Le site affiche trois informations collectives, remises à zéro chaque jour :</p>
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
-      <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participants et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
+      <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participant(e)s et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
+      <li><strong>Le classement de l'activité.</strong> Il porte sur le temps passé, le nombre de participations et la plus longue activité de la journée. Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
     </ul>
     <p>
       Ces totaux sont comptés par appareil et par navigateur. Ils ne permettent ni au professeur
-      ni aux autres visiteurs de savoir qui a visité le site ou obtenu une note.
+      ni aux autres visiteurs de savoir qui a visité le site, obtenu une note ou passé du temps sur une activité.
     </p>
-
-    <h3>3. Finalité des scores et du classement</h3>
     <p>
-      Les scores et le classement sont affichés uniquement à titre de motivation et
-      d'autoévaluation. La note d'un étudiant n'est pas associée à son identité et n'est pas
-      communiquée au professeur.
+      Le temps est mesuré sur l'appareil, uniquement lorsqu'une page de module, d'atelier ou de QCM
+      est affichée à l'écran. Il s'arrête après trois minutes sans aucun geste, sauf pendant la lecture
+      d'une vidéo. Une participation correspond à un QCM validé avec au moins une réponse, à une vidéo
+      regardée jusqu'à la fin ou à un exercice d'atelier exécuté ; une même vidéo ou un même exercice
+      ne compte qu'une fois par jour.
     </p>
 
-    <h3>4. Données conservées sur l'appareil de l'étudiant</h3>
+    <h3>3. Finalité des scores et des classements</h3>
+    <p>
+      Les scores et les classements sont affichés uniquement à titre de motivation et
+      d'autoévaluation. La note et le temps d'activité d'un(e) étudiant(e) ne sont pas associés à
+      son identité et ne sont pas communiqués au professeur.
+    </p>
+
+    <h3>4. Données conservées sur l'appareil de l'étudiant(e)</h3>
     <p>
       Pour fonctionner, le site enregistre certaines informations dans le stockage local du
       navigateur (<code>localStorage</code>) :
@@ -290,6 +298,7 @@
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
       <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
+      <li>pour le classement de l'activité : le temps passé par page, les participations et les paliers atteints dans la journée, remplacés lors de l'activité d'un autre jour ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
     </ul>
     <p>
@@ -356,6 +365,7 @@
 
 <script src="script.js?v=13"></script>
 <script src="decor.js?v=5"></script>
+<script src="engagement.js?v=1"></script>
 </body>
 </html>
 
