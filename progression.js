@@ -30,10 +30,13 @@
     return { vues: vues, ok: ok, pct: Math.round(100 * ok / Math.max(OBJECTIF, vues)) };
   }
   function videosVues(m) { return lire('videos-vues', []).filter(function (v) { return v.indexOf(m + '/') === 0; }); }
+  // Un chiffre après la virgule au début, pour voir avancer un long document dès la première page
+  function pourcent(a, b) { var x = b ? 100 * a / b : 0; return x < 10 ? Math.floor(10 * x) / 10 : Math.floor(x); }
+  function texte(p) { return String(p).replace('.', ',') + ' %'; }
   function ligne(nom, detail, pct, debut) {
     return '<li><span class="pg-nom">' + nom + '<small>' + detail + '</small></span>' +
       '<span class="pg-barre" role="progressbar" aria-label="' + nom.replace(/<[^>]+>/g, '') + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span>' +
-      '<span class="pg-pct">' + (pct >= 100 ? '✅ Terminé' : debut ? pct + ' %' : 'À commencer') + '</span></li>';
+      '<span class="pg-pct">' + (pct >= 100 ? '✅ Terminé' : debut ? texte(pct) : 'À commencer') + '</span></li>';
   }
   function lignes(m) { // QCM par chapitre
     var M = MODULES[m];
@@ -63,8 +66,8 @@
   function noterPage(m, f, n, p) { modifier(m, f, n, function (e) { e.p = e.p.slice(0, p - 1) + '1' + e.p.slice(p); }); }
   function derniere(m, f, n, p) { modifier(m, f, n, function (e) { e.d = p; }); }
   function debuter(m) { if (!existe('progres-depuis-' + m)) ecrire('progres-depuis-' + m, new Date().toISOString().slice(0, 10)); }
-  function lues(m, l) { var x = { lu: 0, n: 0, ouvert: false }; l.forEach(function (d) { var e = lecture(m, d.fichier); x.n += e.n; x.lu += e.p.split('1').length - 1; if (e.d) x.ouvert = true; }); x.pct = x.n ? Math.floor(100 * x.lu / x.n) : 0; return x; }
-  window.PROGRESSION = { lire: lire, ecrire: ecrire, modules: MODULES, documents: documents, lecture: lecture, noterPage: noterPage, derniere: derniere };
+  function lues(m, l) { var x = { lu: 0, n: 0, ouvert: false }; l.forEach(function (d) { var e = lecture(m, d.fichier); x.n += e.n; x.lu += e.p.split('1').length - 1; if (e.d) x.ouvert = true; }); x.pct = pourcent(x.lu, x.n); return x; }
+  window.PROGRESSION = { lire: lire, ecrire: ecrire, modules: MODULES, documents: documents, lecture: lecture, noterPage: noterPage, pourcent: pourcent, texte: texte, derniere: derniere };
 
   /* ---------- Modules : carte de progression, vidéos vues, liens directs ---------- */
   var page = location.pathname.split('/').pop() || 'index.html', module = null;
@@ -82,7 +85,7 @@
           ['🏆', 'Sans-faute', 'Obtenir 20/20 à un QCM', max, 20], ['🧱', 'Chapitre solide', 'Maîtriser un chapitre à 80 %', Math.min(1, solides), 1],
           ['🔁', 'Persévérance', 'Corriger 10 questions ratées', Math.min(10, lire('erreurs-corrigees-' + M.qcm, 0)), 10]);
       }
-      var fini = function (types) { var x = lues(module, DOCS.filter(function (d) { return types.indexOf(d.type) >= 0; })); return x.pct; };
+      var fini = function (types) { var x = lues(module, DOCS.filter(function (d) { return types.indexOf(d.type) >= 0; })); return Math.floor(x.pct); };
       if (DOCS.some(function (d) { return d.type === 'cours'; })) l.push(['📖', 'Cours parcouru', 'Lire tout le cours (en %)', fini(['cours']), 100]);
       if (DOCS.some(function (d) { return d.type !== 'cours' && d.type !== 'resume'; })) l.push(['✍️', 'TD étudiés', 'Lire tous les documents de TD suivis (en %)', fini(['solution', 'td']), 100]);
       if (M.tp) l.push(['⌨️', 'Pilote MATLAB', M.nomTp, [1, 2, 3, 4, 5, 6].filter(function (i) { return existe('fege-atelier-' + M.tp + i + '-ok'); }).length, 6]);
@@ -102,7 +105,7 @@
       if (!l.length) return null;
       var x = lues(module, l), detail = pl(x.lu, 'page') + (x.lu > 1 ? ' lues' : ' lue') + ' sur ' + x.n + ' · ';
       detail += l.length === 1 ? '<a href="' + adresse(l[0]) + '">' + (x.ouvert ? 'Continuer' : 'Commencer') + ' la lecture</a>'
-        : l.map(function (d, i) { return '<a href="' + adresse(d) + '">' + (type[0] === 'resume' ? 'Chapitre ' + (i + 1) : 'TD ' + (i + 1)) + '</a> ' + lues(module, [d]).pct + ' %'; }).join(' · ');
+        : l.map(function (d, i) { return '<a href="' + adresse(d) + '">' + (type[0] === 'resume' ? 'Chapitre ' + (i + 1) : 'TD ' + (i + 1)) + '</a> ' + texte(lues(module, [d]).pct); }).join(' · ');
       return { pct: x.pct, html: ligne(icone + ' ' + nom, detail, x.pct, x.lu > 0) };
     };
     var remplir = function () {
@@ -113,14 +116,14 @@
         R.push({ pct: moy, html: ligne('🎯 QCM', '<a href="' + M.lien + '">Faire un QCM</a>' + (r ? ' · <a href="' + M.lien + '?revision=1">🔁 ' + (r > 1 ? 'Refaire mes ' + r + ' questions ratées' : 'Refaire ma question ratée') + '</a>' : ''), moy, q.some(function (x) { return x.vues; })) });
         if (q.some(function (x) { return x.vues; })) debuter(module);
       }
-      var total = R.length ? Math.round(R.reduce(function (a, x) { return a + x.pct; }, 0) / R.length) : 0, depuis = lire('progres-depuis-' + module, '');
-      DOCS.forEach(function (d) { var x = lues(module, [d]); d.etat.textContent = x.lu ? ' ' + (x.pct >= 100 ? '✅ lu' : x.pct + ' % lu') : ''; });
+      var total = pourcent(R.reduce(function (a, x) { return a + x.pct; }, 0), 100 * R.length), depuis = lire('progres-depuis-' + module, '');
+      DOCS.forEach(function (d) { var x = lues(module, [d]); d.etat.textContent = x.lu ? ' ' + (x.pct >= 100 ? '✅ lu' : texte(x.pct) + ' lu') : ''; });
       if (M.videos) liens.push('🎬 <a href="#videos">' + videosVues(module).length + ' / ' + M.videos + ' vidéos vues</a>');
       liens.push('🕵️ <a href="#defis">' + reussis().length + ' / ' + DEFIS.length + ' défis réussis</a>');
       if (M.atelier) liens.push('⌨️ <a href="' + M.atelier + '">Atelier MATLAB</a>');
       var jourLong = function (d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
       carte.innerHTML = '<h3>🎯 S’entraîner et progresser</h3><p class="pg-titre">' + M.nom + ' · ' + jourLong(new Date()) + '</p>' +
-        (R.length ? '<p class="pg-total"><strong>Ma progression dans ce module : ' + total + ' %</strong>' + (depuis ? '<br><small>Depuis le ' + jourLong(new Date(depuis + 'T12:00')) + '</small>' : '') + '</p><ul class="pg-liste">' + R.map(function (x) { return x.html; }).join('') + '</ul>' : '') +
+        (R.length ? '<p class="pg-total"><strong>Ma progression dans ce module : ' + texte(total) + '</strong>' + (depuis ? '<br><small>Depuis le ' + jourLong(new Date(depuis + 'T12:00')) + '</small>' : '') + '</p><ul class="pg-liste">' + R.map(function (x) { return x.html; }).join('') + '</ul>' : '') +
         (M.qcm ? '<details class="pg-plus pg-qcm"' + (ouvertQcm ? ' open' : '') + '><summary>🎯 QCM par chapitre</summary><ul class="pg-liste">' + lignes(module) + '</ul></details>' : '') + '<p>' + liens.join(' · ') + '</p>' +
         '<details class="pg-plus pg-medailles"' + (ouvert ? ' open' : '') + '><summary>🏅 Mes badges dans ce module : ' + n + ' / ' + b.length + '</summary><ul class="pg-badges">' + b.map(function (x) {
           var ok = x[3] >= x[4];

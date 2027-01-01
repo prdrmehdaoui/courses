@@ -3,7 +3,7 @@
    Une page est « lue » si elle reste affichée assez longtemps (DUREE) ; la liste des pages lues reste sur l'appareil. */
 import * as pdfjs from './pdfjs/pdf.min.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.js', import.meta.url).href;
-const DUREE = { cours: 2000, autre: 5000 }; // le cours est formé de diapositives, souvent affichées par étapes
+const DUREE = { cours: 1000, autre: 3000 }; // le cours est formé de diapositives, souvent affichées par étapes
 const P = window.PROGRESSION, $ = i => document.getElementById(i), q = new URLSearchParams(location.search);
 const m = q.get('m'), M = Object.hasOwn(P.modules, m || '') ? P.modules[m] : null, fichier = q.get('doc') || '';
 let pdf, n = 0, page = 1, zoom = 1, tache = null, minuteur = 0, tour = 0, type = 'autre';
@@ -11,9 +11,9 @@ const canvas = $('lc-canvas'), boite = $('lc-page'), message = t => { $('lc-mess
 
 function etat() { return P.lecture(m, fichier); }
 function avancement() {
-  const e = etat(), lues = [...e.p].filter(x => x === '1').length, pct = Math.round(100 * lues / n);
-  $('lc-barre').firstElementChild.style.width = pct + '%'; $('lc-barre').setAttribute('aria-valuenow', pct);
-  $('lc-lu').textContent = lues >= n ? '✅ Document terminé' : pct + ' % lu' + (e.p[page - 1] === '1' ? ' · page lue ✓' : '');
+  const e = etat(), lues = [...e.p].filter(x => x === '1').length, pct = P.pourcent(lues, n);
+  $('lc-barre').firstElementChild.style.width = (lues ? Math.max(1, pct) : 0) + '%'; $('lc-barre').setAttribute('aria-valuenow', pct);
+  $('lc-lu').textContent = lues >= n ? '✅ Document terminé' : lues + (lues > 1 ? ' pages lues' : ' page lue') + ' · ' + P.texte(pct) + (e.p[page - 1] === '1' ? ' ✓' : '');
 }
 function compter() { // la page doit rester visible pendant la durée prévue
   clearTimeout(minuteur);

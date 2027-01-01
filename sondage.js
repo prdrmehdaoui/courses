@@ -39,7 +39,7 @@
   var lire = function () { try { return JSON.parse(localStorage.getItem('sondage-td')) || {}; } catch (e) { return {}; } };
   var boite = document.createElement('div');
   boite.className = 'sd-boite'; boite.id = 'sondage';
-  boite.innerHTML = '<h4>🗳️ Quel exercice vous bloque le plus ?</h4><p>Vote anonyme, remis à zéro chaque lundi. Il aide le professeur à choisir les exercices à corriger en séance.</p>' +
+  boite.innerHTML = '<h4>🗳️ Quel est l’exercice qui vous a bloqué le plus ?</h4><p>Vote anonyme.</p>' +
     '<div class="sd-choix"><label>TD <select class="sd-td"></select></label><label>Exercice <select class="sd-ex"></select></label><button type="button">Voter</button></div><div class="sd-resultat" aria-live="polite"></div>';
   titre.nextElementSibling.after(boite);
   var sTd = boite.querySelector('.sd-td'), sEx = boite.querySelector('.sd-ex'), b = boite.querySelector('button'), res = boite.querySelector('.sd-resultat');
