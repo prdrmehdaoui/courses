@@ -5,7 +5,7 @@
   const textes = window.VIDEO_TEXTES || {};
   const choix = document.getElementById('voix-active');
   const cle = 'fege-voix-videos', cleVoix = 'fege-voix-id', cleRythme = 'fege-voix-rythme';
-  const VOIX = [['f1', 'Féminine'], ['h1', 'Masculine']];
+  const VOIX = [['f1', 'Féminine 1'], ['f2', 'Féminine 2'], ['h1', 'Masculine 1'], ['h2', 'Masculine 2']];
   const RYTHMES = { lente: 0.88, normale: 1, rapide: 1.2 };
   const dossier = new URL('voix/', document.currentScript.src).href;
   const memoire = c => { try { return localStorage.getItem(c); } catch (e) { return null; } };
