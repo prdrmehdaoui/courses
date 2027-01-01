@@ -29,7 +29,7 @@
     Object.keys(s).forEach(function (k) { if (s[k][0] === chapitre) { vues++; ok += s[k][1]; } });
     return { vues: vues, ok: ok, pct: Math.round(100 * ok / Math.max(OBJECTIF, vues)) };
   }
-  function videosVues(m) { return lire('videos-vues', []).filter(function (v) { return v.indexOf(m + '/') === 0; }); }
+  function videosVues(m) { return lire('videos-vues', []).filter(function (v) { return v.indexOf(m + '/') === 0 && v.indexOf('/td') < 0; }); } // les réponses aux difficultés (td…) ne comptent pas dans les vidéos du cours
   // Un chiffre après la virgule au début, pour voir avancer un long document dès la première page
   function pourcent(a, b) { var x = b ? 100 * a / b : 0; return x < 10 ? Math.floor(10 * x) / 10 : Math.floor(x); }
   function texte(p) { return String(p).replace('.', ',') + ' %'; }

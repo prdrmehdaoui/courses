@@ -7,6 +7,9 @@
     eco: { nom: 'Mathématiques 1 · Économie S1', page: 'mathematiques1', td: [12, 3, 6, 3] },
     ges: { nom: 'Mathématiques · Gestion S1', page: 'mathematiques-gestion', td: [9, 3, 6, 6] }
   };
+  // Exercices déjà corrigés en vidéo (rubrique « Réponses à vos difficultés ») : « TD-exercice » → nom de la vidéo
+  var TRAITES = { eco: {}, ges: { '1-1': 'td1-ex1', '3-4': 'td3-ex4', '4-6': 'td4-ex6' } };
+  function traite(m, td, ex) { return TRAITES[m] && TRAITES[m][td + '-' + ex]; }
   function requete(action, cle, essais) {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000);
     return fetch('https://abacus.jasoncameron.dev/' + action + '/prdrmehdaoui-courses/' + cle, { cache: 'no-store', signal: c.signal }).then(function (r) {
@@ -26,10 +29,10 @@
     var ex = Array.from({ length: TD[m].td[td - 1] }, function (_, i) { return i + 1; });
     return Promise.all(ex.map(function (e) { return requete('get', cle(m, td, e)); }));
   }
-  function dessiner(zone, t) {
+  function dessiner(zone, t, m, td) {
     var somme = t.reduce(function (a, b) { return a + b; }, 0), max = Math.max.apply(null, t);
     zone.innerHTML = somme ? '<p>' + somme + (somme > 1 ? ' votes' : ' vote') + ' cette semaine</p><ol class="sd-liste">' + t.map(function (n, i) { return { n: n, e: i + 1 }; }).filter(function (x) { return x.n; })
-      .sort(function (a, b) { return b.n - a.n || a.e - b.e; }).map(function (x) { return '<li style="--part:' + Math.round(100 * x.n / max) + '%"><span>Exercice ' + x.e + '</span><strong>' + x.n + '</strong></li>'; }).join('') + '</ol>'
+      .sort(function (a, b) { return b.n - a.n || a.e - b.e; }).map(function (x) { var v = traite(m, td, x.e); return '<li' + (v ? ' class="sd-traite"' : '') + ' style="--part:' + Math.round(100 * x.n / max) + '%"><span>' + (v ? '✅ ' : '') + 'Exercice ' + x.e + (v ? ' <a href="' + TD[m].page + '.html#video-' + v + '">Traité · voir la vidéo</a>' : zone.id === 'se-sondage' ? ' <em>À traiter</em>' : '') + '</span><strong>' + x.n + '</strong></li>'; }).join('') + '</ol>'
       : '<p>Aucun vote pour ce TD cette semaine.</p>';
   }
   window.SONDAGE = { td: TD, requete: requete, resultats: resultats, dessiner: dessiner };
@@ -48,11 +51,11 @@
   function montrer() {
     var td = +sTd.value;
     res.innerHTML = '<p>Chargement…</p>';
-    return resultats(m, td).then(function (t) { if (td === +sTd.value) dessiner(res, t); }).catch(function () { if (td === +sTd.value) res.innerHTML = '<p>Résultats momentanément indisponibles.</p>'; });
+    return resultats(m, td).then(function (t) { if (td === +sTd.value) dessiner(res, t, m, td); }).catch(function () { if (td === +sTd.value) res.innerHTML = '<p>Résultats momentanément indisponibles.</p>'; });
   }
   function choisir() {
     sEx.replaceChildren();
-    for (var i = 1; i <= TD[m].td[sTd.value - 1]; i++) sEx.add(new Option('Exercice ' + i, i));
+    for (var i = 1; i <= TD[m].td[sTd.value - 1]; i++) sEx.add(new Option('Exercice ' + i + (traite(m, sTd.value, i) ? ' (✅ traité)' : ''), i));
     var d = deja();
     res.innerHTML = '';
     if (d) { sEx.value = d; }

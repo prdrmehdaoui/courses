@@ -18,7 +18,7 @@
 
 <link rel="stylesheet" href="style.css?v=20270101d">
 <link rel="stylesheet" href="decor.css?v=9">
-<link rel="stylesheet" href="progression.css?v=2">
+<link rel="stylesheet" href="progression.css?v=3">
 </head>
 
 <body data-decor="gestion">
@@ -394,6 +394,28 @@
         <li><a href="./Corrige_TD4_Mathematiques.pdf">📘 Solution TD 4</a></li>
     </ul>
 
+    <h3 id="reponses">💡 Réponses à vos difficultés</h3>
+
+    <p class="videos-aide">Les exercices qui vous ont posé le plus de difficultés, corrigés en vidéo, étape par étape.</p>
+
+    <!-- Pour ajouter une réponse : voir videos/source/notions_td.py, puis copier un bloc <li> -->
+    <ul class="videos videos-reponses">
+        <li data-video="td1-ex1">
+            <video controls preload="none" playsinline poster="./videos/gestion/td1-ex1.jpg" src="./videos/gestion/td1-ex1.mp4" aria-label="TD 1, exercice 1 : domaines de définition"></video>
+            <strong>TD 1, exercice 1 : domaines de définition</strong>
+        </li>
+        <li data-video="td3-ex4">
+            <video controls preload="none" playsinline poster="./videos/gestion/td3-ex4.jpg" src="./videos/gestion/td3-ex4.mp4" aria-label="TD 3, exercice 4 : optimisation sans contrainte"></video>
+            <strong>TD 3, exercice 4 : optimisation sans contrainte</strong>
+        </li>
+        <li data-video="td4-ex6">
+            <video controls preload="none" playsinline poster="./videos/gestion/td4-ex6.jpg" src="./videos/gestion/td4-ex6.mp4" aria-label="TD 4, exercice 6 : méthode de la matrice inverse"></video>
+            <strong>TD 4, exercice 6 : méthode de la matrice inverse</strong>
+        </li>
+    </ul>
+
+    <p>Un autre exercice vous bloque ? <a href="#sondage">Votez dans la rubrique « Travaux dirigés »</a> : les prochaines réponses seront publiées ici.</p>
+
     <h3 id="qcm">🎯 QCM (examen blanc) – Gestion S1</h3>
 
     <div class="qcm">
@@ -608,14 +630,14 @@
 
 
 <script src="documents.js?v=3"></script>
-<script src="script.js?v=17"></script>
-<script src="videos/textes.js?v=3"></script>
+<script src="script.js?v=18"></script>
+<script src="videos/textes.js?v=4"></script>
 <script src="videos/lecteur.js?v=6"></script>
 <script src="decor.js?v=5"></script>
 <script src="engagement.js?v=4"></script>
 <script src="defis.js?v=2"></script>
-<script src="progression.js?v=6"></script>
-<script src="sondage.js?v=2"></script>
+<script src="progression.js?v=7"></script>
+<script src="sondage.js?v=3"></script>
 <script src="partage.js?v=1"></script>
 </body>
 </html>

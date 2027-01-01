@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "💡 Réponses à vos difficultés : TD 1 exercice 1, TD 3 exercice 4, TD 4 exercice 6 corrigés en vidéo – Mathématiques – Gestion S1",
+  "href": "./mathematiques-gestion.html#reponses"
+ },
+ {
   "title": "📝 Examen blanc – Analyse Numérique Matricielle : Gauss, Cholesky, Jacobi (PDF)",
   "href": "./Examen_blanc_ANM_IFA.pdf"
  },

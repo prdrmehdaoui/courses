@@ -1310,5 +1310,163 @@ window.VIDEO_TEXTES = {
 57.6,
 "À retenir : on fixe une tolérance et un nombre maximal d'itérations. Et à la fin, on contrôle toujours le résidu. À vous de pratiquer dans l'atelier de programmation."
 ]
+],
+"td1-ex1": [
+[
+0,
+"TD 1, exercice 1 : domaines de définition"
+],
+[
+3.0,
+"Voici la correction de l'exercice 1 du TD 1. On cherche les valeurs de x pour lesquelles f de x existe. Trois signaux imposent une condition. Un dénominateur doit être différent de zéro. Ce qui est sous une racine carrée doit être positif ou nul. Ce qui est dans un logarithme doit être strictement positif."
+],
+[
+26.65,
+"Première fonction : 3 x au carré moins 5 x plus 2. C'est un polynôme. Il n'y a ni dénominateur, ni racine, ni logarithme. On peut donc choisir n'importe quel réel : le domaine est l'ensemble des réels."
+],
+[
+43.36,
+"Deuxième fonction : il y a un dénominateur, x moins 4. Il doit être différent de zéro, donc x est différent de 4. Le numérateur, lui, ne pose aucun problème. On garde tous les réels, sauf 4."
+],
+[
+59.66,
+"Troisième fonction : racine de x moins 3. Il faut x moins 3 positif ou nul, donc x supérieur ou égal à 3. La valeur 3 est gardée, car la racine de zéro existe : elle vaut zéro. Le crochet est donc fermé en 3."
+],
+[
+79.23,
+"Quatrième fonction : racine de 5 moins 2 x. Il faut 5 moins 2 x positif ou nul, donc moins 2 x supérieur ou égal à moins 5. Attention, c'est ici que l'on se trompe souvent : on divise par moins 2, un nombre négatif, donc le sens de l'inégalité change. On obtient x inférieur ou égal à 5 sur 2."
+],
+[
+105.33,
+"Cinquième fonction : la racine est au dénominateur. La racine impose x plus 2 positif ou nul. Le dénominateur impose que x plus 2 soit différent de zéro. Les deux ensemble donnent x plus 2 strictement positif, donc x strictement supérieur à moins 2. Cette fois, moins 2 est exclu."
+],
+[
+126.93,
+"Sixième fonction : il y a deux conditions. La racine est au numérateur, et elle impose x supérieur ou égal à moins 1. Le dénominateur impose x différent de 2. On prend l'intersection : on part de moins 1, qui est gardé, et on enlève 2."
+],
+[
+146.91,
+"Septième fonction : logarithme de x moins 1. Il faut x moins 1 strictement positif, donc x strictement supérieur à 1. La valeur 1 est exclue, car le logarithme de zéro n'existe pas."
+],
+[
+161.58,
+"Huitième fonction : le dénominateur est x au carré moins 9. On le factorise : x moins 3, multiplié par x plus 3. Il s'annule pour deux valeurs, 3 et moins 3. N'oubliez pas la valeur négative ! Le domaine est l'ensemble des réels, sauf moins 3 et 3."
+],
+[
+182.78,
+"Neuvième fonction : logarithme de 4 moins x au carré. Il faut x au carré strictement inférieur à 4. Attention, cela ne donne pas seulement x inférieur à 2. Par exemple, moins 5 au carré vaut 25, c'est trop grand. Il faut x compris entre moins 2 et 2, et les deux bornes sont exclues."
+],
+[
+206.43,
+"Dixième fonction : la racine contient un quotient. Il faut ce quotient positif ou nul, et x différent de moins 2. On fait un tableau de signes. x moins 1 est négatif avant 1, puis positif. x plus 2 est négatif avant moins 2, puis positif. On divise les signes : le quotient est positif avant moins 2, négatif entre moins 2 et 1, et positif après 1."
+],
+[
+235.38,
+"On garde les zones où le quotient est positif ou nul. Moins 2 est exclu, car il annule le dénominateur. 1 est gardé, car le quotient vaut zéro et la racine de zéro existe. Le domaine est donc la réunion de deux intervalles."
+],
+[
+254.13,
+"Voici les dix réponses réunies. Arrêtez la vidéo et comparez avec votre copie."
+],
+[
+260.64,
+"À retenir : on repère les dénominateurs, les racines et les logarithmes. On écrit toutes les conditions, on les résout, puis on prend leur intersection. Et on vérifie chaque borne : est-elle gardée ou exclue ?"
+]
+],
+"td3-ex4": [
+[
+0,
+"TD 3, exercice 4 : optimisation sans contrainte"
+],
+[
+3.0,
+"Voici la correction de l'exercice 4 du TD 3. On cherche les extrema locaux d'une fonction de deux variables. La méthode a trois étapes. Un : on annule les deux dérivées partielles, pour trouver les points critiques. Deux : on calcule la matrice hessienne. Trois : on classe chaque point."
+],
+[
+24.61,
+"Première étape. On dérive par rapport à x, en considérant y comme une constante. On obtient 3 x au carré moins 3. Puis on dérive par rapport à y, en considérant x comme une constante. On obtient 3 y au carré moins 12. La constante 20 disparaît dans les deux cas."
+],
+[
+46.62,
+"On annule les deux dérivées. 3 x au carré moins 3 égale zéro donne x au carré égale 1, donc x égale 1 ou moins 1. 3 y au carré moins 12 égale zéro donne y au carré égale 4, donc y égale 2 ou moins 2. Attention à ne pas oublier les solutions négatives."
+],
+[
+70.27,
+"On combine chaque valeur de x avec chaque valeur de y. En bleu, les deux valeurs de x. En doré, les deux valeurs de y. Leurs croisements donnent quatre points critiques, et pas seulement deux. C'est un oubli fréquent."
+],
+[
+87.39,
+"Deuxième étape. On dérive encore. La dérivée de 3 x au carré moins 3 par rapport à x est 6 x. La dérivée de 3 y au carré moins 12 par rapport à y est 6 y. Les dérivées croisées sont nulles. Le déterminant de la hessienne vaut donc 36 x y."
+],
+[
+109.82,
+"Troisième étape : la règle de classement. Si le déterminant est positif, c'est un extremum. On regarde alors la dérivée seconde par rapport à x : positive, c'est un minimum ; négative, c'est un maximum. Si le déterminant est négatif, c'est un point selle, donc ni un minimum, ni un maximum."
+],
+[
+131.83,
+"Premier point : x égale 1, y égale 2. On remplace : 6 fois 1 donne 6, et 6 fois 2 donne 12. Le déterminant vaut 72, il est positif. Et 6 est positif. C'est un minimum local. Sa valeur est 2."
+],
+[
+150.18,
+"Deuxième point : x égale moins 1, y égale moins 2. On obtient moins 6 et moins 12. Le produit de deux nombres négatifs est positif : le déterminant vaut encore 72. Mais cette fois, moins 6 est négatif. C'est un maximum local. Sa valeur est 38."
+],
+[
+170.56,
+"Troisième point : x égale 1, y égale moins 2. On obtient 6 et moins 12. Le déterminant vaut moins 72. Il est négatif : c'est un point selle. On s'arrête là, il n'y a pas d'extremum."
+],
+[
+186.86,
+"Quatrième point : x égale moins 1, y égale 2. On obtient moins 6 et 12. Le déterminant vaut encore moins 72. C'est aussi un point selle."
+],
+[
+199.08,
+"En conclusion, la fonction a un minimum local au point 1, 2, et un maximum local au point moins 1, moins 2. Les deux autres points sont des points selles. Attention : ces extrema sont seulement locaux, car x au cube peut devenir aussi grand ou aussi petit que l'on veut."
+],
+[
+221.1,
+"À retenir : on annule les deux dérivées, et on combine toutes les solutions. On calcule le déterminant en chaque point. Positif, c'est un extremum. Négatif, c'est un point selle. Puis le signe de la dérivée seconde par rapport à x donne la nature : minimum ou maximum."
+]
+],
+"td4-ex6": [
+[
+0,
+"TD 4, exercice 6 : méthode de la matrice inverse"
+],
+[
+3.0,
+"Voici la correction de l'exercice 6 du TD 4. On veut résoudre un système de deux équations avec la matrice inverse. Il y a quatre étapes : écrire le système avec des matrices, vérifier que le déterminant n'est pas nul, calculer la matrice inverse, puis calculer la solution."
+],
+[
+23.79,
+"Première étape. En bleu, les coefficients de x : 1 et 2. Ils forment la première colonne. En doré, les coefficients de y : 1 et 3. Ils forment la deuxième colonne. En vert, les constantes : 5 et 12. Quand aucun nombre n'est écrit devant une inconnue, son coefficient est 1. Le système s'écrit A X égale B."
+],
+[
+49.07,
+"Deuxième étape. Une matrice carrée est inversible si et seulement si son déterminant est différent de zéro. En bleu, le produit de la diagonale : 1 fois 3. En rouge, le produit de l'autre diagonale : 1 fois 2. 3 moins 2 égale 1. Ce n'est pas zéro, donc la matrice est inversible, et le système a une solution unique."
+],
+[
+74.76,
+"Troisième étape : l'inverse. Pour une matrice d'ordre 2, il y a une formule simple. Un : on échange les deux nombres de la diagonale, en bleu. Deux : on change le signe des deux autres, en rouge, mais on ne les échange pas. Trois : on divise tout par le déterminant."
+],
+[
+97.19,
+"On applique la formule. 1 et 3 sont échangés. Les deux autres deviennent moins 1 et moins 2. Le déterminant vaut 1, donc la division ne change rien. On peut vérifier : A multipliée par son inverse donne bien la matrice identité."
+],
+[
+115.53,
+"Pourquoi cela donne-t-il la solution ? On part de A X égale B. On multiplie les deux côtés, à gauche, par l'inverse de A. L'inverse de A multipliée par A donne l'identité, et il reste X. Attention à l'ordre : l'inverse se place à gauche de B, car le produit de matrices n'est pas commutatif."
+],
+[
+139.18,
+"Quatrième étape : le calcul. Première ligne : 3 fois 5, moins 1 fois 12, c'est-à-dire 15 moins 12, égale 3. Deuxième ligne : moins 2 fois 5, plus 1 fois 12, c'est-à-dire moins 10 plus 12, égale 2. Donc x égale 3, et y égale 2."
+],
+[
+159.56,
+"On vérifie dans les deux équations. 3 plus 2 égale 5 : c'est juste. 2 fois 3, plus 3 fois 2, égale 12 : c'est juste aussi. Sur le graphique, chaque équation est une droite, et la solution est leur point de croisement."
+],
+[
+178.31,
+"À retenir : on écrit A X égale B. On vérifie que le déterminant est différent de zéro. On calcule l'inverse, puis on la multiplie par B, dans cet ordre. Et on contrôle toujours la solution dans chaque équation."
+]
 ]
 };

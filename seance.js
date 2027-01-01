@@ -49,7 +49,7 @@
   function sondage() {
     var m = module(), td = +$('se-td').value, z = $('se-sondage');
     z.innerHTML = '<p>Chargement…</p>';
-    S.resultats(m, td).then(function (t) { if (m === module() && td === +$('se-td').value) S.dessiner(z, t); }).catch(function () { z.innerHTML = '<p>Sondage momentanément indisponible.</p>'; });
+    S.resultats(m, td).then(function (t) { if (m === module() && td === +$('se-td').value) S.dessiner(z, t, m, td); }).catch(function () { z.innerHTML = '<p>Sondage momentanément indisponible.</p>'; });
   }
   $('se-module').onchange = function () { $('se-question').classList.remove('vu'); chapitres(); question(); classement(); tds(); sondage(); };
   $('se-chapitre').onchange = $('se-suivante').onclick;

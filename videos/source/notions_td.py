@@ -1,0 +1,229 @@
+"""Réponses aux difficultés : corrigés animés d'exercices de TD (rubrique « Réponses à vos difficultés »)."""
+from notions import *
+import notions
+from notions import _fp
+RG, VT, BL, OC = ROUGE, VERT, BLEU, OCRE
+def titre(g, s, y=590): g.t(640, y, s, 24, NAVY, GRAS, ha="center")
+
+# ---------------------------------------------------------------- TD 1, exercice 1
+def droite_num(g, p, y, pts, seg, xl=(-5, 7)):
+    """pts : (x, étiquette, fermé) ; seg : intervalles gardés (None = infini)."""
+    X0, X1 = 100, 1180; f = lambda v: X0 + (v - xl[0]) / (xl[1] - xl[0]) * (X1 - X0)
+    a = part(p, 0, .15); e = part(p, .1, .9)
+    if a <= 0: return
+    g.bg.plot([X0, X1], [y, y], c=RG, lw=3, alpha=.55 * a, ls=(0, (2, 2)))
+    g.bg.annotate("", (X1 + 30, y), (X1 - 2, y), arrowprops=dict(arrowstyle="-|>", color=GRIS, lw=2, mutation_scale=20, alpha=a))
+    for u, v in seg:
+        u, v = X0 if u is None else f(u), X1 if v is None else f(v)
+        if e > 0: g.bg.plot([u, u + (v - u) * e], [y, y], c=VT, lw=11, solid_capstyle="butt")
+    for v, l, ok in pts:
+        g.bg.plot([f(v)], [y], "o", ms=15, mfc=VT if ok else "white", mec=VT if ok else RG, mew=3.5, alpha=a, zorder=6); g.t(f(v), y - 38, l, 21, VT if ok else RG, GRAS, a, ha="center")
+class Dom:
+    """Une fonction : la règle utilisée (couleur), le calcul, puis l'ensemble sur la droite numérique."""
+    def __init__(s, n, f, regle, c, calc, res, pts, seg, xl=(-5, 7), note=""): s.__dict__.update(locals())
+    def cle(s, p): return round(p * 40)
+    def __call__(s, g, p):
+        g.cadre(50, 320, 500, 300, s.c); g.t(75, 588, f"Fonction {s.n}", 18, "#5c6f82", GRAS); g.t(300, 490, s.f, 34, NAVY, ha="center")
+        a = part(p, .05, .18); g.cadre(75, 342, 450, 62, s.c, a, "#fffaf0"); g.t(300, 373, s.regle, 19, s.c, GRAS, a, ha="center")
+        n = len(s.calc); h = 205 / max(n, 1)
+        for i, l in enumerate(s.calc): g.t(600, 612 - h * (i + .5), l, 26, a=part(p, .2 + .36 * i / n, .28 + .36 * i / n))
+        b = part(p, .84, .95); w = larg(g, s.res, 28); g.cadre(590, 328, w + 40, 68, VT, b); g.t(610, 362, s.res, 28, VT, a=b)
+        g.cadre(50, 128, 1180, 172, "#dfe7ef"); droite_num(g, part(p, .58, .85), 222, s.pts, s.seg, s.xl)
+        a = part(p, .6, .7); g.bg.plot([820, 850], [284, 284], c=VT, lw=8, alpha=a); g.t(860, 284, "gardé", 14, VT, GRAS, a); g.bg.plot([960, 990], [284, 284], c=RG, lw=3, ls=(0, (2, 2)), alpha=a); g.t(1000, 284, "exclu", 14, RG, GRAS, a)
+def d_regles(g, p):
+    titre(g, "Trois signaux à repérer dans la formule")
+    for i, (e, c, n, co) in enumerate(((r"$\dfrac{\cdots}{g(x)}$", r"$g(x)\neq 0$", "un dénominateur", RG), (r"$\sqrt{g(x)}$", r"$g(x)\geq 0$", "une racine carrée", OC), (r"$\ln(g(x))$", r"$g(x)>0$", "un logarithme", BL))):
+        a = part(p, .28 * i, .28 * i + .2); x = 60 + 395 * i
+        g.cadre(x, 180, 370, 350, co, a); g.t(x + 185, 490, n, 20, co, GRAS, a, ha="center"); g.t(x + 185, 390, e, 36, NAVY, a=a, ha="center"); g.t(x + 185, 255, c, 32, co, GRAS, a=a, ha="center")
+    g.t(640, 150, "Aucun de ces signaux : le domaine est $\\mathbb{R}$.", 20, VT, a=part(p, .85, 1), ha="center")
+def d_signe(g, p):
+    titre(g, r"Fonction 10 :  $s(x)=\sqrt{\dfrac{x-1}{x+2}}$", 575); x0, x1 = 120, 1160; g.cadre(x0, 190, x1 - x0, 320, NAVY)
+    for y in (430, 350, 270): g.bg.plot([x0, x1], [y, y], c=NAVY, lw=1.3)
+    g.bg.plot([330, 330], [190, 510], c=NAVY, lw=1.3); xs = (370, 620, 870, 1120)
+    for y, l in ((470, "$x$"), (390, "$x-1$"), (310, "$x+2$"), (230, "quotient")): g.t(225, y, l, 22, NAVY, GRAS if l == "quotient" else TXT, ha="center")
+    for x, l in zip(xs, (r"$-\infty$", "$-2$", "$1$", r"$+\infty$")): g.t(x, 470, l, 22, ha="center")
+    S = (("-", "-", "+"), ("-", "+", "+"), ("+", "-", "+"))
+    for r, (y, l) in enumerate(zip((390, 310, 230), S)):
+        for j, z in enumerate(l): g.t((xs[j] + xs[j + 1]) / 2, y, f"${z}$", 28, VT if z == "+" else RG, GRAS, part(p, .1 + .2 * r + .04 * j + (.15 if r == 2 else 0), .2 + .2 * r + .04 * j + (.15 if r == 2 else 0)), ha="center")
+    g.t(xs[2], 390, "$0$", 22, a=part(p, .15, .25), ha="center"); g.t(xs[1], 310, "$0$", 22, a=part(p, .35, .45), ha="center"); a = part(p, .7, .8); g.t(xs[2], 230, "$0$", 22, VT, a=a, ha="center")
+    if a:
+        for d in (-4, 4): g.bg.plot([xs[1] + d] * 2, [192, 268], c=RG, lw=3, alpha=a)
+    g.t(640, 150, "On garde les colonnes où le quotient est positif ou nul.", 20, VT, a=part(p, .85, 1), ha="center")
+class Bilan:
+    def __init__(s, l): s.l = l
+    def cle(s, p): return cle(len(s.l), p)
+    def __call__(s, g, p):
+        g.t(640, 618, "Les dix domaines de définition", 22, NAVY, GRAS, ha="center")
+        for i, (f, d, c) in enumerate(s.l):
+            x, y = 45 + 605 * (i // 5), 516 - 97 * (i % 5); a = round(part(p, *moment(i, len(s.l))), 1); g.cadre(x, y, 585, 84, c, a); g.t(x + 20, y + 42, f"{i+1}.", 17, c, GRAS, a); g.t(x + 60, y + 42, f, 20, NAVY, a=a); g.t(x + 570, y + 42, d, 20, VT, a=a, ha="right")
+PL, MI = r"{+\infty}", r"{-\infty}"
+REG = {"d": ("Dénominateur : non nul", RG), "r": ("Racine : positif ou nul", OC), "l": ("Logarithme : strictement positif", BL)}
+TD1 = ("td1-ex1", "TD 1, exercice 1 : domaines de définition", [
+ ("On cherche les valeurs de $x$ pour lesquelles $f(x)$ existe. Trois signaux imposent une condition.", d_regles,
+  "Voici la correction de l'exercice 1 du TD 1. On cherche les valeurs de x pour lesquelles f de x existe. Trois signaux imposent une condition. Un dénominateur doit être différent de zéro. Ce qui est sous une racine carrée doit être positif ou nul. Ce qui est dans un logarithme doit être strictement positif."),
+ ("Un polynôme se calcule pour tout réel $x$ : il n’y a aucune condition.",
+  Dom(1, "$f(x)=3x^2-5x+2$", "Polynôme : aucune condition", VT, ["Pas de dénominateur,", "pas de racine,", "pas de logarithme."], r"$D_f=\mathbb{R}$", [], [(None, None)]),
+  "Première fonction : 3 x au carré moins 5 x plus 2. C'est un polynôme. Il n'y a ni dénominateur, ni racine, ni logarithme. On peut donc choisir n'importe quel réel : le domaine est l'ensemble des réels."),
+ ("Un dénominateur ne doit jamais être nul : on exclut la valeur qui l’annule.",
+  Dom(2, r"$g(x)=\dfrac{2x+1}{x-4}$", *REG["d"], [r"$x-4\neq 0$", r"$x\neq 4$"], rf"$D_g=]{MI},\,4[\;\cup\;]4,\,{PL}[$", [(4, "4", 0)], [(None, 4), (4, None)]),
+  "Deuxième fonction : il y a un dénominateur, x moins 4. Il doit être différent de zéro, donc x est différent de 4. Le numérateur, lui, ne pose aucun problème. On garde tous les réels, sauf 4."),
+ ("Sous une racine carrée, il faut un nombre positif ou nul. Ici, la borne $3$ est gardée.",
+  Dom(3, r"$h(x)=\sqrt{x-3}$", *REG["r"], [r"$x-3\geq 0$", r"$x\geq 3$"], rf"$D_h=[3,\,{PL}[$", [(3, "3", 1)], [(3, None)]),
+  "Troisième fonction : racine de x moins 3. Il faut x moins 3 positif ou nul, donc x supérieur ou égal à 3. La valeur 3 est gardée, car la racine de zéro existe : elle vaut zéro. Le crochet est donc fermé en 3."),
+ ("Attention : on divise par un nombre négatif, donc le sens de l’inégalité change.",
+  Dom(4, r"$u(x)=\sqrt{5-2x}$", *REG["r"], [r"$5-2x\geq 0$", r"$-2x\geq{-5}$", r"$x\leq \frac{5}{2}$"], rf"$D_u=]{MI},\,\frac{{5}}{{2}}]$", [(2.5, "5/2", 1)], [(None, 2.5)]),
+  "Quatrième fonction : racine de 5 moins 2 x. Il faut 5 moins 2 x positif ou nul, donc moins 2 x supérieur ou égal à moins 5. Attention, c'est ici que l'on se trompe souvent : on divise par moins 2, un nombre négatif, donc le sens de l'inégalité change. On obtient x inférieur ou égal à 5 sur 2."),
+ ("La racine est au dénominateur : les deux conditions ensemble donnent strictement positif.",
+  Dom(5, r"$v(x)=\dfrac{1}{\sqrt{x+2}}$", "Racine au dénominateur", RG, [r"$x+2\geq 0$  et  $x+2\neq 0$", r"$x+2>0$", r"$x>-2$"], rf"$D_v=]{{-2}},\,{PL}[$", [(-2, "−2", 0)], [(-2, None)]),
+  "Cinquième fonction : la racine est au dénominateur. La racine impose x plus 2 positif ou nul. Le dénominateur impose que x plus 2 soit différent de zéro. Les deux ensemble donnent x plus 2 strictement positif, donc x strictement supérieur à moins 2. Cette fois, moins 2 est exclu."),
+ ("Deux conditions à la fois : on les écrit toutes les deux, puis on prend l’intersection.",
+  Dom(6, r"$w(x)=\dfrac{\sqrt{x+1}}{x-2}$", "Racine et dénominateur", OC, [r"Racine :  $x+1\geq 0$,  donc  $x\geq{-1}$", r"Dénominateur :  $x-2\neq 0$,  donc  $x\neq 2$"], rf"$D_w=[{{-1}},\,2[\;\cup\;]2,\,{PL}[$", [(-1, "−1", 1), (2, "2", 0)], [(-1, 2), (2, None)]),
+  "Sixième fonction : il y a deux conditions. La racine est au numérateur, et elle impose x supérieur ou égal à moins 1. Le dénominateur impose x différent de 2. On prend l'intersection : on part de moins 1, qui est gardé, et on enlève 2."),
+ ("Dans un logarithme, il faut un nombre strictement positif : la borne $1$ est exclue.",
+  Dom(7, r"$p(x)=\ln(x-1)$", *REG["l"], [r"$x-1>0$", r"$x>1$"], rf"$D_p=]1,\,{PL}[$", [(1, "1", 0)], [(1, None)]),
+  "Septième fonction : logarithme de x moins 1. Il faut x moins 1 strictement positif, donc x strictement supérieur à 1. La valeur 1 est exclue, car le logarithme de zéro n'existe pas."),
+ ("On cherche les valeurs qui annulent $x^2-9$ : il y en a deux, $-3$ et $3$.",
+  Dom(8, r"$q(x)=\dfrac{1}{x^2-9}$", *REG["d"], [r"$x^2-9=(x-3)(x+3)$", r"$(x-3)(x+3)\neq 0$", r"$x\neq 3$   et   $x\neq{-3}$"], r"$D_q=\mathbb{R}\setminus\{-3,\,3\}$", [(-3, "−3", 0), (3, "3", 0)], [(None, -3), (-3, 3), (3, None)]),
+  "Huitième fonction : le dénominateur est x au carré moins 9. On le factorise : x moins 3, multiplié par x plus 3. Il s'annule pour deux valeurs, 3 et moins 3. N'oubliez pas la valeur négative ! Le domaine est l'ensemble des réels, sauf moins 3 et 3."),
+ ("On résout $x^2<4$ : la solution est un intervalle entre deux valeurs, et non $x<2$ seulement.",
+  Dom(9, r"$r(x)=\ln(4-x^2)$", *REG["l"], [r"$4-x^2>0$", r"$x^2<4$", r"$-2<x<2$"], r"$D_r=]{-2},\,2[$", [(-2, "−2", 0), (2, "2", 0)], [(-2, 2)]),
+  "Neuvième fonction : logarithme de 4 moins x au carré. Il faut x au carré strictement inférieur à 4. Attention, cela ne donne pas seulement x inférieur à 2. Par exemple, moins 5 au carré vaut 25, c'est trop grand. Il faut x compris entre moins 2 et 2, et les deux bornes sont exclues."),
+ ("Une racine qui contient un quotient : on étudie le signe du quotient avec un tableau.", d_signe,
+  "Dixième fonction : la racine contient un quotient. Il faut ce quotient positif ou nul, et x différent de moins 2. On fait un tableau de signes. x moins 1 est négatif avant 1, puis positif. x plus 2 est négatif avant moins 2, puis positif. On divise les signes : le quotient est positif avant moins 2, négatif entre moins 2 et 1, et positif après 1."),
+ ("On garde les zones positives : $-2$ est exclu, $1$ est gardé.",
+  Dom(10, r"$s(x)=\sqrt{\dfrac{x-1}{x+2}}$", "Racine et dénominateur", OC, [r"$\dfrac{x-1}{x+2}\geq 0$   et   $x\neq{-2}$", r"$x<-2$   ou   $x\geq 1$"], rf"$D_s=]{MI},\,{{-2}}[\;\cup\;[1,\,{PL}[$", [(-2, "−2", 0), (1, "1", 1)], [(None, -2), (1, None)]),
+  "On garde les zones où le quotient est positif ou nul. Moins 2 est exclu, car il annule le dénominateur. 1 est gardé, car le quotient vaut zéro et la racine de zéro existe. Le domaine est donc la réunion de deux intervalles."),
+ ("Les dix réponses : en rouge les dénominateurs, en doré les racines, en bleu les logarithmes.",
+  Bilan([("$3x^2-5x+2$", r"$\mathbb{R}$", VT), (r"$\dfrac{2x+1}{x-4}$", r"$\mathbb{R}\setminus\{4\}$", RG), (r"$\sqrt{x-3}$", rf"$[3,\,{PL}[$", OC), (r"$\sqrt{5-2x}$", rf"$]{MI},\,\frac{{5}}{{2}}]$", OC), (r"$\dfrac{1}{\sqrt{x+2}}$", rf"$]{{-2}},\,{PL}[$", RG),
+         (r"$\dfrac{\sqrt{x+1}}{x-2}$", rf"$[{{-1}},\,2[\,\cup\,]2,\,{PL}[$", OC), (r"$\ln(x-1)$", rf"$]1,\,{PL}[$", BL), (r"$\dfrac{1}{x^2-9}$", r"$\mathbb{R}\setminus\{-3,\,3\}$", RG), (r"$\ln(4-x^2)$", "$]{-2},\\,2[$", BL), (r"$\sqrt{\dfrac{x-1}{x+2}}$", rf"$]{MI},\,{{-2}}[\,\cup\,[1,\,{PL}[$", OC)]),
+  "Voici les dix réponses réunies. Arrêtez la vidéo et comparez avec votre copie."),
+ ("À retenir : repérer les signaux, écrire les conditions, les résoudre, puis prendre l’intersection.",
+  R("1.  Repérer : dénominateur, racine, logarithme.", "2.  Écrire toutes les conditions.", "3.  Les résoudre, puis prendre l’intersection.", "~Crochet fermé : la borne est gardée.  Crochet ouvert : elle est exclue.", t=25),
+  "À retenir : on repère les dénominateurs, les racines et les logarithmes. On écrit toutes les conditions, on les résout, puis on prend leur intersection. Et on vérifie chaque borne : est-elle gardée ou exclue ?")])
+
+# ---------------------------------------------------------------- TD 3, exercice 4
+FE = lambda x, y: x**3 + y**3 - 3 * x - 12 * y + 20
+PC = {(1, 2): ("minimum", VT), (-1, -2): ("maximum", RG), (1, -2): ("selle", OC), (-1, 2): ("selle", OC)}
+def plan4(montre, classe=(), fond=False):
+    def d(g, p):
+        g.graphe((-3, 3.2), (-3.8, 3.9), xt=(-2, -1, 1, 2), yt=(-3, -2, -1, 1, 2, 3))
+        if fond:
+            x, y = np.meshgrid(np.linspace(-2.7, 2.7, 200), np.linspace(-3.5, 3.5, 200)); g.ax.contour(x, y, FE(x, y), levels=[3, 6, 10, 15, 20, 25, 30, 34, 37], cmap="viridis", linewidths=1.6, alpha=.65)
+        a = part(p, 0, .3) if montre == "droites" else .5
+        if montre:
+            for v in (1, -1): g.ax.plot([v, v], [-3.6, 3.6], "--", c=BL, lw=2.5, alpha=a)
+            b = part(p, .3, .6) if montre == "droites" else .5
+            for v in (2, -2): g.ax.plot([-2.8, 2.8], [v, v], "--", c=OC, lw=2.5, alpha=b)
+        for i, (k, (n, c)) in enumerate(PC.items()):
+            a = part(p, .6 + .08 * i, .68 + .08 * i) if montre == "droites" else 1; f = k in classe; g.pt(*k, c if f else NAVY, a=a, r=16)
+            g.lab(k[0] + (.18 if k[0] > 0 else -.18), k[1] + (.48 if k[1] > 0 else -.5), n if f else f"$({k[0]}\\,;\\,{{{k[1]}}})$", c if f else NAVY, 17, a, "left" if k[0] > 0 else "right", True)
+    return d
+class Pt4:
+    """Classement d'un point critique : valeurs remplacées dans la hessienne."""
+    def __init__(s, k, a, b, det, test, concl, val, c, deja): s.k, s.a, s.b, s.det, s.test, s.concl, s.val, s.c, s.deja = k, a, b, det, test, concl, val, c, deja
+    def __call__(s, g, p):
+        plan4(None, s.deja + ((s.k,) if p > .7 else ()), True)(g, p); g.pt(*s.k, s.c, False, r=26); g.t(X, 590, f"Le point $({s.k[0]}\\,;\\,{{{s.k[1]}}})$", 23, NAVY, GRAS)
+        en_ligne(g, X, 510, (f"$H_f=$", M((s.a, "0"), ("0", s.b), c={(0, 0): BL, (1, 1): OC})), 25, ENCRE, part(p, 0, .15), False)
+        g.t(X, 425, s.det, 23, a=part(p, .2, .35)); g.t(X, 365, s.test, 23, a=part(p, .4, .55)); a = part(p, .62, .75); g.cadre(X, 268, 490, 66, s.c, a); g.t(X + 245, 301, s.concl, 22, s.c, GRAS, a, ha="center"); g.t(X, 200, s.val, 21, a=part(p, .78, .9))
+HX = M(("f_{xx}", "f_{xy}"), ("f_{yx}", "f_{yy}"), c={(0, 0): BL, (1, 1): OC})
+TD3 = ("td3-ex4", "TD 3, exercice 4 : optimisation sans contrainte", [
+ ("On cherche les extrema locaux de $f(x,y)=x^3+y^3-3x-12y+20$, en trois étapes.",
+  T("La méthode, en trois étapes", "$f(x,y)=x^3+y^3-3x-12y+20$", "1.  Annuler les deux dérivées partielles : points critiques", "2.  Calculer la matrice hessienne", "3.  Classer chaque point avec le déterminant", t=26),
+  "Voici la correction de l'exercice 4 du TD 3. On cherche les extrema locaux d'une fonction de deux variables. La méthode a trois étapes. Un : on annule les deux dérivées partielles, pour trouver les points critiques. Deux : on calcule la matrice hessienne. Trois : on classe chaque point."),
+ ("Pour dériver par rapport à $x$, on considère $y$ comme une constante, et inversement.",
+  T("Étape 1 : les dérivées partielles", ("$f_x(x,y)=$", "$3x^2-3$"), "~$y^3$ et $-12y$ sont des constantes : leur dérivée est nulle", ("$f_y(x,y)=$", "$3y^2-12$"), "~$x^3$ et $-3x$ sont des constantes : leur dérivée est nulle", t=30),
+  "Première étape. On dérive par rapport à x, en considérant y comme une constante. On obtient 3 x au carré moins 3. Puis on dérive par rapport à y, en considérant x comme une constante. On obtient 3 y au carré moins 12. La constante 20 disparaît dans les deux cas."),
+ ("On annule les deux dérivées. Chaque équation ne contient qu’une seule inconnue.",
+  T("Les points critiques", r"$3x^2-3=0\;\;\Leftrightarrow\;\;x^2=1\;\;\Leftrightarrow\;\;x=1$  ou  $x=-1$", r"$3y^2-12=0\;\;\Leftrightarrow\;\;y^2=4\;\;\Leftrightarrow\;\;y=2$  ou  $y=-2$", "~on n’oublie pas les solutions négatives", t=28),
+  "On annule les deux dérivées. 3 x au carré moins 3 égale zéro donne x au carré égale 1, donc x égale 1 ou moins 1. 3 y au carré moins 12 égale zéro donne y au carré égale 4, donc y égale 2 ou moins 2. Attention à ne pas oublier les solutions négatives."),
+ ("Deux valeurs de $x$ et deux valeurs de $y$ : on les combine, et on obtient quatre points.",
+  GT(plan4("droites"), "Quatre points critiques", "en bleu :  $x=1$  et  $x=-1$", "en doré :  $y=2$  et  $y=-2$", "!$(1\\,;\\,2)$     $(1\\,;\\,{-2})$", "!$(-1\\,;\\,2)$     $(-1\\,;\\,{-2})$", t=22),
+  "On combine chaque valeur de x avec chaque valeur de y. En bleu, les deux valeurs de x. En doré, les deux valeurs de y. Leurs croisements donnent quatre points critiques, et pas seulement deux. C'est un oubli fréquent."),
+ ("On dérive une deuxième fois, et on range les quatre résultats dans la matrice hessienne.",
+  T("Étape 2 : la matrice hessienne", "$f_{xx}=6x$          $f_{yy}=6y$          $f_{xy}=f_{yx}=0$", ("$H_f(x,y)=$", HX, "$=$", M(("6x", "0"), ("0", "6y"), c={(0, 0): BL, (1, 1): OC})), r"!$\det H_f(x,y)=6x\times 6y-0\times 0=36xy$", t=28),
+  "Deuxième étape. On dérive encore. La dérivée de 3 x au carré moins 3 par rapport à x est 6 x. La dérivée de 3 y au carré moins 12 par rapport à y est 6 y. Les dérivées croisées sont nulles. Le déterminant de la hessienne vaut donc 36 x y."),
+ ("Le signe du déterminant décide. S’il est positif, on regarde ensuite le signe de $f_{xx}$.",
+  T("Étape 3 : la règle de classement", r"$\det H_f>0$   et   $f_{xx}>0$  :   minimum local", r"$\det H_f>0$   et   $f_{xx}<0$  :   maximum local", r"$\det H_f<0$  :   point selle, pas d’extremum", r"~$\det H_f=0$  :   on ne peut pas conclure", t=28),
+  "Troisième étape : la règle de classement. Si le déterminant est positif, c'est un extremum. On regarde alors la dérivée seconde par rapport à x : positive, c'est un minimum ; négative, c'est un maximum. Si le déterminant est négatif, c'est un point selle, donc ni un minimum, ni un maximum."),
+ ("En $(1\\,;\\,2)$ : déterminant positif et $f_{xx}$ positive. C’est un minimum local.",
+  Pt4((1, 2), "6", "12", r"$\det H_f=6\times 12=72>0$", "$f_{xx}=6>0$", "minimum local", "$f(1,2)=1+8-3-24+20=2$", VT, ()),
+  "Premier point : x égale 1, y égale 2. On remplace : 6 fois 1 donne 6, et 6 fois 2 donne 12. Le déterminant vaut 72, il est positif. Et 6 est positif. C'est un minimum local. Sa valeur est 2."),
+ ("En $(-1\\,;\\,{-2})$ : déterminant positif et $f_{xx}$ négative. C’est un maximum local.",
+  Pt4((-1, -2), "-6", "-12", r"$\det H_f=(-6)\times(-12)=72>0$", "$f_{xx}=-6<0$", "maximum local", "$f(-1,{-2})=-1-8+3+24+20=38$", RG, ((1, 2),)),
+  "Deuxième point : x égale moins 1, y égale moins 2. On obtient moins 6 et moins 12. Le produit de deux nombres négatifs est positif : le déterminant vaut encore 72. Mais cette fois, moins 6 est négatif. C'est un maximum local. Sa valeur est 38."),
+ ("En $(1\\,;\\,{-2})$ : déterminant négatif. C’est un point selle.",
+  Pt4((1, -2), "6", "-12", r"$\det H_f=6\times(-12)=-72<0$", "inutile de regarder $f_{xx}$", "point selle", "ni minimum, ni maximum", OC, ((1, 2), (-1, -2))),
+  "Troisième point : x égale 1, y égale moins 2. On obtient 6 et moins 12. Le déterminant vaut moins 72. Il est négatif : c'est un point selle. On s'arrête là, il n'y a pas d'extremum."),
+ ("En $(-1\\,;\\,2)$ : même conclusion, le déterminant est négatif.",
+  Pt4((-1, 2), "-6", "12", r"$\det H_f=(-6)\times 12=-72<0$", "inutile de regarder $f_{xx}$", "point selle", "ni minimum, ni maximum", OC, ((1, 2), (-1, -2), (1, -2))),
+  "Quatrième point : x égale moins 1, y égale 2. On obtient moins 6 et 12. Le déterminant vaut encore moins 72. C'est aussi un point selle."),
+ ("Conclusion : un minimum local, un maximum local et deux points selles.",
+  GT(plan4(None, tuple(PC), True), "Conclusion de l’exercice", "$(1\\,;\\,2)$ : minimum local,  $f=2$", "$(-1\\,;\\,{-2})$ : maximum local,  $f=38$", "$(1\\,;\\,{-2})$  et  $(-1\\,;\\,2)$ : points selles", "~ces extrema sont locaux, pas globaux :", "~$f$ prend des valeurs aussi grandes", "~ou aussi petites que l’on veut", t=21),
+  "En conclusion, la fonction a un minimum local au point 1, 2, et un maximum local au point moins 1, moins 2. Les deux autres points sont des points selles. Attention : ces extrema sont seulement locaux, car x au cube peut devenir aussi grand ou aussi petit que l'on veut."),
+ ("À retenir : dériver, annuler, combiner toutes les solutions, puis classer chaque point.",
+  R("1.  $f_x=0$ et $f_y=0$ : tous les points critiques.", r"2.  Hessienne, puis $\det H_f$ en chaque point.", r"3.  $\det H_f>0$ : extremum.   $\det H_f<0$ : point selle.", "4.  Le signe de $f_{xx}$ : minimum ou maximum.", t=25),
+  "À retenir : on annule les deux dérivées, et on combine toutes les solutions. On calcule le déterminant en chaque point. Positif, c'est un extremum. Négatif, c'est un point selle. Puis le signe de la dérivée seconde par rapport à x donne la nature : minimum ou maximum.")])
+
+# ---------------------------------------------------------------- TD 4, exercice 6
+CA_ = {(0, 0): BL, (1, 0): BL, (0, 1): OC, (1, 1): OC}
+MA = M("11", "23", c=CA_); MX = M(("x",), ("y",), c={(0, 0): BL, (1, 0): OC}); MB = M(("5",), ("12",), c={(0, 0): VT, (1, 0): VT})
+MI_ = M(("3", "-1"), ("-2", "1"))
+def s_ecrire(g, p):
+    titre(g, "Étape 1 : du système à la matrice")
+    for i, its in enumerate((((BL, "$1$"), (ENCRE, "$x+$"), (OC, "$1$"), (ENCRE, "$y=$"), (VT, "$5$")), ((BL, "$2$"), (ENCRE, "$x+$"), (OC, "$3$"), (ENCRE, "$y=$"), (VT, "$12$")))):
+        x = 500
+        for c, s in its: g.t(x, 505 - 65 * i, s, 34, c, GRAS); x += larg(g, s, 34) + 10
+    for i, (c, s) in enumerate(((BL, "coefficients de $x$"), (OC, "coefficients de $y$"), (VT, "constantes"))): g.t((250, 640, 1030)[i], 375, s, 20, c, GRAS, part(p, .1 + .12 * i, .2 + .12 * i), ha="center")
+    a = part(p, .45, .6); en_ligne(g, 640, 270, (MA, MX, "$=$", MB), 36, ENCRE, a, True); g.t(640, 160, "$A\\;X=B$", 30, NAVY, a=part(p, .75, .9), ha="center")
+def s_det(g, p):
+    titre(g, r"Étape 2 : $A$ est-elle inversible ?"); g.t(640, 530, r"Une matrice carrée est inversible si et seulement si  $\det(A)\neq 0$.", 22, a=part(p, 0, .15), ha="center")
+    m = Det("11", "23", c={(0, 0): BL, (1, 1): BL, (0, 1): RG, (1, 0): RG}); cw, w, h = m_dim(g, m, 48); x, y = 190, 360
+    for (i0, j0), (i1, j1), c, a in (((0, 0), (1, 1), BL, part(p, .25, .4)), ((1, 0), (0, 1), RG, part(p, .45, .6))):
+        P = lambda i, j: (x + 11 + cw * (j + .5), y + h / 2 - 4 - 2.05 * 48 * (i + .5)); (u, v), (s, t) = P(i0, j0), P(i1, j1)
+        if a: g.bg.plot([u, u + (s - u) * a], [v, v + (t - v) * a], c=c, lw=26, alpha=.18, solid_capstyle="round")
+    mat(g, x, y, m, 48); g.t(520, 400, r"$1\times 3$", 36, BL, a=part(p, .3, .4)); g.t(665, 400, "$-$", 36, a=part(p, .45, .5)); g.t(715, 400, r"$1\times 2$", 36, RG, a=part(p, .5, .6)); g.t(860, 400, "$=3-2=1$", 36, a=part(p, .65, .75))
+    a = part(p, .8, .92); g.cadre(520, 265, 560, 76, VT, a); g.t(800, 303, r"$\det(A)=1\neq 0$ : $A$ est inversible", 25, VT, a=a, ha="center"); g.t(640, 180, "Le système a donc une solution unique.", 21, a=part(p, .9, 1), ha="center")
+def s_formule(g, p):
+    titre(g, r"Étape 3 : l’inverse d’une matrice $2\times 2$"); m0 = M("ab", "cd", c={(0, 0): BL, (1, 1): BL, (0, 1): RG, (1, 0): RG}); a = part(p, .25, .4)
+    en_ligne(g, 640, 460, (m0, "$^{-1}$", "$=$", r"$\dfrac{1}{ad-bc}$", M(("d", "-b"), ("-c", "a"), c={(0, 0): BL, (1, 1): BL, (0, 1): RG, (1, 0): RG})), 36, ENCRE, 1, True)
+    for i, (c, s) in enumerate(((BL, "1.  Sur la diagonale, on échange $a$ et $d$."), (RG, "2.  Sur l’autre diagonale, on change les signes, sans échanger."), (OC, "3.  On divise tout par le déterminant."))): g.t(250, 320 - 62 * i, s, 23, c, GRAS, part(p, .25 + .22 * i, .38 + .22 * i))
+def s_appli(g, p):
+    titre(g, "On applique la formule à $A$"); c = {(0, 0): BL, (1, 1): BL, (0, 1): RG, (1, 0): RG}
+    en_ligne(g, 640, 490, ("$A=$", M("11", "23", c=c), r"$\longrightarrow$", r"$A^{-1}=\dfrac{1}{1}$", M(("3", "-1"), ("-2", "1"), c=c)), 34, ENCRE, 1, True) if p > .3 else en_ligne(g, 640, 490, ("$A=$", M("11", "23", c=c)), 34, ENCRE, 1, True)
+    g.t(330, 370, "$1$ et $3$ sont échangés", 20, BL, GRAS, part(p, .32, .45), ha="center"); g.t(900, 370, "$1$ et $2$ deviennent $-1$ et $-2$", 20, RG, GRAS, part(p, .45, .58), ha="center")
+    a = part(p, .7, .85); g.t(190, 235, "Vérification :", 21, NAVY, GRAS, a); en_ligne(g, 400, 235, ("$A\\,A^{-1}=$", M("11", "23"), M(("3", "-1"), ("-2", "1")), "$=$", M("10", "01", c={(i, j): VT for i in (0, 1) for j in (0, 1)})), 28, ENCRE, a, False)
+def s_calcul(g, p):
+    titre(g, r"Étape 4 : $X=A^{-1}B$"); k = 0 if p < .5 else 1; c = {(k, 0): RG, (k, 1): RG}; fin = p > .93
+    en_ligne(g, 640, 460, (MX, "$=$", M(("3", "-1"), ("-2", "1"), c={} if fin else c), M(("5",), ("12",), c={(0, 0): VT, (1, 0): VT}), "$=$", M(("3" if p > .38 else "?",), ("2" if p > .85 else "?",), c={(0, 0): VT, (1, 0): VT})), 36, ENCRE, 1, True)
+    g.t(640, 300, r"ligne 1 :   $3\times 5+(-1)\times 12=15-12=3$", 29, OC if k else RG, a=part(p, .1, .25), ha="center"); g.t(640, 225, r"ligne 2 :   $(-2)\times 5+1\times 12=-10+12=2$", 29, RG if not fin else OC, a=part(p, .55, .7), ha="center")
+def g_sys(g, p):
+    g.graphe((-1.2, 7), (-1.2, 6.2)); g.courbe(lambda x: 5 - x, -.9, 5.9, part(p, 0, .3)); g.courbe(lambda x: (12 - 2 * x) / 3, -.9, 6.7, part(p, .15, .45), OR); a = part(p, .45, .6); g.tirets([3, 3, 0], [0, 2, 2], a=a); g.pt(3, 2, VT, a=a, r=17)
+    g.lab(.25, 5.35, "$x+y=5$", BL, 18, part(p, .2, .3), boite=True); g.lab(4.2, 1.9, "$2x+3y=12$", OC, 18, part(p, .35, .45), boite=True); g.lab(3.15, 2.55, r"$(3\,;\,2)$", VT, 20, a, boite=True)
+TD4 = ("td4-ex6", "TD 4, exercice 6 : méthode de la matrice inverse", [
+ ("On veut résoudre un système de deux équations avec la matrice inverse, en quatre étapes.",
+  T("La méthode, en quatre étapes", "$x+y=5$          $2x+3y=12$", "1.  Écrire le système sous la forme $AX=B$", r"2.  Vérifier que $\det(A)\neq 0$", "3.  Calculer l’inverse $A^{-1}$", "4.  Calculer $X=A^{-1}B$", t=26),
+  "Voici la correction de l'exercice 6 du TD 4. On veut résoudre un système de deux équations avec la matrice inverse. Il y a quatre étapes : écrire le système avec des matrices, vérifier que le déterminant n'est pas nul, calculer la matrice inverse, puis calculer la solution."),
+ ("Les coefficients de $x$ forment la première colonne, ceux de $y$ la deuxième.", s_ecrire,
+  "Première étape. En bleu, les coefficients de x : 1 et 2. Ils forment la première colonne. En doré, les coefficients de y : 1 et 3. Ils forment la deuxième colonne. En vert, les constantes : 5 et 12. Quand aucun nombre n'est écrit devant une inconnue, son coefficient est 1. Le système s'écrit A X égale B."),
+ ("On calcule le déterminant : il doit être différent de zéro.", s_det,
+  "Deuxième étape. Une matrice carrée est inversible si et seulement si son déterminant est différent de zéro. En bleu, le produit de la diagonale : 1 fois 3. En rouge, le produit de l'autre diagonale : 1 fois 2. 3 moins 2 égale 1. Ce n'est pas zéro, donc la matrice est inversible, et le système a une solution unique."),
+ ("Une formule simple, pour les matrices d’ordre 2 seulement.", s_formule,
+  "Troisième étape : l'inverse. Pour une matrice d'ordre 2, il y a une formule simple. Un : on échange les deux nombres de la diagonale, en bleu. Deux : on change le signe des deux autres, en rouge, mais on ne les échange pas. Trois : on divise tout par le déterminant."),
+ ("On échange $1$ et $3$, on change les signes de $1$ et $2$, et on divise par $1$.", s_appli,
+  "On applique la formule. 1 et 3 sont échangés. Les deux autres deviennent moins 1 et moins 2. Le déterminant vaut 1, donc la division ne change rien. On peut vérifier : A multipliée par son inverse donne bien la matrice identité."),
+ ("On multiplie les deux côtés par $A^{-1}$, toujours à gauche.",
+  T("Pourquoi $X=A^{-1}B$ ?", "$A\\,X=B$", "$A^{-1}A\\,X=A^{-1}B$", "$I\\,X=A^{-1}B$", "!$X=A^{-1}B$", "~l’ordre est important : $A^{-1}$ est à gauche de $B$", t=30),
+  "Pourquoi cela donne-t-il la solution ? On part de A X égale B. On multiplie les deux côtés, à gauche, par l'inverse de A. L'inverse de A multipliée par A donne l'identité, et il reste X. Attention à l'ordre : l'inverse se place à gauche de B, car le produit de matrices n'est pas commutatif."),
+ ("Chaque ligne de $A^{-1}$ est multipliée par la colonne $B$.", s_calcul,
+  "Quatrième étape : le calcul. Première ligne : 3 fois 5, moins 1 fois 12, c'est-à-dire 15 moins 12, égale 3. Deuxième ligne : moins 2 fois 5, plus 1 fois 12, c'est-à-dire moins 10 plus 12, égale 2. Donc x égale 3, et y égale 2."),
+ ("On vérifie toujours dans les deux équations. La solution est le croisement des deux droites.",
+  GT(g_sys, "Vérification", "$3+2=5$", r"$2\times 3+3\times 2=12$", "!solution :  $(3\\,;\\,2)$", t=26),
+  "On vérifie dans les deux équations. 3 plus 2 égale 5 : c'est juste. 2 fois 3, plus 3 fois 2, égale 12 : c'est juste aussi. Sur le graphique, chaque équation est une droite, et la solution est leur point de croisement."),
+ ("À retenir : écrire $AX=B$, vérifier le déterminant, inverser, multiplier, puis contrôler.",
+  R("$AX=B$", r"$\det(A)\neq 0$ : $A$ est inversible.", "$X=A^{-1}B$,  avec $A^{-1}$ à gauche.", "!Vérifier la solution dans chaque équation.", t=27),
+  "À retenir : on écrit A X égale B. On vérifie que le déterminant est différent de zéro. On calcule l'inverse, puis on la multiplie par B, dans cet ordre. Et on contrôle toujours la solution dans chaque équation.")])
+assert np.allclose(np.linalg.inv([[1, 1], [2, 3]]), [[3, -1], [-2, 1]]) and np.allclose(np.linalg.solve([[1, 1], [2, 3]], [5, 12]), [3, 2])
+assert [FE(*k) for k in PC] == [2, 38, 34, 6]
+REPONSES = {"gestion": [("TD 1, exercice 1", TD1), ("TD 3, exercice 4", TD3), ("TD 4, exercice 6", TD4)]}
+for l_ in REPONSES.values():
+    for _, v_ in l_: notions.TOUT[v_[0]] = v_
