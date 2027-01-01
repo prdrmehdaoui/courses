@@ -218,6 +218,7 @@ window.RESSOURCES = [
       openModal(document.getElementById(button.getAttribute('data-open-modal')));
     });
   });
+  if (location.hash === '#confidentialite') openModal(document.getElementById('privacy-modal'));
   document.querySelectorAll('[data-close-modal]').forEach(function (element) {
     element.addEventListener('click', function () {
       closeModal(element.closest('.site-modal'));

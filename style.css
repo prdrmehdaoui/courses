@@ -1515,5 +1515,8 @@ html[data-theme="dark"] main > p > a { color: #9fd0f0; }
 html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background: #e6c477; }
 
 /* Confidentialité : résumé en tête de fenêtre et rappel en pied de page */
-.privacy-bref { padding:.9rem 1.1rem; border-left:4px solid #c99c45; border-radius:8px; background:rgba(201,156,69,.14); }
+.modal-panel ul { margin:6px 0 10px; padding-left:1.3rem; font-size:.91rem; line-height:1.7; }
+.modal-panel ul { list-style:disc; }
+.modal-panel li { display:list-item; margin:4px 0; padding:0; border:0; background:none; }
+.modal-panel li a, .modal-panel li a:hover { display:inline !important; margin:0; padding:0 !important; border-width:0 0 1px !important; border-radius:0 !important; background:none !important; box-shadow:none !important; transform:none !important; }
 footer .footer-prive { max-width:640px; line-height:1.5; }
