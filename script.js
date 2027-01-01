@@ -148,7 +148,7 @@ window.RESSOURCES = [
   "href": "./Corrige_TD4_Mathematiques1.pdf"
  },
  {
-  "title": "📝 Accéder au QCM d'Économie S1 – Mathématiques 1 – Économie S1",
+  "title": "📝 Accéder au QCM d'Économie S1 (examen blanc) – Mathématiques 1 – Économie S1",
   "href": "./qcm_economie_20_versions.html"
  },
  {
@@ -192,7 +192,7 @@ window.RESSOURCES = [
   "href": "./Corrige_TD4_Mathematiques.pdf"
  },
  {
-  "title": "📝 Accéder au QCM de Gestion S1 – Mathématiques – Gestion S1",
+  "title": "📝 Accéder au QCM de Gestion S1 (examen blanc) – Mathématiques – Gestion S1",
   "href": "./qcm_gestion_20_versions.html"
  }
 ];

@@ -25,6 +25,25 @@ html[data-theme="dark"] .visites-boite{background:linear-gradient(160deg,#16305c
 .visites .act-table :is(th,td):nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 .visites .act-table td[colspan]{text-align:center}
 .visites .act-table th{color:#ffd98a}
+.visites .act-table td small{display:block;font-size:.88rem;font-weight:400;color:#c9dcf8}
 .visites .act-table .moi td{background:rgba(255,217,138,.16);font-weight:700}
 .visites #activite p{margin:.8rem 0 0;color:#e8f1ff;text-align:center}
 .visites #activite .act-pied{font-size:.88rem;color:#c9dcf8}
+/* Classements côte à côte, défilement automatique (voir defilement.js) */
+.cls{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.18)}
+.cls-entete{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.8rem}
+.visites-boite .cls-entete h3{margin:0;padding:0;border:0;text-align:left}
+.cls-pause{flex:none;min-height:44px;padding:.3rem 1rem;font:inherit;font-size:.9rem;font-weight:700;color:#f1f6ff;background:rgba(255,255,255,.08);border:1px solid rgba(216,182,107,.6);border-radius:99px;cursor:pointer}
+.cls-pause[hidden]{display:none}.cls-pause:hover{background:rgba(255,255,255,.18)}
+.cls-piste{position:relative;display:flex;gap:1rem;overflow-x:auto;scrollbar-width:none;border-radius:14px}
+.cls-piste::-webkit-scrollbar{display:none}
+.cls-carte{flex:0 0 min(450px,92%);min-width:0;box-sizing:border-box;padding:1rem;border:1px solid rgba(216,182,107,.45);border-radius:14px;background:rgba(255,255,255,.05)}
+.visites-boite h4{margin:0;font-size:1.1rem;line-height:1.3;color:#fff;text-align:center}
+.cls-carte .records-grille{grid-template-columns:minmax(0,1fr)}
+.cls-carte .records-grille a:hover{transform:none}
+.cls-carte .act-table{margin-top:.5rem}
+.visites .cls-carte .act-table :is(th,td){padding:.4rem .5rem}
+.cls-carte .act-table td:nth-child(2){white-space:nowrap}
+.visites .cls-carte .act-moi{margin:.7rem 0 0;color:#e8f1ff;text-align:center;font-weight:700}
+:is(.cls-pause,.cls-piste):focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+@media print{.cls-copie,.cls-pause{display:none}.cls-piste{display:block}}

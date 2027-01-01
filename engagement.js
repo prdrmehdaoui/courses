@@ -1,11 +1,22 @@
 /* Classement anonyme du temps de travail du jour.
    Sur chaque page d'activité (module avec ses vidéos et ses défis, atelier, QCM), le temps actif est mesuré sur l'appareil.
-   Chaque jour, le service Abacus garde seulement le nombre d'appareils ayant atteint chaque palier
-   (par exemple 15 min, 30 min, 1 h). Aucun nom ni aucune durée exacte n'est transmis.
+   Chaque jour et pour chaque filière, le service Abacus garde seulement le nombre d'appareils ayant atteint
+   chaque palier (par exemple 15 min, 30 min, 1 h). La filière est celle du module ouvert ; elle n'est pas demandée. Aucun nom ni aucune durée exacte n'est transmis.
    Pour changer les paliers, modifiez la liste PALIERS (en minutes). */
 (function () {
   'use strict';
-  var PALIERS = [5, 15, 30, 45, 60, 90, 120, 180], LIGNES = 10; // LIGNES : nombre maximal d'étudiant(e)s affiché(e)s
+  var PALIERS = [5, 15, 30, 45, 60, 90, 120, 180], LIGNES = 5; // LIGNES : nombre maximal d'étudiant(e)s affiché(e)s
+  // Filière : [identifiant, nom affiché, pages, modules du lecteur]
+  var FILIERES = [
+    ['ecos1', 'Économie S1', /^(mathematiques1|qcm_economie.*)$/, 'economie'],
+    ['gess1', 'Gestion S1', /^(mathematiques-gestion|qcm_gestion.*)$/, 'gestion'],
+    ['ecos2', 'Économie S2', /^mathematiques2$/, 'economie2'],
+    ['gess2', 'Gestion S2', /^statistique-descriptive$/, 'statistique'],
+    ['ifa', 'Cycle Ingénieur IFA', /^(analysenumeriquematricielle|atelier)$/, 'anm'],
+    ['ecms6', 'Économétrie S6', /^theorie-sondage$/, 'sondage'],
+    ['ias2', 'Informatique Appliquée S2', /^(analyse2|atelier-analyse2)$/, 'analyse2'],
+    ['ias4', 'Informatique Appliquée S4', /^(analyse-numerique|atelier-analyse-numerique)$/, 'numerique']
+  ];
   var CLE = 'engagement-jour', PAUSE = 180000, PAS = 5000; // 3 min sans aucun geste : le temps ne compte plus
   var memoire = null;
   function jour() {
@@ -16,17 +27,18 @@
   function etat() {
     var e = memoire;
     try { e = JSON.parse(localStorage.getItem(CLE)) || e; } catch (x) { /* stockage bloqué */ }
-    return e && e.jour === jour() ? e : { jour: jour(), secondes: 0, envoyes: [] };
+    return e && e.jour === jour() ? e : { jour: jour(), secondes: 0, filieres: {}, envoyes: [] };
   }
   function garder(e) { memoire = e; try { localStorage.setItem(CLE, JSON.stringify(e)); } catch (x) { /* stockage bloqué */ } }
   function minutes(e) { return Math.floor((e.secondes || 0) / 60); }
-  function requete(action, j, palier, essais) {
+  function minutesDe(e, f) { return Math.floor(((e.filieres || {})[f] || 0) / 60); }
+  function requete(action, j, filiere, palier, essais) {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000);
-    return fetch('https://abacus.jasoncameron.dev/' + action + '/prdrmehdaoui-courses/activite-temps-' + j + '-' + palier, { cache: 'no-store', signal: c.signal, keepalive: action === 'hit' })
+    return fetch('https://abacus.jasoncameron.dev/' + action + '/prdrmehdaoui-courses/temps-' + filiere + '-' + j + '-' + palier, { cache: 'no-store', signal: c.signal, keepalive: action === 'hit' })
       .then(function (r) {
         if (r.status === 429 && essais !== 0) // salle partagée : on patiente
           return new Promise(function (ok) { setTimeout(ok, 2500 + Math.random() * 2500); })
-            .then(function () { return requete(action, j, palier, essais === undefined ? 2 : essais - 1); });
+            .then(function () { return requete(action, j, filiere, palier, essais === undefined ? 2 : essais - 1); });
         if (action === 'get' && r.status === 404) return 0;
         if (!r.ok) throw new Error('Erreur HTTP ' + r.status);
         return r.json().then(function (d) {
@@ -42,11 +54,16 @@
   function envoyer() {
     if (enCours) return enCours;
     if (Date.now() < reprise) return Promise.resolve();
-    var e = etat(), m = minutes(e), p = PALIERS.filter(function (x) { return m >= x && e.envoyes.indexOf('temps' + x) < 0; })[0];
-    if (!p) return Promise.resolve();
-    var marque = 'temps' + p, j = e.jour;
+    var e = etat(), suite = null;
+    Object.keys(e.filieres || {}).some(function (f) {
+      var p = PALIERS.filter(function (x) { return minutesDe(e, f) >= x && e.envoyes.indexOf(f + x) < 0; })[0];
+      if (p) suite = [f, p];
+      return p;
+    });
+    if (!suite) return Promise.resolve();
+    var marque = suite[0] + suite[1], j = e.jour;
     e.envoyes.push(marque); garder(e); // noté avant l'envoi : un autre onglet ne le recompte pas
-    enCours = requete('hit', j, p).then(function () { enCours = null; return envoyer(); }, function (x) {
+    enCours = requete('hit', j, suite[0], suite[1]).then(function () { enCours = null; return envoyer(); }, function (x) {
       enCours = null; reprise = Date.now() + 60000 + Math.random() * 30000;
       var f = etat();
       if (f.jour === j) { f.envoyes = f.envoyes.filter(function (m) { return m !== marque; }); garder(f); }
@@ -58,6 +75,8 @@
   /* ---------- Mesure sur les pages d'activité ---------- */
   var tableau = document.getElementById('activite');
   if (!tableau) {
+    var page = location.pathname.split('/').pop().replace(/\.html$/, ''), m = new URLSearchParams(location.search).get('m');
+    var filiere = FILIERES.filter(function (f) { return page === 'lecture' ? f[3] === m : f[2].test(page); })[0];
     var geste = Date.now(), avant = Date.now();
     var bouge = function () { geste = Date.now(); };
     ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll', 'input', 'timeupdate'].forEach(function (n) {
@@ -68,7 +87,9 @@
       var t = Date.now(), ecart = t - avant; avant = t;
       if (document.hidden || t - geste > PAUSE || ecart <= 0) return;
       var e = etat();
-      e.secondes = (e.secondes || 0) + Math.min(ecart, 2 * PAS) / 1000;
+      var s = Math.min(ecart, 2 * PAS) / 1000;
+      e.secondes = (e.secondes || 0) + s;
+      if (filiere) { if (!e.filieres) e.filieres = {}; e.filieres[filiere[0]] = (e.filieres[filiere[0]] || 0) + s; }
       garder(e); envoyer();
     }, PAS);
 
@@ -80,25 +101,35 @@
   var corps = tableau.querySelector('tbody'), moi = tableau.querySelector('.act-moi');
   function duree(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''); }
   function message(t) { corps.innerHTML = '<tr><td colspan="2">' + t + '</td></tr>'; }
-  function afficher(ge) {
-    var m = minutes(etat()), mien = -1, lignes = [], i, k;
-    for (i = ge.length - 2; i >= 0; i--) ge[i] = Math.max(ge[i], ge[i + 1]);
-    for (i = 0; i < PALIERS.length; i++) if (m >= PALIERS[i]) mien = i;
+  function afficher(tous) { // tous : pour chaque filière, le nombre d'étudiant(e)s ayant atteint chaque palier
+    var e = etat(), total = 0, lignes = [], i;
+    tous.forEach(function (ge) { for (i = ge.length - 2; i >= 0; i--) ge[i] = Math.max(ge[i], ge[i + 1]); total += ge[0]; });
     for (i = PALIERS.length - 1; i >= 0; i--) {
-      var n = ge[i] - (ge[i + 1] || 0), texte = i === PALIERS.length - 1 ? duree(PALIERS[i]) + ' et plus' : duree(PALIERS[i]) + ' à ' + duree(PALIERS[i + 1]);
-      for (k = 0; k < n && lignes.length < LIGNES; k++) {
-        var ici = i === mien && k === 0; // à égalité de palier, l'ordre ne compte pas
-        lignes.push('<tr' + (ici ? ' class="moi"' : '') + '><td>Étudiant(e) ' + (lignes.length + 1) + (ici ? ' (vous)' : '') + '</td><td>' + texte + '</td></tr>');
-      }
+      var texte = i === PALIERS.length - 1 ? duree(PALIERS[i]) + ' et plus' : duree(PALIERS[i]) + ' à ' + duree(PALIERS[i + 1]);
+      FILIERES.forEach(function (f, x) {
+        var n = tous[x][i] - (tous[x][i + 1] || 0), m = minutesDe(e, f[0]), ici = m >= PALIERS[i] && !(m >= PALIERS[i + 1]);
+        for (var k = 0; k < n && lignes.length < LIGNES; k++) { // à égalité de palier, l'ordre ne compte pas
+          var moi = ici && k === 0;
+          lignes.push('<tr' + (moi ? ' class="moi"' : '') + '><td>Étudiant(e) ' + (lignes.length + 1) + (moi ? ' (vous)' : '') + '<small>' + f[1] + '</small></td><td>' + texte + '</td></tr>');
+        }
+      });
     }
     if (!lignes.length) { message('Personne au classement pour le moment aujourd’hui.'); return; }
-    if (ge[0] > lignes.length) lignes.push('<tr><td colspan="2">et ' + (ge[0] - lignes.length) + ' autre' + (ge[0] - lignes.length > 1 ? 's' : '') + '</td></tr>');
+    if (total > lignes.length) lignes.push('<tr><td colspan="2">et ' + (total - lignes.length) + ' autre' + (total - lignes.length > 1 ? 's' : '') + '</td></tr>');
     corps.innerHTML = lignes.join('');
+  }
+  // Pour ménager le service : d'abord le premier palier de chaque filière, puis la suite seulement s'il y a du monde.
+  function totaux(j, f) {
+    var ge = PALIERS.map(function () { return 0; });
+    return (function suite(i) {
+      if (i >= PALIERS.length) return Promise.resolve(ge);
+      return requete('get', j, f, PALIERS[i]).then(function (n) { ge[i] = n; return n ? suite(i + 1) : ge; });
+    })(0);
   }
   function charger() {
     var j = jour(), m = minutes(etat());
     moi.textContent = 'Votre temps de travail aujourd’hui : ' + duree(m) + (m < PALIERS[0] ? '. Vous entrez au classement à partir de ' + PALIERS[0] + ' min.' : '');
-    envoyer().then(function () { return Promise.all(PALIERS.map(function (p) { return requete('get', j, p); })); })
+    envoyer().then(function () { return Promise.all(FILIERES.map(function (f) { return totaux(j, f[0]); })); })
       .then(afficher).catch(function (x) { console.warn('Activité du jour :', x); message('Le classement est momentanément indisponible.'); });
   }
   message('Chargement…');

@@ -113,7 +113,7 @@
       var R = [rubrique(['cours'], '📖', 'Cours'), rubrique(['solution', 'td'], '✍️', DOCS.some(function (d) { return d.type === 'solution'; }) ? 'Solutions des TD' : 'Travaux dirigés'), rubrique(['resume'], '📝', 'Résumés')].filter(Boolean);
       if (M.qcm) {
         var q = M.chapitres.map(function (c, i) { return maitrise(M.qcm, i + 1); }), moy = Math.round(q.reduce(function (a, x) { return a + x.pct; }, 0) / q.length);
-        R.push({ pct: moy, html: ligne('🎯 QCM', '<a href="' + M.lien + '">Faire un QCM</a>' + (r ? ' · <a href="' + M.lien + '?revision=1">🔁 ' + (r > 1 ? 'Refaire mes ' + r + ' questions ratées' : 'Refaire ma question ratée') + '</a>' : ''), moy, q.some(function (x) { return x.vues; })) });
+        R.push({ pct: moy, html: ligne('🎯 QCM (examen blanc)', '<a href="' + M.lien + '">Faire un QCM</a>' + (r ? ' · <a href="' + M.lien + '?revision=1">🔁 ' + (r > 1 ? 'Refaire mes ' + r + ' questions ratées' : 'Refaire ma question ratée') + '</a>' : ''), moy, q.some(function (x) { return x.vues; })) });
         if (q.some(function (x) { return x.vues; })) debuter(module);
       }
       var total = pourcent(R.reduce(function (a, x) { return a + x.pct; }, 0), 100 * R.length), depuis = lire('progres-depuis-' + module, '');

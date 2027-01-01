@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20270101a">
+<link rel="stylesheet" href="style.css?v=20270101b">
 <link rel="stylesheet" href="decor.css?v=9">
 <link rel="stylesheet" href="progression.css?v=2">
 </head>
@@ -92,6 +92,7 @@
             aria-expanded="false" aria-controls="sticky-nav-links">
       <span aria-hidden="true">☰</span> Navigation
     </button>
+    <a class="annonces-rappel" href="index.html#actualites"><span aria-hidden="true">📢</span> Annonces</a>
 
     <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Navigation principale">
       <a href="index.html">🏠 Accueil</a>
@@ -103,7 +104,6 @@
         <a href="statistique-descriptive.html">Gestion S2</a>
         <a href="analysenumeriquematricielle.html">Cycle Ingénieur IFA</a>
       </div>
-      <a href="index.html#actualites">📢 Actualités</a>
       <a href="index.html#archives">Archives</a>
     </nav>
 
@@ -253,7 +253,7 @@
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
       <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participant(e)s et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
-      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un pour la filière du module ouvert. Le tableau affiche cette filière, sans nom. La durée exacte et les pages consultées ne sont pas transmises.</li>
       <li><strong>Le sondage sur les TD.</strong> Le vote pour l'exercice le plus difficile, facultatif, augmente de un le total de cet exercice. Le professeur voit le nombre de votes, mais pas leurs auteurs.</li>
     </ul>
     <p>
@@ -282,7 +282,7 @@
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
       <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
-      <li>pour le classement du temps de travail : le temps de la journée et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour le classement du temps de travail : le temps de la journée, sa répartition par filière et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
       <li>pour la progression personnelle : les questions de QCM réussies ou ratées, le nombre d'erreurs corrigées, les pages lues du cours, des documents de TD et des résumés, la dernière page ouverte, les vidéos vues, les défis réussis et la date de la première utilisation. Ces informations se cumulent sans remise à zéro et servent à calculer la progression dans chaque module, à reprendre la lecture, à la révision et aux badges ;</li>
       <li>pour le sondage sur les TD : le vote de la semaine, pour ne le compter qu'une fois ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
@@ -351,11 +351,11 @@
 
 
 <script src="documents.js?v=1"></script>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 <script src="decor.js?v=5"></script>
-<script src="engagement.js?v=2"></script>
+<script src="engagement.js?v=3"></script>
 <script src="defis.js?v=2"></script>
-<script src="progression.js?v=3"></script>
+<script src="progression.js?v=4"></script>
 </body>
 </html>
 

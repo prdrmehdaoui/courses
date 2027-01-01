@@ -27,7 +27,7 @@
         c.querySelectorAll('[data-video]').forEach(function (li) { g.append(new Option(li.querySelector('strong').textContent, li.dataset.video)); });
         v.append(g);
       });
-      if (m.lien) { x.push(['QCM – ' + m.nom, m.lien]); x.push(['Sondage TD – ' + m.nom, m.page + '#sondage']); } else x.unshift(['Espace du module – ' + m.nom, m.page]);
+      if (m.lien) { x.push(['QCM (examen blanc) – ' + m.nom, m.lien]); x.push(['Sondage TD – ' + m.nom, m.page + '#sondage']); } else x.unshift(['Espace du module – ' + m.nom, m.page]);
       if (m.atelier) x.push(['Atelier MATLAB – ' + m.nom, m.atelier]);
       x.push(['Défis – ' + m.nom, m.page + '#defis']);
       v.closest('label').hidden = !m.videos;

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20270101a">
+<link rel="stylesheet" href="style.css?v=20270101b">
 <link rel="stylesheet" href="decor.css?v=9">
 <link rel="stylesheet" href="accueil.css?v=5">
 <script>var p={'#economie':'mathematiques1.html','#gestion':'mathematiques-gestion.html'}[location.hash];if(p)location.replace(p);</script>
@@ -103,7 +103,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </style>
 
 <link rel="stylesheet" href="classement.css?v=2">
-<link rel="stylesheet" href="visites.css?v=3">
+<link rel="stylesheet" href="visites.css?v=4">
 </head>
 
 <body>
@@ -190,6 +190,7 @@ header .main-nav a:nth-of-type(7){--i:6}
             aria-expanded="false" aria-controls="sticky-nav-links">
       <span aria-hidden="true">☰</span> Navigation
     </button>
+    <a class="annonces-rappel" href="#actualites"><span aria-hidden="true">📢</span> Annonces</a>
 
     <nav class="sticky-nav-links" id="sticky-nav-links" aria-label="Navigation principale">
       <a href="#top" aria-current="page">🏠 Accueil</a>
@@ -201,7 +202,6 @@ header .main-nav a:nth-of-type(7){--i:6}
         <a href="statistique-descriptive.html">Gestion S2</a>
         <a href="analysenumeriquematricielle.html">Cycle Ingénieur IFA</a>
       </div>
-      <a href="#actualites">📢 Actualités</a>
       <a href="#archives">Archives</a>
     </nav>
 
@@ -225,18 +225,25 @@ header .main-nav a:nth-of-type(7){--i:6}
     <h2 id="visites-titre">Les visites du jour</h2>
     <p class="visites-total"><strong id="visites-nombre">—</strong> <span id="visites-mot">visites aujourd’hui</span></p>
     <svg id="visites-sigma" viewBox="0 0 300 240" role="img" aria-label="Symbole Σ, rempli selon le nombre de visites du jour"></svg>
-    <h3>🏆 Les meilleures notes du jour aux QCM</h3>
+    <div class="cls" id="classements">
+    <div class="cls-entete"><h3>🏅 Les classements du jour</h3><button type="button" class="cls-pause" hidden>⏸ Pause</button></div>
+    <div class="cls-piste" role="region" aria-label="Classements du jour" tabindex="0">
+    <div class="cls-carte">
+    <h4>🏆 Les meilleures notes du jour aux QCM (examen blanc)</h4>
     <div class="records-grille">
       <a href="qcm_economie_20_versions.html" data-record="economie20"><span class="records-note">🎯</span><span><strong>Mathématiques 1 · Économie S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
       <a href="qcm_gestion_20_versions.html" data-record="gestion20"><span class="records-note">🎯</span><span><strong>Mathématiques · Gestion S1</strong><small>Chargement…</small><em>Entrer au classement →</em></span></a>
     </div>
-    <div id="activite">
-      <h3>⏱️ Temps de travail du jour</h3>
+    </div>
+    <div class="cls-carte" id="activite">
+      <h4>⏱️ Temps de travail du jour</h4>
       <table class="act-table">
         <thead><tr><th scope="col">Étudiant(e)s</th><th scope="col">Temps de travail</th></tr></thead>
         <tbody aria-live="polite"></tbody>
       </table>
       <p class="act-moi"></p>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -313,7 +320,7 @@ header .main-nav a:nth-of-type(7){--i:6}
           <a href="mathematiques1.html#videos">🎬 Vidéos</a>
           <a href="mathematiques1.html#td">✍️ TD</a>
           <a href="mathematiques1.html#solutions">✅ Solutions</a>
-          <a href="qcm_economie_20_versions.html">🎯 QCM</a>
+          <a href="qcm_economie_20_versions.html">🎯 QCM (examen blanc)</a>
         </div>
       </article>
 
@@ -331,7 +338,7 @@ header .main-nav a:nth-of-type(7){--i:6}
           <a href="mathematiques-gestion.html#videos">🎬 Vidéos</a>
           <a href="mathematiques-gestion.html#td">✍️ TD</a>
           <a href="mathematiques-gestion.html#solutions">✅ Solutions</a>
-          <a href="qcm_gestion_20_versions.html">🎯 QCM</a>
+          <a href="qcm_gestion_20_versions.html">🎯 QCM (examen blanc)</a>
         </div>
       </article>
 
@@ -503,7 +510,7 @@ header .main-nav a:nth-of-type(7){--i:6}
       <span class="actu-etiquette">Nouveau</span>
       <h3>De nouvelles questions dans les QCM de Mathématiques 1 et de Mathématiques</h3>
       <p><strong>94 nouvelles questions d'entraînement</strong>, toutes avec leur explication, ont été ajoutées : 47 en <strong>Économie S1</strong> et 47 en <strong>Gestion S1</strong>. Chaque QCM en contient désormais quatre. Entraînez-vous sans calculatrice, comme à l'examen !</p>
-      <p class="actu-liens"><a href="qcm_economie_20_versions.html">QCM Économie S1 →</a> <a href="qcm_gestion_20_versions.html">QCM Gestion S1 →</a></p>
+      <p class="actu-liens"><a href="qcm_economie_20_versions.html">QCM Économie S1 (examen blanc) →</a> <a href="qcm_gestion_20_versions.html">QCM Gestion S1 (examen blanc) →</a></p>
     </article>
 
     <article class="actu-carte">
@@ -684,7 +691,7 @@ header .main-nav a:nth-of-type(7){--i:6}
     <ul>
       <li><strong>Les visites du jour.</strong> À la première ouverture de la page d'accueil dans la journée, le total est augmenté de un.</li>
       <li><strong>Le classement des QCM.</strong> À la validation d'un QCM, sont augmentés de un le nombre de participant(e)s et les totaux correspondant à la note atteinte. Les réponses ne sont pas transmises.</li>
-      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un. La durée exacte et les pages consultées ne sont pas transmises.</li>
+      <li><strong>Le classement du temps de travail.</strong> Lorsqu'un palier est atteint (par exemple 15 minutes, 30 minutes ou 1 heure), le total de ce palier est augmenté de un pour la filière du module ouvert. Le tableau affiche cette filière, sans nom. La durée exacte et les pages consultées ne sont pas transmises.</li>
       <li><strong>Le sondage sur les TD.</strong> Le vote pour l'exercice le plus difficile, facultatif, augmente de un le total de cet exercice. Le professeur voit le nombre de votes, mais pas leurs auteurs.</li>
     </ul>
     <p>
@@ -713,7 +720,7 @@ header .main-nav a:nth-of-type(7){--i:6}
       <li>le choix du mode clair ou sombre et de la voix des vidéos ;</li>
       <li>la visite du jour, pour ne la compter qu'une fois ;</li>
       <li>pour les QCM : les versions et les questions déjà proposées, les vingt dernières notes et la meilleure note du jour ;</li>
-      <li>pour le classement du temps de travail : le temps de la journée et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
+      <li>pour le classement du temps de travail : le temps de la journée, sa répartition par filière et les paliers atteints, remplacés lors de l'activité d'un autre jour ;</li>
       <li>pour la progression personnelle : les questions de QCM réussies ou ratées, le nombre d'erreurs corrigées, les pages lues du cours, des documents de TD et des résumés, la dernière page ouverte, les vidéos vues, les défis réussis et la date de la première utilisation. Ces informations se cumulent sans remise à zéro et servent à calculer la progression dans chaque module, à reprendre la lecture, à la révision et aux badges ;</li>
       <li>pour le sondage sur les TD : le vote de la semaine, pour ne le compter qu'une fois ;</li>
       <li>pour les ateliers MATLAB : les programmes écrits et les exercices réussis.</li>
@@ -783,7 +790,8 @@ header .main-nav a:nth-of-type(7){--i:6}
 
 <script src="visites.js?v=1"></script>
 <script src="classement.js?v=3"></script>
-<script src="engagement.js?v=2"></script>
+<script src="engagement.js?v=3"></script>
+<script src="defilement.js?v=1"></script>
 <script id="escalier-succes-js">
 /* Une lumière trace la route le long des marches ; le message s'écrit au fil de l'ascension.
    Deux étudiants diplômés gravissent l'escalier. À chaque cycle, les marches tournent : chaque rubrique occupe tour à tour toutes les positions. */
@@ -1063,7 +1071,7 @@ header .main-nav a:nth-of-type(7){--i:6}
 </script>
 
 <script src="documents.js?v=1"></script>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 <script src="decor.js?v=5"></script>
 <script src="accueil.js?v=1"></script>
 </body>
