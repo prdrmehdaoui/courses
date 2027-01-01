@@ -93,3 +93,15 @@ ul.videos .avec-titre strong { display: none; }
 .module-scene .section-title p.etiquette-archive { color: #14293d; font-size: .85rem; margin: 0 0 .6rem; }
 .note-archive { margin: 0 0 1.2rem; padding: .8rem 1.1rem; border-left: 4px solid #c99c45; border-radius: 8px; background: #fbf5e8; color: #4a3a18; }
 html[data-theme="dark"] .note-archive { background: #302b20; color: #f3e3bd; }
+
+/* Vidéos : réglages de la voix */
+.voix-reglages { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.1rem; margin:.2rem 0 1rem; }
+.voix-reglages[hidden], .voix-reglages label[hidden], .voix-reglages p[hidden] { display:none; }
+.voix-reglages label { display:inline-flex; align-items:center; gap:.5rem; font-weight:600; max-width:100%; }
+.voix-reglages select, .voix-reglages button { min-height:42px; padding:.4rem .8rem; font:inherit; font-size:.95rem; color:#173653; background:#fff; border:1px solid #b9c8d6; border-radius:10px; max-width:100%; }
+.voix-reglages select { min-width:0; flex:0 1 auto; }
+.voix-reglages button { font-weight:700; cursor:pointer; background:#eef3f8; }
+.voix-reglages button:hover { border-color:#c99c45; }
+.voix-reglages select:focus-visible, .voix-reglages button:focus-visible { outline:3px solid #c99c45; outline-offset:2px; }
+.voix-reglages p { flex-basis:100%; margin:0; font-size:.93rem; }
+html[data-theme="dark"] .voix-reglages select, html[data-theme="dark"] .voix-reglages button { color:#e6eef7; background:#213144; border-color:#42566b; }
