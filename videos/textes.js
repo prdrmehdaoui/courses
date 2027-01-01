@@ -1308,7 +1308,7 @@ window.VIDEO_TEXTES = {
 ],
 [
 57.6,
-"À retenir : on fixe une tolérance et un nombre maximal d'itérations. Et à la fin, on contrôle toujours le résidu. À vous de jouer dans l'atelier de programmation."
+"À retenir : on fixe une tolérance et un nombre maximal d'itérations. Et à la fin, on contrôle toujours le résidu. À vous de pratiquer dans l'atelier de programmation."
 ]
 ]
 };

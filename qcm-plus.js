@@ -33,7 +33,7 @@
   const BILAN = {
     parfait: ['Vingt sur vingt, c’est parfait ! Quel travail !'],
     haut: ['Bravo ! Votre travail porte ses fruits.', 'Excellent ! Vous pouvez être fier de vous.'],
-    moyen: ['Bien joué ! Vous êtes sur la bonne voie.', 'De bonnes bases ! Quelques révisions et vous irez encore plus loin.'],
+    moyen: ['Bon travail ! Vous êtes sur la bonne voie.', 'De bonnes bases ! Quelques révisions et vous irez encore plus loin.'],
     bas: ['Ne vous découragez pas. Chaque erreur corrigée est une notion gagnée.', 'C’est en s’exerçant qu’on progresse. Lisez les explications, puis réessayez.']
   };
   const auHasard = t => t[Math.floor(Math.random() * t.length)];
@@ -79,7 +79,7 @@
     total = cartes.length; repondues = 0; barre.classList.remove('fini');
     const bilan = document.getElementById('bilan-plus'); if (bilan) bilan.remove();
     const h = lire(CLE, []);
-    message(h.length ? 'Content de vous revoir ! Votre meilleure note : ' + Math.max(...h) + ' / 20. À vous de la dépasser.'
+    message(h.length ? 'Content de vous revoir ! Votre meilleure note : ' + Math.max(...h) + (Math.max(...h) < 20 ? ' / 20. À vous de la dépasser.' : ' / 20. À vous de le confirmer.')
                      : 'Bienvenue ! Prenez une feuille et un stylo, puis répondez à votre rythme.');
     placer(0); attente();
   }
