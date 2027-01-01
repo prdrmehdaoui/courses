@@ -1519,4 +1519,3 @@ html[data-theme="dark"] .parcours-rail [aria-selected="true"] .rond { background
 .modal-panel ul { list-style:disc; }
 .modal-panel li { display:list-item; margin:4px 0; padding:0; border:0; background:none; }
 .modal-panel li a, .modal-panel li a:hover { display:inline !important; margin:0; padding:0 !important; border-width:0 0 1px !important; border-radius:0 !important; background:none !important; box-shadow:none !important; transform:none !important; }
-footer .footer-prive { max-width:640px; line-height:1.5; }
