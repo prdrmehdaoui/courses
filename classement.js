@@ -37,7 +37,7 @@
   function record(a) {
     var qcm = a.dataset.record, note = a.querySelector('.records-note'), txt = a.querySelector('small'), j = jour(0);
     requete('get', qcm, j, 0).then(function (p) {
-      if (!p) { txt.textContent = 'Personne n’a encore joué aujourd’hui. Soyez le premier !'; return; }
+      if (!p) { txt.textContent = 'Aucun QCM validé pour le moment aujourd’hui. Soyez le premier !'; return; }
       var i = SEUILS.length - 1;
       return (function descendre() {
         if (i === 0) return 0;
@@ -88,7 +88,7 @@
     var g = groupes(ge), p = ge[0], m = moi(jour(r)).note;
     sous.textContent = p ? pl(p, 'participant') : '';
     if (!g.length) {
-      corps.innerHTML = '<p class="cl-vide">' + (r ? 'Aucune note au classement ce jour-là.' : p ? 'La première place est à prendre : elle s’ouvre dès 10/20.' : 'Personne n’est encore au classement aujourd’hui.<br><strong>Soyez le premier !</strong>') + '</p>';
+      corps.innerHTML = '<p class="cl-vide">' + (r ? 'Aucune note au classement ce jour-là.' : p ? 'La première place est à prendre : elle s’ouvre dès 10/20.' : 'Aucun QCM validé pour le moment aujourd’hui.<br><strong>Soyez le premier !</strong>') + '</p>';
     } else {
       var max = Math.max.apply(null, g.map(function (x) { return x.n; }));
       corps.innerHTML = '<ol class="cl-liste">' + g.map(function (x, i) {
