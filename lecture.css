@@ -28,3 +28,7 @@ a{color:var(--accent);font-weight:700}
 .lc-bas p{margin:.35rem 0 0;font-size:.82rem;text-align:center}
 :is(a,button,input,.lc-page):focus-visible{outline:3px solid var(--or);outline-offset:-2px}
 @media(max-width:640px){.lc-fleche{position:fixed;top:45%;z-index:2;width:2.7rem;height:4.2rem;border-radius:10px;background:rgba(23,54,83,.72);color:#fff;font-size:2.4rem}#lc-avant{left:.2rem}#lc-apres{right:.2rem}.lc-haut{gap:.5rem;padding:.3rem .6rem}.lc-haut h1{font-size:.92rem}.lc-page{padding:.3rem}}
+/* Téléchargement : bouton bien visible, commun à tous les documents */
+#lc-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem 1.2rem;border-radius:99px;background:#c99c45;color:#14293d;font-weight:800;text-decoration:none}
+#lc-pdf:hover{background:#e6c477}
+@media(max-width:640px){#lc-pdf{order:-1;flex:1 0 100%}}
