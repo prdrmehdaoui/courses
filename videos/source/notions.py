@@ -8,6 +8,8 @@ class M:                                   # matrice (parenthèses) ou détermin
     def __init__(s, *rows, barres=False, c=None): s.r, s.b, s.c = rows, barres, c or {}
 def Det(*r, c=None): return M(*r, barres=True, c=c)
 _l = {}
+class K(str):                             # morceau de ligne en couleur
+    def __new__(k, s, c): o = str.__new__(k, s); o.c = c; return o
 def larg(g, txt, t, f=TXT):
     if (txt, t, id(f)) not in _l:
         o = g.fig.text(0, 0, txt); o.set_fontproperties(_fp(f, t)); b = o.get_window_extent(g.fig.canvas.get_renderer()); o.remove()
@@ -31,7 +33,7 @@ def en_ligne(g, x, y, its, t, c, a, centre):
     ws = [m_dim(g, i, t)[1] if isinstance(i, M) else larg(g, i, t) for i in its]; tot = sum(ws) + 12 * (len(its) - 1)
     if centre: x -= tot / 2
     for i, w in zip(its, ws):
-        mat(g, x, y, i, t, c, a) if isinstance(i, M) else g.t(x, y, i, t, c, a=a); x += w + 12
+        mat(g, x, y, i, t, c, a) if isinstance(i, M) else g.t(x, y, i, t, getattr(i, "c", c), a=a); x += w + 12
     return tot
 def poids(l):
     if isinstance(l, tuple): return max([poids(i) for i in l if isinstance(i, str)] + [.55 + .72 * len(i.r) for i in l if isinstance(i, M)])

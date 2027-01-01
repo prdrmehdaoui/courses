@@ -224,6 +224,74 @@ TD4 = ("td4-ex6", "TD 4, exercice 6 : méthode de la matrice inverse", [
   "À retenir : on écrit A X égale B. On vérifie que le déterminant est différent de zéro. On calcule l'inverse, puis on la multiplie par B, dans cet ordre. Et on contrôle toujours la solution dans chaque équation.")])
 assert np.allclose(np.linalg.inv([[1, 1], [2, 3]]), [[3, -1], [-2, 1]]) and np.allclose(np.linalg.solve([[1, 1], [2, 3]], [5, 12]), [3, 2])
 assert [FE(*k) for k in PC] == [2, 38, 34, 6]
-REPONSES = {"gestion": [("TD 1, exercice 1", TD1), ("TD 3, exercice 4", TD3), ("TD 4, exercice 6", TD4)]}
+# ---------------------------------------------------------------- Économie, TD 1, exercice 2
+FQ = lambda x: x * x - 4 * x + 3
+def plan2(mode):
+    """x en bleu (axe horizontal), images en doré (axe vertical), antécédents et réponse en vert."""
+    def d(g, p):
+        g.graphe((-1.9, 5.9), (-2.1, 9.4), xt=(-1, 1, 2, 3, 4, 5), yt=(-1, 3, 8)); pts = (-1, 0, 1, 2, 3, 4)
+        if mode == "points":
+            for i, x in enumerate(pts):
+                a = part(p, .09 * i, .09 * i + .08); g.tirets([x, x, 0], [0, FQ(x), FQ(x)], OC, .5 * a); g.pt(x, FQ(x), OR, a=a)
+            g.courbe(FQ, -1.15, 5.15, part(p, .6, .95), NAVY)
+        elif mode == "lire":
+            g.courbe(FQ, -1.15, 5.15, 1, NAVY); a, b = part(p, .05, .2), part(p, .2, .4)
+            g.pt(-1, 0, BL, a=a); g.tirets([-1, -1], [0, 8 * b], BL, a, 4); g.tirets([-1, -1 + part(p, .35, .5)], [8, 8], OC, part(p, .35, .4), 4); g.pt(-1, 8, OR, a=part(p, .35, .4)); g.lab(.3, 8, "image de $-1$", OC, 18, part(p, .42, .5), boite=True)
+            c, e = part(p, .55, .65), part(p, .6, .78); g.pt(0, 3, OR, a=c); g.tirets([0, 4 * e], [3, 3], OC, c, 4); h = part(p, .75, .88); g.tirets([4, 4], [3, 3 - 3 * h], VT, h, 4)
+            for x in (0, 4): g.pt(x, 3, VT, a=h); g.pt(x, 0, VT, a=part(p, .85, .92))
+            g.lab(1, 3.65, "antécédents de $3$", VT, 18, part(p, .85, .95), boite=True)
+        elif mode in (0, 3):
+            g.courbe(FQ, -1.15, 5.15, 1, NAVY); a = part(p, .1, .35); g.ax.plot([-1.6, -1.6 + 7 * a], [mode, mode], "--", c=OC, lw=3.5, alpha=a)
+            for i, x in enumerate((1, 3) if mode == 0 else (0, 4)):
+                b = part(p, .45 + .15 * i, .57 + .15 * i); g.pt(x, mode, VT, a=b, r=17); g.tirets([x, x], [mode, 0], VT, b, 3); g.lab(x + (.55 if x > 2 else .2), mode + .75, f"$x={x}$", VT, 20, b, boite=True)
+            g.lab(4.6 if mode else -1.55, mode + (.6 if mode == 0 else -.65), f"$y={mode}$", OC, 19, a, boite=True)
+        else:
+            g.courbe(FQ, -1.15, 5.15, 1, NAVY); a = part(p, .05, .2); g.ax.plot([-1.6, 5.5], [-1, -1], "--", c=RG, lw=2.5, alpha=a); g.pt(2, -1, RG, a=a, r=16); g.lab(2, -1.6, r"sommet $(2\,;\,{-1})$", RG, 18, a, "center", True)
+            b = part(p, .3, .8)
+            if b > 0: g.ax.plot([0, 0], [-1, -1 + 10 * b], c=VT, lw=11, alpha=.8, solid_capstyle="butt", zorder=4); g.pt(0, -1, VT, r=15)
+            g.lab(.3, 7, r"$[{-1},\,{+\infty}[$", VT, 22, part(p, .7, .85), boite=True)
+    return d
+TE2 = ("td1-ex2-eco", "TD 1, exercice 2 : images et antécédents", [
+ ("Image : on connaît $x$, on calcule $f(x)$. Antécédent : on connaît $f(x)$, on cherche $x$.",
+  T("Deux questions à ne pas confondre", "$f(x)=x^2-4x+3$", (K("Image de $a$ :", OC), "on remplace $x$ par $a$, et on calcule $f(a)$"), (K("Antécédents de $b$ :", VT), "on résout l’équation $f(x)=b$"), "~une seule image, mais zéro, un ou plusieurs antécédents", t=27),
+  "Voici la correction de l'exercice 2 du TD 1. La fonction est x au carré moins 4 x plus 3. Il ne faut pas confondre deux questions. Pour trouver l'image d'un nombre, on remplace x par ce nombre, et on calcule. Pour trouver les antécédents d'un nombre, on résout une équation. Un nombre a une seule image, mais il peut avoir plusieurs antécédents."),
+ ("Question 1 : $f$ est un polynôme, donc il n’y a aucune condition sur $x$.",
+  T("Question 1 : le domaine de définition", "$f(x)=x^2-4x+3$", "pas de dénominateur, pas de racine, pas de logarithme", r"!$D_f=\mathbb{R}$", t=29),
+  "Question 1 : le domaine de définition. f est un polynôme. Il n'y a ni dénominateur, ni racine, ni logarithme. On peut donc calculer f de x pour n'importe quel réel. Le domaine est l'ensemble des réels."),
+ ("Question 2 : on remplace $x$ par chaque valeur, dans toute la formule.",
+  T("Question 2 : quatre images", (K("$f(0)$", BL), r"$=0^2-4\times 0+3=$", K("$3$", OC)), (K("$f(1)$", BL), r"$=1^2-4\times 1+3=1-4+3=$", K("$0$", OC)), (K("$f(2)$", BL), r"$=2^2-4\times 2+3=4-8+3=$", K("$-1$", OC)), (K("$f(3)$", BL), r"$=3^2-4\times 3+3=9-12+3=$", K("$0$", OC)), t=30),
+  "Question 2 : on remplace x par chaque valeur, partout où x apparaît. f de 0 égale 3. f de 1 : 1 moins 4 plus 3, égale 0. f de 2 : 4 moins 8 plus 3, égale moins 1. f de 3 : 9 moins 12 plus 3, égale 0."),
+ ("Question 3 : avec un nombre négatif, on écrit toujours des parenthèses.",
+  T("Question 3 : les images de $-1$ et de $4$", r"$f(-1)=(-1)^2-4\times(-1)+3$", (K("$f(-1)$", BL), r"$=1+4+3=$", K("$8$", OC)), (K("$f(4)$", BL), r"$=4^2-4\times 4+3=16-16+3=$", K("$3$", OC)), "!L’image de $-1$ est $8$.   L’image de $4$ est $3$.", t=29),
+  "Question 3 : l'image de moins 1. C'est ici que l'on se trompe souvent : il faut écrire des parenthèses. Moins 1 au carré égale 1. Et moins 4 fois moins 1 égale plus 4. On obtient 1 plus 4 plus 3, égale 8. Pour 4, on calcule 16 moins 16 plus 3, égale 3."),
+ ("On place les six points calculés : ils sont sur une parabole.",
+  GT(plan2("points"), "Les points sur la courbe", "chaque point :  $(x\\,;\\,f(x))$", "$(-1\\,;\\,8)$     $(0\\,;\\,3)$", "$(1\\,;\\,0)$     $(2\\,;\\,{-1})$", "$(3\\,;\\,0)$     $(4\\,;\\,3)$", "~$x$ se lit en bas, l’image se lit à gauche", t=23),
+  "Plaçons ces six résultats sur un graphique. Pour chaque point, x se lit sur l'axe horizontal, et son image se lit sur l'axe vertical. En reliant les points, on obtient une parabole. Elle va nous aider à comprendre les antécédents."),
+ ("Image : on part de l’axe horizontal. Antécédent : on part de l’axe vertical.",
+  GT(plan2("lire"), "Lire une image, lire un antécédent", "Image de $-1$ :", "on part de $x=-1$, on trouve $8$", "Antécédents de $3$ :", "on part de $3$ sur l’axe vertical,", "on trouve deux valeurs de $x$", t=22),
+  "Pour lire l'image de moins 1, on part de moins 1 sur l'axe horizontal, on rejoint la courbe, et on lit 8 sur l'axe vertical. Pour lire les antécédents de 3, on fait le chemin inverse. On part de 3 sur l'axe vertical, on rejoint la courbe, et on redescend vers l'axe horizontal. Ici, on trouve deux valeurs."),
+ ("Question 4 : les antécédents de $0$ sont les solutions de $f(x)=0$.",
+  T("Question 4 : les antécédents de $0$", "$x^2-4x+3=0$", r"$\Delta=(-4)^2-4\times 1\times 3=16-12=4$,   donc  $\sqrt{\Delta}=2$", (r"$x=\dfrac{4-2}{2}=$", K("$1$", VT), "   ou   ", r"$x=\dfrac{4+2}{2}=$", K("$3$", VT)), "$f(x)=(x-1)(x-3)$", "!Les antécédents de $0$ sont $1$ et $3$.", t=27),
+  "Question 4 : les antécédents de 0. On résout f de x égale 0. Le discriminant vaut 16 moins 12, c'est-à-dire 4. Sa racine est 2. On trouve deux solutions, 1 et 3. La fonction se factorise donc en x moins 1, multiplié par x moins 3. Les antécédents de 0 sont 1 et 3."),
+ ("Sur le graphique : la courbe coupe l’axe horizontal en deux points.",
+  GT(plan2(0), "Vérification sur le graphique", "$f(1)=0$   et   $f(3)=0$", "ce sont les résultats", "de la question 2", "!antécédents de $0$ :  $1$ et $3$", t=23),
+  "On vérifie sur le graphique. La courbe coupe l'axe horizontal en deux points : 1 et 3. C'est cohérent avec la question 2, où l'on a trouvé f de 1 égale 0, et f de 3 égale 0."),
+ ("Question 5 : on factorise par $x$. Il ne faut pas diviser par $x$, sinon on perd la solution $0$.",
+  T("Question 5 : les antécédents de $3$", "$x^2-4x+3=3$", "$x^2-4x=0$", "$x(x-4)=0$", (K("$x=0$", VT), "  ou  ", K("$x=4$", VT)), "!Les antécédents de $3$ sont $0$ et $4$.", t=29),
+  "Question 5 : les antécédents de 3. On résout f de x égale 3. Les deux 3 se simplifient, il reste x au carré moins 4 x égale 0. On factorise par x : x, multiplié par x moins 4, égale 0. Donc x égale 0, ou x égale 4. Attention : si l'on divise par x, on perd la solution 0."),
+ ("La droite $y=3$ coupe la courbe en deux points : $x=0$ et $x=4$.",
+  GT(plan2(3), "Vérification sur le graphique", "$f(0)=3$   et   $f(4)=3$", "résultats des questions 2 et 3", "!antécédents de $3$ :  $0$ et $4$", t=23),
+  "Sur le graphique, on trace la droite horizontale de hauteur 3. Elle coupe la courbe en deux points, pour x égale 0 et pour x égale 4. C'est encore cohérent avec les images déjà calculées."),
+ ("Question 6 : la forme canonique montre la plus petite valeur de $f$.",
+  T("Question 6 : l’ensemble des images", "$x^2-4x=(x-2)^2-4$", "$f(x)=(x-2)^2-4+3=(x-2)^2-1$", (r"$(x-2)^2\geq 0$,   donc  ", K(r"$f(x)\geq{-1}$", RG)), "~égalité pour $x=2$ : la valeur $-1$ est bien atteinte", t=29),
+  "Question 6 : on cherche l'ensemble de toutes les images. On écrit la forme canonique. x au carré moins 4 x, c'est x moins 2, au carré, moins 4. Donc f de x égale x moins 2, au carré, moins 1. Un carré est toujours positif ou nul. Donc f de x est supérieur ou égal à moins 1. Et cette valeur est atteinte pour x égale 2."),
+ ("Toutes les valeurs à partir de $-1$ sont atteintes : on les lit sur l’axe vertical.",
+  GT(plan2("image"), "Toutes les valeurs atteintes", "$f$ est continue", r"$f(x)\to{+\infty}$  quand  $x\to\pm\infty$", "par le TVI, toutes les valeurs", "au-dessus de $-1$ sont atteintes", r"!$f(D_f)=[{-1},\,{+\infty}[$", t=23),
+  "Il reste à vérifier que toutes les valeurs au-dessus de moins 1 sont atteintes. La fonction est continue, et elle tend vers plus l'infini. D'après le théorème des valeurs intermédiaires, aucune valeur n'est oubliée. En vert, sur l'axe vertical, on lit la réponse : l'intervalle qui commence à moins 1, inclus, et qui va jusqu'à plus l'infini."),
+ ("À retenir : une image se calcule, un antécédent se cherche avec une équation.",
+  R("1.  Image de $a$ : on calcule $f(a)$, avec des parenthèses.", "2.  Antécédents de $b$ : on résout $f(x)=b$.", "3.  On factorise, on ne divise pas par $x$.", "4.  $f(D_f)$ : forme canonique, puis continuité.", t=26),
+  "À retenir : une image se calcule, en remplaçant x, avec des parenthèses si le nombre est négatif. Un antécédent se cherche, en résolvant une équation. On factorise, et on ne divise jamais par x. Enfin, pour l'ensemble des images, la forme canonique donne la plus petite valeur.")])
+assert [FQ(x) for x in (-1, 0, 1, 2, 3, 4)] == [8, 3, 0, -1, 0, 3]
+REPONSES = {"economie": [("TD 1, exercice 2", TE2)], "gestion": [("TD 1, exercice 1", TD1), ("TD 3, exercice 4", TD3), ("TD 4, exercice 6", TD4)]}
 for l_ in REPONSES.values():
     for _, v_ in l_: notions.TOUT[v_[0]] = v_

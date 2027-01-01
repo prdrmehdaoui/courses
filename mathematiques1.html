@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css?v=20270101d">
-<link rel="stylesheet" href="decor.css?v=10">
+<link rel="stylesheet" href="decor.css?v=11">
 <link rel="stylesheet" href="progression.css?v=3">
 </head>
 
@@ -153,6 +153,12 @@
     </div>
 
   
+<a class="rep-bandeau" href="#reponses">
+    <span class="rep-ampoule" aria-hidden="true">💡</span>
+    <span class="rep-texte"><strong>Réponses à vos difficultés</strong><span>L’exercice que vous avez signalé, corrigé en vidéo, étape par étape.</span></span>
+    <span class="rep-bouton">Voir la correction →</span>
+</a>
+
      <h3 id="syllabus">📚 Syllabus </h3>
 
     <ul>
@@ -370,6 +376,23 @@
         <li><a href="./Corrige_TD4_Mathematiques1.pdf">📘 Solution TD 4</a></li>
     </ul>
 
+    <div class="rep-zone">
+    <span class="rep-etiquette">Vous avez voté, voici la correction</span>
+    <h3 id="reponses">💡 Réponses à vos difficultés</h3>
+
+    <p class="rep-intro">L’exercice qui vous a posé le plus de difficultés, corrigé en vidéo, étape par étape.</p>
+
+    <!-- Pour ajouter une réponse : voir videos/source/notions_td.py, puis copier un bloc <li> -->
+    <ul class="videos videos-reponses">
+        <li data-video="td1-ex2-eco">
+            <video controls preload="none" playsinline poster="./videos/economie/td1-ex2-eco.jpg" src="./videos/economie/td1-ex2-eco.mp4" aria-label="TD 1, exercice 2 : images et antécédents"></video>
+            <strong>TD 1, exercice 2 : images et antécédents</strong>
+        </li>
+    </ul>
+
+    <p class="rep-vote">Un autre exercice vous bloque ? <a href="#sondage">Votez dans la rubrique « Travaux dirigés »</a> : les prochaines réponses seront publiées ici.</p>
+    </div>
+
     <h3 id="qcm">🎯 QCM (examen blanc) – Économie S1</h3>
 
     <div class="qcm">
@@ -585,14 +608,14 @@
 
 
 <script src="documents.js?v=3"></script>
-<script src="script.js?v=18"></script>
-<script src="videos/textes.js?v=4"></script>
+<script src="script.js?v=19"></script>
+<script src="videos/textes.js?v=5"></script>
 <script src="videos/lecteur.js?v=6"></script>
 <script src="decor.js?v=5"></script>
 <script src="engagement.js?v=4"></script>
 <script src="defis.js?v=2"></script>
 <script src="progression.js?v=7"></script>
-<script src="sondage.js?v=3"></script>
+<script src="sondage.js?v=4"></script>
 <script src="partage.js?v=1"></script>
 </body>
 </html>

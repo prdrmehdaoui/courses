@@ -132,3 +132,8 @@ html[data-theme="dark"] .voix-reglages select, html[data-theme="dark"] .voix-reg
 @keyframes rep-lueur { 50% { transform: scale(1.15); filter: drop-shadow(0 0 9px #ffd98a); } }
 @keyframes rep-reflet { 0%, 45% { transform: translateX(-120%); } 100% { transform: translateX(400%); } }
 .rep-zone h3#reponses { scroll-margin-top: 11rem; }
+.rep-zone ul.videos:has(> li:only-child) { max-width: 520px; margin-inline: auto; }
+.rep-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.2rem 0 1.6rem; }
+.rep-duo .rep-bandeau { margin: 0; flex-wrap: wrap; }
+.rep-duo .rep-bouton { flex: 1 0 100%; box-sizing: border-box; text-align: center; }
+@media (max-width: 700px) { .rep-duo { grid-template-columns: 1fr; } }

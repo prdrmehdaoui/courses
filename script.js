@@ -1,5 +1,9 @@
 window.RESSOURCES = [
  {
+  "title": "💡 Réponses à vos difficultés : TD 1 exercice 2 (images et antécédents) corrigé en vidéo – Mathématiques 1 – Économie S1",
+  "href": "./mathematiques1.html#reponses"
+ },
+ {
   "title": "💡 Réponses à vos difficultés : TD 1 exercice 1, TD 3 exercice 4, TD 4 exercice 6 corrigés en vidéo – Mathématiques – Gestion S1",
   "href": "./mathematiques-gestion.html#reponses"
  },

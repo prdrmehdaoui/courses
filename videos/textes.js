@@ -1311,6 +1311,64 @@ window.VIDEO_TEXTES = {
 "À retenir : on fixe une tolérance et un nombre maximal d'itérations. Et à la fin, on contrôle toujours le résidu. À vous de pratiquer dans l'atelier de programmation."
 ]
 ],
+"td1-ex2-eco": [
+[
+0,
+"TD 1, exercice 2 : images et antécédents"
+],
+[
+3.0,
+"Voici la correction de l'exercice 2 du TD 1. La fonction est x au carré moins 4 x plus 3. Il ne faut pas confondre deux questions. Pour trouver l'image d'un nombre, on remplace x par ce nombre, et on calcule. Pour trouver les antécédents d'un nombre, on résout une équation. Un nombre a une seule image, mais il peut avoir plusieurs antécédents."
+],
+[
+29.91,
+"Question 1 : le domaine de définition. f est un polynôme. Il n'y a ni dénominateur, ni racine, ni logarithme. On peut donc calculer f de x pour n'importe quel réel. Le domaine est l'ensemble des réels."
+],
+[
+46.22,
+"Question 2 : on remplace x par chaque valeur, partout où x apparaît. f de 0 égale 3. f de 1 : 1 moins 4 plus 3, égale 0. f de 2 : 4 moins 8 plus 3, égale moins 1. f de 3 : 9 moins 12 plus 3, égale 0."
+],
+[
+68.64,
+"Question 3 : l'image de moins 1. C'est ici que l'on se trompe souvent : il faut écrire des parenthèses. Moins 1 au carré égale 1. Et moins 4 fois moins 1 égale plus 4. On obtient 1 plus 4 plus 3, égale 8. Pour 4, on calcule 16 moins 16 plus 3, égale 3."
+],
+[
+92.29,
+"Plaçons ces six résultats sur un graphique. Pour chaque point, x se lit sur l'axe horizontal, et son image se lit sur l'axe vertical. En reliant les points, on obtient une parabole. Elle va nous aider à comprendre les antécédents."
+],
+[
+109.82,
+"Pour lire l'image de moins 1, on part de moins 1 sur l'axe horizontal, on rejoint la courbe, et on lit 8 sur l'axe vertical. Pour lire les antécédents de 3, on fait le chemin inverse. On part de 3 sur l'axe vertical, on rejoint la courbe, et on redescend vers l'axe horizontal. Ici, on trouve deux valeurs."
+],
+[
+134.69,
+"Question 4 : les antécédents de 0. On résout f de x égale 0. Le discriminant vaut 16 moins 12, c'est-à-dire 4. Sa racine est 2. On trouve deux solutions, 1 et 3. La fonction se factorise donc en x moins 1, multiplié par x moins 3. Les antécédents de 0 sont 1 et 3."
+],
+[
+158.34,
+"On vérifie sur le graphique. La courbe coupe l'axe horizontal en deux points : 1 et 3. C'est cohérent avec la question 2, où l'on a trouvé f de 1 égale 0, et f de 3 égale 0."
+],
+[
+175.05,
+"Question 5 : les antécédents de 3. On résout f de x égale 3. Les deux 3 se simplifient, il reste x au carré moins 4 x égale 0. On factorise par x : x, multiplié par x moins 4, égale 0. Donc x égale 0, ou x égale 4. Attention : si l'on divise par x, on perd la solution 0."
+],
+[
+201.56,
+"Sur le graphique, on trace la droite horizontale de hauteur 3. Elle coupe la courbe en deux points, pour x égale 0 et pour x égale 4. C'est encore cohérent avec les images déjà calculées."
+],
+[
+217.04,
+"Question 6 : on cherche l'ensemble de toutes les images. On écrit la forme canonique. x au carré moins 4 x, c'est x moins 2, au carré, moins 4. Donc f de x égale x moins 2, au carré, moins 1. Un carré est toujours positif ou nul. Donc f de x est supérieur ou égal à moins 1. Et cette valeur est atteinte pour x égale 2."
+],
+[
+246.0,
+"Il reste à vérifier que toutes les valeurs au-dessus de moins 1 sont atteintes. La fonction est continue, et elle tend vers plus l'infini. D'après le théorème des valeurs intermédiaires, aucune valeur n'est oubliée. En vert, sur l'axe vertical, on lit la réponse : l'intervalle qui commence à moins 1, inclus, et qui va jusqu'à plus l'infini."
+],
+[
+270.46,
+"À retenir : une image se calcule, en remplaçant x, avec des parenthèses si le nombre est négatif. Un antécédent se cherche, en résolvant une équation. On factorise, et on ne divise jamais par x. Enfin, pour l'ensemble des images, la forme canonique donne la plus petite valeur."
+]
+],
 "td1-ex1": [
 [
 0,
