@@ -133,8 +133,10 @@ html[data-theme="dark"] .voix-reglages select, html[data-theme="dark"] .voix-reg
 @keyframes rep-reflet { 0%, 45% { transform: translateX(-120%); } 100% { transform: translateX(400%); } }
 .rep-zone h3#reponses { scroll-margin-top: 11rem; }
 .rep-zone ul.videos:has(> li:only-child) { max-width: 520px; margin-inline: auto; }
-.rep-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.2rem 0 1.6rem; }
-.rep-duo .rep-bandeau { margin: 0; flex-wrap: wrap; }
-.rep-duo .rep-bouton { flex: 1 0 100%; box-sizing: border-box; text-align: center; }
-@media (max-width: 700px) { .rep-duo { grid-template-columns: 1fr; } }
 @media (min-width: 701px) { .rep-zone ul.videos:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Lumière autour du lien « Réponses à vos difficultés », parmi les icônes de chaque module */
+.choix-direct a.rep-pastille, nav[aria-label="Navigation dans le module"] a[href="#reponses"] { box-shadow: 0 0 0 2px rgba(255,205,96,.55), 0 0 14px 3px rgba(255,190,60,.75); font-weight: 800; }
+html nav[aria-label="Navigation dans le module"] a[href="#reponses"], html[data-theme="dark"] nav[aria-label="Navigation dans le module"] a[href="#reponses"] { background: #ffd98a; border-color: #e6b84f; color: #2b1e00; }
+nav[aria-label="Navigation dans le module"] a[href="#reponses"]::before { content: "💡 "; }
+@media (prefers-reduced-motion: no-preference) { .choix-direct a.rep-pastille, nav[aria-label="Navigation dans le module"] a[href="#reponses"] { animation: rep-halo 1.8s ease-in-out infinite; } }
+@keyframes rep-halo { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,205,96,.45), 0 0 6px 1px rgba(255,190,60,.45); } 50% { box-shadow: 0 0 0 4px rgba(255,205,96,.5), 0 0 26px 9px rgba(255,180,40,.95); } }
