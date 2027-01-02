@@ -4,7 +4,7 @@ window.RESSOURCES = [
   "href": "./mathematiques1.html#reponses"
  },
  {
-  "title": "💡 Réponses à vos difficultés : TD 1 exercice 1, TD 3 exercice 4, TD 4 exercice 6 corrigés en vidéo – Mathématiques – Gestion S1",
+  "title": "💡 Réponses à vos difficultés : TD 1 exercice 1, TD 3 exercice 4, TD 4 exercice 1 (transposée), TD 4 exercice 6 corrigés en vidéo – Mathématiques – Gestion S1",
   "href": "./mathematiques-gestion.html#reponses"
  },
  {

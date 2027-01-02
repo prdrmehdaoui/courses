@@ -8,7 +8,7 @@
     ges: { nom: 'Mathématiques · Gestion S1', page: 'mathematiques-gestion', td: [9, 3, 6, 6] }
   };
   // Exercices déjà corrigés en vidéo (rubrique « Réponses à vos difficultés ») : « TD-exercice » → nom de la vidéo
-  var TRAITES = { eco: { '1-2': 'td1-ex2-eco' }, ges: { '1-1': 'td1-ex1', '3-4': 'td3-ex4', '4-6': 'td4-ex6' } };
+  var TRAITES = { eco: { '1-2': 'td1-ex2-eco' }, ges: { '1-1': 'td1-ex1', '3-4': 'td3-ex4', '4-1': 'td4-ex1', '4-6': 'td4-ex6' } };
   function traite(m, td, ex) { return TRAITES[m] && TRAITES[m][td + '-' + ex]; }
   function requete(action, cle, essais) {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000);

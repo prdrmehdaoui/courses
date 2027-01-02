@@ -292,6 +292,64 @@ TE2 = ("td1-ex2-eco", "TD 1, exercice 2 : images et antécédents", [
   R("1.  Image de $a$ : on calcule $f(a)$, avec des parenthèses.", "2.  Antécédents de $b$ : on résout $f(x)=b$.", "3.  On factorise, on ne divise pas par $x$.", "4.  $f(D_f)$ : forme canonique, puis continuité.", t=26),
   "À retenir : une image se calcule, en remplaçant x, avec des parenthèses si le nombre est négatif. Un antécédent se cherche, en résolvant une équation. On factorise, et on ne divise jamais par x. Enfin, pour l'ensemble des images, la forme canonique donne la plus petite valeur.")])
 assert [FQ(x) for x in (-1, 0, 1, 2, 3, 4)] == [8, 3, 0, -1, 0, 3]
-REPONSES = {"economie": [("TD 1, exercice 2", TE2)], "gestion": [("TD 1, exercice 1", TD1), ("TD 3, exercice 4", TD3), ("TD 4, exercice 6", TD4)]}
+# ---------------------------------------------------------------- Gestion, TD 4, exercice 1
+L1, L2 = {(0, j): BL for j in range(3)}, {(1, j): OC for j in range(3)}; LIG = {**L1, **L2}; COLO = {(j, i): c for (i, j), c in LIG.items()}
+AT_, BT_ = (("1", "2", "-1"), ("3", "0", "4")), (("2", "-1"), ("0", "3"))
+def tr(m): return tuple(zip(*m))
+def montre(m, n): return tuple(tuple(v if j * len(m) + i < n else r"\cdot" for j, v in enumerate(r)) for i, r in enumerate(m))
+def s_dim(g, p):
+    titre(g, "Question 1 : les dimensions"); g.t(640, 535, "nombre de lignes  ×  nombre de colonnes", 23, a=part(p, 0, .12), ha="center")
+    for x, nom, m, d, q in ((330, "A", AT_, r"2\times 3", .15), (950, "B", BT_, r"2\times 2", .55)):
+        en_ligne(g, x, 400, (f"${nom}=$", M(*m, c=LIG)), 38, ENCRE, 1, True); n = len(m[0])
+        g.t(x, 285, "2 lignes : bleue et dorée", 21, a=part(p, q, q + .1), ha="center"); g.t(x, 240, f"{n} colonnes", 21, a=part(p, q + .1, q + .2), ha="center")
+        a = part(p, q + .22, q + .34); g.cadre(x - 165, 148, 330, 62, VT, a); g.t(x, 179, rf"$\dim({nom})={d}$", 27, VT, a=a, ha="center")
+def s_regle(g, p):
+    titre(g, "La règle : chaque ligne devient une colonne"); a, b = part(p, .1, .25), part(p, .4, .55)
+    for i, (c, t1, t2, q) in enumerate(((BL, "1re ligne", "1re colonne", a), (OC, "2e ligne", "2e colonne", b))):
+        y = 490 - 105 * i; g.cadre(250, y - 32, 270, 64, c, q); g.t(385, y, t1, 25, c, GRAS, q, ha="center"); g.t(640, y, r"$\longrightarrow$", 32, a=q, ha="center"); g.cadre(760, y - 32, 270, 64, c, q); g.t(895, y, t2, 25, c, GRAS, q, ha="center")
+    g.t(640, 275, "Les nombres gardent leur ordre.", 23, a=part(p, .65, .75), ha="center"); g.t(640, 205, r"Une matrice $2\times 3$ devient une matrice $3\times 2$.", 23, VT, GRAS, part(p, .8, .92), ha="center")
+def transpose(nom, m, note):
+    N = len(m) * len(m[0])
+    def d(g, p):
+        t = tr(m); k = int(min(1, max(0, (p - .15) / .6)) * N + 1e-9); nl = len(m[0])
+        titre(g, f"Question 2 : la transposée de ${nom}$"); en_ligne(g, 640, 415, (f"${nom}=$", M(*m, c=LIG), r"$\longrightarrow$", f"${nom}^T=$", M(*montre(t, k), c=COLO)), 37, ENCRE, 1, True)
+        g.t(330, 245, "ligne bleue : " + " ; ".join(f"${v}$" for v in m[0]), 22, BL, GRAS, part(p, .15, .25), ha="center"); g.t(950, 245, "ligne dorée : " + " ; ".join(f"${v}$" for v in m[1]), 22, OC, GRAS, part(p, .45, .55), ha="center"); g.t(640, 175, note, 22, VT, GRAS, part(p, .82, .94), ha="center")
+    d.cle = lambda p: (int(min(1, max(0, (p - .15) / .6)) * N + 1e-9), round(part(p, .15, .25), 1), round(part(p, .45, .55), 1), round(part(p, .82, .94), 1)); return d
+def s_double(g, p):
+    titre(g, "Question 3 : on transpose deux fois"); a, b = part(p, .12, .28), part(p, .5, .65)
+    en_ligne(g, 640, 470, (M(*AT_, c=LIG), r"$\rightarrow$", M(*tr(AT_), c=COLO)), 26, ENCRE, 1, True) if p < .28 else en_ligne(g, 640, 470, (M(*AT_, c=LIG), r"$\rightarrow$", M(*tr(AT_), c=COLO), r"$\rightarrow$", M(*AT_, c=LIG), K("$=A$", VT)), 26, ENCRE, 1, True)
+    if b: en_ligne(g, 640, 290, (M(*BT_, c=LIG), r"$\rightarrow$", M(*tr(BT_), c=COLO), r"$\rightarrow$", M(*BT_, c=LIG), K("$=B$", VT)), 26, ENCRE, b, True)
+    q = part(p, .8, .92); g.cadre(330, 145, 620, 64, VT, q); g.t(640, 177, r"$(A^T)^T=A$     et     $(B^T)^T=B$", 28, VT, a=q, ha="center")
+NN = (("1", "4"), ("2", "0"))
+def s_somme(g, p):
+    titre(g, "Un exemple pour vérifier la propriété"); a, b, q = part(p, .05, .15), part(p, .45, .55), part(p, .85, .95); V4 = {(i, j): VT for i in (0, 1) for j in (0, 1)}
+    g.t(110, 540, "On additionne, puis on transpose :", 21, BL, GRAS, a); g.t(110, 348, "On transpose, puis on additionne :", 21, OC, GRAS, b)
+    if a: en_ligne(g, 640, 455, (M(*BT_), "$+$", M(*NN), "$=$", M(("3", "3"), ("2", "3"))) + ((r"$\longrightarrow$", M(("3", "2"), ("3", "3"), c=V4)) if p > .28 else ()), 26, ENCRE, a, True)
+    if b: en_ligne(g, 640, 262, (M(*tr(BT_)), "$+$", M(*tr(NN))) + (("$=$", M(("3", "2"), ("3", "3"), c=V4)) if p > .68 else ()), 26, ENCRE, b, True)
+    g.t(640, 165, "Les deux résultats sont égaux.", 24, VT, GRAS, q, ha="center")
+TD41 = ("td4-ex1", "TD 4, exercice 1 : transposée d’une matrice", [
+ ("Deux matrices, et une seule idée : échanger les lignes et les colonnes.",
+  T("L’énoncé", ("$A=$", M(*AT_), "      $B=$", M(*BT_)), "1.  Donner les dimensions de $A$ et de $B$", "2.  Calculer $A^T$ et $B^T$", "3.  Vérifier que $(A^T)^T=A$ et $(B^T)^T=B$", "4.  Rappeler la transposée d’une somme", t=26),
+  "Voici la correction de l'exercice 1 du TD 4. On a deux matrices, A et B. On demande leurs dimensions, puis leurs transposées. Ensuite, on transpose une deuxième fois. Enfin, on rappelle la propriété de la transposée d'une somme. Il y a une seule idée à comprendre : échanger les lignes et les colonnes."),
+ ("On compte d’abord les lignes, ensuite les colonnes, toujours dans cet ordre.", s_dim,
+  "Question 1 : les dimensions. On donne toujours le nombre de lignes, puis le nombre de colonnes. La matrice A a 2 lignes, en bleu et en doré, et 3 colonnes. Sa dimension est 2 fois 3. La matrice B a 2 lignes et 2 colonnes. Sa dimension est 2 fois 2 : c'est une matrice carrée."),
+ ("La transposée échange les lignes et les colonnes.", s_regle,
+  "Avant de calculer, voici la règle. Pour transposer une matrice, chaque ligne devient une colonne. La première ligne devient la première colonne. La deuxième ligne devient la deuxième colonne. Les nombres gardent leur ordre. Donc une matrice à 2 lignes et 3 colonnes devient une matrice à 3 lignes et 2 colonnes."),
+ ("La ligne bleue devient la première colonne, la ligne dorée devient la deuxième.", transpose("A", AT_, r"$A$ est $2\times 3$, donc $A^T$ est $3\times 2$"),
+  "Question 2 : la transposée de A. On prend la ligne bleue : 1, 2, moins 1. On l'écrit de haut en bas, dans la première colonne. On prend ensuite la ligne dorée : 3, 0, 4. On l'écrit de haut en bas, dans la deuxième colonne. Le résultat a 3 lignes et 2 colonnes."),
+ ("Pour une matrice carrée, la dimension ne change pas, et la diagonale reste en place.", transpose("B", BT_, "La diagonale, $2$ et $3$, ne bouge pas."),
+  "On fait la même chose pour B. La ligne bleue, 2 et moins 1, devient la première colonne. La ligne dorée, 0 et 3, devient la deuxième colonne. Comme B est carrée, la dimension reste la même. Et les nombres de la diagonale, 2 et 3, ne changent pas de place. Attention : le signe moins reste avec le nombre 1."),
+ ("Échanger deux fois les lignes et les colonnes, c’est revenir au point de départ.", s_double,
+  "Question 3 : on transpose une deuxième fois. Les lignes sont devenues des colonnes. En recommençant, les colonnes redeviennent des lignes. On retrouve donc la matrice A. C'est la même chose pour B. La transposée de la transposée est toujours la matrice de départ."),
+ ("La transposée d’une somme est la somme des transposées.",
+  T("Question 4 : la transposée d’une somme", "$M$ et $N$ : deux matrices de mêmes dimensions", "!$(M+N)^T=M^T+N^T$", "~Ici, on ne peut pas calculer $A+B$ :", r"~$A$ est $2\times 3$ et $B$ est $2\times 2$.", t=30),
+  "Question 4 : la propriété de la somme. Si deux matrices ont les mêmes dimensions, la transposée de leur somme est égale à la somme de leurs transposées. La condition est importante. Ici, par exemple, on ne peut pas additionner A et B, car elles n'ont pas les mêmes dimensions."),
+ ("Deux chemins différents, le même résultat.", s_somme,
+  "Vérifions avec un exemple. On prend la matrice B et une autre matrice carrée d'ordre 2. Premier chemin : on additionne, puis on transpose. Deuxième chemin : on transpose chaque matrice, puis on additionne. On obtient le même résultat, en vert."),
+ ("À retenir : chaque ligne devient une colonne, dans le même ordre.",
+  R("1.  Dimension : lignes d’abord, colonnes ensuite.", "2.  Transposer : chaque ligne devient une colonne.", r"3.  $(A^T)^T=A$", "4.  $(M+N)^T=M^T+N^T$, avec les mêmes dimensions", t=26),
+  "À retenir : pour la dimension, on compte d'abord les lignes, ensuite les colonnes. Pour transposer, chaque ligne devient une colonne, sans changer l'ordre ni les signes. Transposer deux fois redonne la matrice de départ. Et la transposée d'une somme est la somme des transposées.")])
+_b, _n = np.array([[2, -1], [0, 3]]), np.array([[1, 4], [2, 0]]); assert (_b + _n).T.tolist() == [[3, 2], [3, 3]] == (_b.T + _n.T).tolist()
+REPONSES = {"economie": [("TD 1, exercice 2", TE2)], "gestion": [("TD 1, exercice 1", TD1), ("TD 3, exercice 4", TD3), ("TD 4, exercice 6", TD4), ("TD 4, exercice 1", TD41)]}
 for l_ in REPONSES.values():
     for _, v_ in l_: notions.TOUT[v_[0]] = v_

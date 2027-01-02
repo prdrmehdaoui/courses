@@ -1526,5 +1526,47 @@ window.VIDEO_TEXTES = {
 178.31,
 "À retenir : on écrit A X égale B. On vérifie que le déterminant est différent de zéro. On calcule l'inverse, puis on la multiplie par B, dans cet ordre. Et on contrôle toujours la solution dans chaque équation."
 ]
+],
+"td4-ex1": [
+[
+0,
+"TD 4, exercice 1 : transposée d’une matrice"
+],
+[
+3.0,
+"Voici la correction de l'exercice 1 du TD 4. On a deux matrices, A et B. On demande leurs dimensions, puis leurs transposées. Ensuite, on transpose une deuxième fois. Enfin, on rappelle la propriété de la transposée d'une somme. Il y a une seule idée à comprendre : échanger les lignes et les colonnes."
+],
+[
+26.24,
+"Question 1 : les dimensions. On donne toujours le nombre de lignes, puis le nombre de colonnes. La matrice A a 2 lignes, en bleu et en doré, et 3 colonnes. Sa dimension est 2 fois 3. La matrice B a 2 lignes et 2 colonnes. Sa dimension est 2 fois 2 : c'est une matrice carrée."
+],
+[
+50.71,
+"Avant de calculer, voici la règle. Pour transposer une matrice, chaque ligne devient une colonne. La première ligne devient la première colonne. La deuxième ligne devient la deuxième colonne. Les nombres gardent leur ordre. Donc une matrice à 2 lignes et 3 colonnes devient une matrice à 3 lignes et 2 colonnes."
+],
+[
+73.13,
+"Question 2 : la transposée de A. On prend la ligne bleue : 1, 2, moins 1. On l'écrit de haut en bas, dans la première colonne. On prend ensuite la ligne dorée : 3, 0, 4. On l'écrit de haut en bas, dans la deuxième colonne. Le résultat a 3 lignes et 2 colonnes."
+],
+[
+96.78,
+"On fait la même chose pour B. La ligne bleue, 2 et moins 1, devient la première colonne. La ligne dorée, 0 et 3, devient la deuxième colonne. Comme B est carrée, la dimension reste la même. Et les nombres de la diagonale, 2 et 3, ne changent pas de place. Attention : le signe moins reste avec le nombre 1."
+],
+[
+122.88,
+"Question 3 : on transpose une deuxième fois. Les lignes sont devenues des colonnes. En recommençant, les colonnes redeviennent des lignes. On retrouve donc la matrice A. C'est la même chose pour B. La transposée de la transposée est toujours la matrice de départ."
+],
+[
+142.04,
+"Question 4 : la propriété de la somme. Si deux matrices ont les mêmes dimensions, la transposée de leur somme est égale à la somme de leurs transposées. La condition est importante. Ici, par exemple, on ne peut pas additionner A et B, car elles n'ont pas les mêmes dimensions."
+],
+[
+163.64,
+"Vérifions avec un exemple. On prend la matrice B et une autre matrice carrée d'ordre 2. Premier chemin : on additionne, puis on transpose. Deuxième chemin : on transpose chaque matrice, puis on additionne. On obtient le même résultat, en vert."
+],
+[
+181.58,
+"À retenir : pour la dimension, on compte d'abord les lignes, ensuite les colonnes. Pour transposer, chaque ligne devient une colonne, sans changer l'ordre ni les signes. Transposer deux fois redonne la matrice de départ. Et la transposée d'une somme est la somme des transposées."
+]
 ]
 };
